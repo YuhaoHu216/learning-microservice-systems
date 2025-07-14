@@ -1,0 +1,17 @@
+23:06:54:966  INFO 29656 --- [main] com.hmall.item.ItemApplication           : Starting ItemApplication using Java 11 on LAPTOP-HYH-PC1 with PID 29656 (D:\HYH\Desktop\Microservice\project\hmall\item-service\target\classes started by HYH in D:\HYH\Desktop\Microservice\project\hmall)
+23:06:54:968 DEBUG 29656 --- [main] com.hmall.item.ItemApplication           : Running with Spring Boot v2.7.12, Spring v5.3.27
+23:06:54:969  INFO 29656 --- [main] com.hmall.item.ItemApplication           : The following 1 profile is active: "local"
+23:06:55:845  INFO 29656 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8081 (http)
+23:06:55:852  INFO 29656 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+23:06:55:854  INFO 29656 --- [main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.75]
+23:06:55:922  INFO 29656 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+23:06:55:922  INFO 29656 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 921 ms
+23:06:56:761  INFO 29656 --- [main] pertySourcedRequestMappingHandlerMapping : Mapped URL path [/v2/api-docs] onto method [springfox.documentation.swagger2.web.Swagger2ControllerWebMvc#getDocumentation(String, HttpServletRequest)]
+23:06:56:818  INFO 29656 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8081 (http) with context path ''
+23:06:56:819  INFO 29656 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Documentation plugins bootstrapped
+23:06:56:821  INFO 29656 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Found 1 custom documentation plugin(s)
+23:06:56:840  INFO 29656 --- [main] s.d.s.w.s.ApiListingReferenceScanner     : Scanning for api listing references
+23:06:56:936  INFO 29656 --- [main] com.hmall.item.ItemApplication           : Started ItemApplication in 2.331 seconds (JVM running for 2.961)
+23:06:59:738  INFO 29656 --- [http-nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+23:06:59:739  INFO 29656 --- [http-nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+23:06:59:740  INFO 29656 --- [http-nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms

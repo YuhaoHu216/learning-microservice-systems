@@ -1,9 +1,10 @@
-package com.hmall.service;
+package com.hmall.item.service;
 
-import com.hmall.domain.dto.ItemDTO;
-import com.hmall.domain.dto.OrderDetailDTO;
-import com.hmall.domain.po.Item;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.hmall.item.domain.dto.ItemDTO;
+import com.hmall.item.domain.dto.OrderDetailDTO;
+import com.hmall.item.domain.po.Item;
+import org.springframework.stereotype.Service;
 
 import java.util.Collection;
 import java.util.List;
