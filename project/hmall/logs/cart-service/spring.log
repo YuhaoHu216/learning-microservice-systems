@@ -1,0 +1,65 @@
+12:38:32:844  INFO 7096 --- [main] com.hmall.cart.CartApplication           : Starting CartApplication using Java 11 on LAPTOP-HYH-PC1 with PID 7096 (D:\HYH\Desktop\Microservice\project\hmall\cart-service\target\classes started by HYH in D:\HYH\Desktop\Microservice\project\hmall)
+12:38:32:846 DEBUG 7096 --- [main] com.hmall.cart.CartApplication           : Running with Spring Boot v2.7.12, Spring v5.3.27
+12:38:32:846  INFO 7096 --- [main] com.hmall.cart.CartApplication           : The following 1 profile is active: "local"
+12:38:33:672  INFO 7096 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8082 (http)
+12:38:33:679  INFO 7096 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+12:38:33:679  INFO 7096 --- [main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.75]
+12:38:33:745  INFO 7096 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+12:38:33:746  INFO 7096 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 873 ms
+12:38:34:572  INFO 7096 --- [main] pertySourcedRequestMappingHandlerMapping : Mapped URL path [/v2/api-docs] onto method [springfox.documentation.swagger2.web.Swagger2ControllerWebMvc#getDocumentation(String, HttpServletRequest)]
+12:38:34:639  INFO 7096 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8082 (http) with context path ''
+12:38:34:640  INFO 7096 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Documentation plugins bootstrapped
+12:38:34:642  INFO 7096 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Found 1 custom documentation plugin(s)
+12:38:34:662  INFO 7096 --- [main] s.d.s.w.s.ApiListingReferenceScanner     : Scanning for api listing references
+12:38:34:673  INFO 7096 --- [main] com.hmall.cart.CartApplication           : Started CartApplication in 2.107 seconds (JVM running for 2.906)
+12:38:45:444  INFO 7096 --- [http-nio-8082-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+12:38:45:445  INFO 7096 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+12:38:45:446  INFO 7096 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+12:41:12:626  INFO 17328 --- [main] com.hmall.cart.CartApplication           : Starting CartApplication using Java 11 on LAPTOP-HYH-PC1 with PID 17328 (D:\HYH\Desktop\Microservice\project\hmall\cart-service\target\classes started by HYH in D:\HYH\Desktop\Microservice\project\hmall)
+12:41:12:627 DEBUG 17328 --- [main] com.hmall.cart.CartApplication           : Running with Spring Boot v2.7.12, Spring v5.3.27
+12:41:12:628  INFO 17328 --- [main] com.hmall.cart.CartApplication           : The following 1 profile is active: "local"
+12:41:13:374  INFO 17328 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8082 (http)
+12:41:13:380  INFO 17328 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+12:41:13:380  INFO 17328 --- [main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.75]
+12:41:13:449  INFO 17328 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+12:41:13:449  INFO 17328 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 796 ms
+12:41:14:254  INFO 17328 --- [main] pertySourcedRequestMappingHandlerMapping : Mapped URL path [/v2/api-docs] onto method [springfox.documentation.swagger2.web.Swagger2ControllerWebMvc#getDocumentation(String, HttpServletRequest)]
+12:41:14:306  INFO 17328 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8082 (http) with context path ''
+12:41:14:307  INFO 17328 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Documentation plugins bootstrapped
+12:41:14:309  INFO 17328 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Found 1 custom documentation plugin(s)
+12:41:14:334  INFO 17328 --- [main] s.d.s.w.s.ApiListingReferenceScanner     : Scanning for api listing references
+12:41:14:407  INFO 17328 --- [main] com.hmall.cart.CartApplication           : Started CartApplication in 2.057 seconds (JVM running for 2.658)
+12:41:18:473  INFO 17328 --- [http-nio-8082-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+12:41:18:474  INFO 17328 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+12:41:18:475  INFO 17328 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+12:41:27:239  INFO 17328 --- [http-nio-8082-exec-6] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+12:41:27:494  INFO 17328 --- [http-nio-8082-exec-6] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+12:41:27:499 DEBUG 17328 --- [http-nio-8082-exec-6] c.h.cart.mapper.CartMapper.selectList    : ==>  Preparing: SELECT id,user_id,item_id,num,name,spec,price,image,create_time,update_time FROM cart WHERE (user_id = ?)
+12:41:27:513 DEBUG 17328 --- [http-nio-8082-exec-6] c.h.cart.mapper.CartMapper.selectList    : ==> Parameters: 1(Long)
+12:41:27:533 DEBUG 17328 --- [http-nio-8082-exec-6] c.h.cart.mapper.CartMapper.selectList    : <==      Total: 1
+12:42:03:558  INFO 17328 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+12:42:03:565  INFO 17328 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+12:42:10:176  INFO 13516 --- [main] com.hmall.cart.CartApplication           : Starting CartApplication using Java 11 on LAPTOP-HYH-PC1 with PID 13516 (D:\HYH\Desktop\Microservice\project\hmall\cart-service\target\classes started by HYH in D:\HYH\Desktop\Microservice\project\hmall)
+12:42:10:178 DEBUG 13516 --- [main] com.hmall.cart.CartApplication           : Running with Spring Boot v2.7.12, Spring v5.3.27
+12:42:10:178  INFO 13516 --- [main] com.hmall.cart.CartApplication           : The following 1 profile is active: "local"
+12:42:10:974  INFO 13516 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8082 (http)
+12:42:10:981  INFO 13516 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+12:42:10:981  INFO 13516 --- [main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.75]
+12:42:11:052  INFO 13516 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+12:42:11:052  INFO 13516 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 845 ms
+12:42:11:876  INFO 13516 --- [main] pertySourcedRequestMappingHandlerMapping : Mapped URL path [/v2/api-docs] onto method [springfox.documentation.swagger2.web.Swagger2ControllerWebMvc#getDocumentation(String, HttpServletRequest)]
+12:42:11:945  INFO 13516 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8082 (http) with context path ''
+12:42:11:946  INFO 13516 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Documentation plugins bootstrapped
+12:42:11:948  INFO 13516 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Found 1 custom documentation plugin(s)
+12:42:11:970  INFO 13516 --- [main] s.d.s.w.s.ApiListingReferenceScanner     : Scanning for api listing references
+12:42:12:061  INFO 13516 --- [main] com.hmall.cart.CartApplication           : Started CartApplication in 2.165 seconds (JVM running for 2.775)
+12:42:16:795  INFO 13516 --- [http-nio-8082-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+12:42:16:796  INFO 13516 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+12:42:16:797  INFO 13516 --- [http-nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+12:42:25:641  INFO 13516 --- [http-nio-8082-exec-6] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+12:42:25:885  INFO 13516 --- [http-nio-8082-exec-6] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+12:42:25:891 DEBUG 13516 --- [http-nio-8082-exec-6] c.h.cart.mapper.CartMapper.selectList    : ==>  Preparing: SELECT id,user_id,item_id,num,name,spec,price,image,create_time,update_time FROM cart WHERE (user_id = ?)
+12:42:25:905 DEBUG 13516 --- [http-nio-8082-exec-6] c.h.cart.mapper.CartMapper.selectList    : ==> Parameters: 1(Long)
+12:42:25:927 DEBUG 13516 --- [http-nio-8082-exec-6] c.h.cart.mapper.CartMapper.selectList    : <==      Total: 1
+12:43:00:073  INFO 13516 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+12:43:00:077  INFO 13516 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
