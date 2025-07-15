@@ -1,4 +1,4 @@
 hm:
   db:
-    host: mysql
-    pw: 123
+    host: 47.109.142.196
+    pw: 111111

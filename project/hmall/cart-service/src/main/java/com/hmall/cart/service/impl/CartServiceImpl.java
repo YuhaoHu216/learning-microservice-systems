@@ -14,9 +14,14 @@ import com.hmall.common.utils.BeanUtils;
 import com.hmall.common.utils.CollUtils;
 import com.hmall.common.utils.UserContext;
 import com.hmall.item.service.IItemService;
+import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
+import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import com.hmall.cart.service.ICartService;
+import org.springframework.web.client.RestTemplate;
 
 import java.util.*;
 import java.util.function.Function;
@@ -33,6 +38,8 @@ import java.util.stream.Collectors;
 @Service
 @RequiredArgsConstructor
 public class CartServiceImpl extends ServiceImpl<CartMapper, Cart> implements ICartService {
+
+    private final RestTemplate restTemplate;
 
     // private final IItemService itemService;
 
@@ -82,8 +89,17 @@ public class CartServiceImpl extends ServiceImpl<CartMapper, Cart> implements IC
         // 1.获取商品id
         Set<Long> itemIds = vos.stream().map(CartVO::getItemId).collect(Collectors.toSet());
         // 2.查询商品
-//        List<ItemDTO> items = itemService.queryItemByIds(itemIds);
-        List<ItemDTO> items = new ArrayList<>(); // 先注释原来的方法后面在作修改
+        ResponseEntity<List<ItemDTO>> response = restTemplate.exchange(
+                "http://localhost:8081/items?ids={ids}",  // 请求路径
+                HttpMethod.GET,                // 请求方式
+                null,                         // 请求实体
+                new ParameterizedTypeReference<List<ItemDTO>>() {}, // 返回值类型
+                Map.of("ids",CollUtils.join(itemIds,","))     // 请求参数
+        );
+        List<ItemDTO> items = null;
+        if(response.getStatusCode().is2xxSuccessful()){
+            items = response.getBody();
+        }
         if (CollUtils.isEmpty(items)) {
             return;
         }
