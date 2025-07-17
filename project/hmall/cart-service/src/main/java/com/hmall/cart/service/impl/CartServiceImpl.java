@@ -1,5 +1,7 @@
 package com.hmall.cart.service.impl;
 
+import cn.hutool.core.collection.CollUtil;
+import cn.hutool.core.util.RandomUtil;
 import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 
@@ -16,6 +18,8 @@ import com.hmall.common.utils.UserContext;
 import com.hmall.item.service.IItemService;
 import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cloud.client.ServiceInstance;
+import org.springframework.cloud.client.discovery.DiscoveryClient;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
@@ -41,7 +45,7 @@ public class CartServiceImpl extends ServiceImpl<CartMapper, Cart> implements IC
 
     private final RestTemplate restTemplate;
 
-    // private final IItemService itemService;
+    private final DiscoveryClient discoveryClient;
 
     @Override
     public void addItem2Cart(CartFormDTO cartFormDTO) {
@@ -89,12 +93,20 @@ public class CartServiceImpl extends ServiceImpl<CartMapper, Cart> implements IC
         // 1.获取商品id
         Set<Long> itemIds = vos.stream().map(CartVO::getItemId).collect(Collectors.toSet());
         // 2.查询商品
+        // 创建发现item-service服务的实例列表
+        List<ServiceInstance> instances =  discoveryClient.getInstances("item-service");
+        if(CollUtil.isEmpty(instances)){
+            return;
+        }
+        // 负载均衡,挑选一个实例
+        ServiceInstance instance = instances.get(RandomUtil.randomInt(instances.size()));
+        // 发送请求查询商品
         ResponseEntity<List<ItemDTO>> response = restTemplate.exchange(
-                "http://localhost:8081/items?ids={ids}",  // 请求路径
-                HttpMethod.GET,                // 请求方式
-                null,                         // 请求实体
-                new ParameterizedTypeReference<List<ItemDTO>>() {}, // 返回值类型
-                Map.of("ids",CollUtils.join(itemIds,","))     // 请求参数
+                instance.getUri() + "/items?ids={ids}",
+                HttpMethod.GET,
+                null,
+                new ParameterizedTypeReference<List<ItemDTO>>(){},
+                Map.of("ids",CollUtils.join(itemIds,","))
         );
         List<ItemDTO> items = null;
         if(response.getStatusCode().is2xxSuccessful()){

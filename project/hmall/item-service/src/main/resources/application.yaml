@@ -12,7 +12,6 @@ spring:
     password: ${hm.db.pw}
   cloud:
     nacos:
-      discovery:
         server-addr: 192.168.163.128:8848
 mybatis-plus:
   configuration:
