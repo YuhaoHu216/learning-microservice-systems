@@ -97,13 +97,6 @@ public class CartServiceImpl extends ServiceImpl<CartMapper, Cart> implements IC
         // 1.获取商品id
         Set<Long> itemIds = vos.stream().map(CartVO::getItemId).collect(Collectors.toSet());
         // 2.查询商品
-        // 创建发现item-service服务的实例列表
-        List<ServiceInstance> instances =  discoveryClient.getInstances("item-service");
-        if(CollUtil.isEmpty(instances)){
-            return;
-        }
-        // 负载均衡,挑选一个实例
-        ServiceInstance instance = instances.get(RandomUtil.randomInt(instances.size()));
         // 发送请求查询商品
         List<ItemDTO> items = itemClient.queryItemByIds(itemIds);
 

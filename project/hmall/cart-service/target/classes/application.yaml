@@ -28,6 +28,9 @@ logging:
     dateformat: HH:mm:ss:SSS
   file:
     path: "logs/${spring.application.name}"
+feign:
+  okhttp:
+    enabled: true
 knife4j:
   enable: true
   openapi:
