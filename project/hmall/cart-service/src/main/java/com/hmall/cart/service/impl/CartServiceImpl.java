@@ -6,6 +6,7 @@ import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.hmall.cart.client.ItemClient;
 import com.hmall.cart.domain.dto.CartFormDTO;
 import com.hmall.cart.domain.dto.ItemDTO;
 import com.hmall.cart.domain.po.Cart;
@@ -15,6 +16,7 @@ import com.hmall.common.exception.BizIllegalException;
 import com.hmall.common.utils.BeanUtils;
 import com.hmall.common.utils.CollUtils;
 import com.hmall.common.utils.UserContext;
+import com.hmall.item.domain.po.Item;
 import com.hmall.item.service.IItemService;
 import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
@@ -46,6 +48,8 @@ public class CartServiceImpl extends ServiceImpl<CartMapper, Cart> implements IC
     private final RestTemplate restTemplate;
 
     private final DiscoveryClient discoveryClient;
+
+    private final ItemClient itemClient;
 
     @Override
     public void addItem2Cart(CartFormDTO cartFormDTO) {
@@ -101,17 +105,8 @@ public class CartServiceImpl extends ServiceImpl<CartMapper, Cart> implements IC
         // 负载均衡,挑选一个实例
         ServiceInstance instance = instances.get(RandomUtil.randomInt(instances.size()));
         // 发送请求查询商品
-        ResponseEntity<List<ItemDTO>> response = restTemplate.exchange(
-                instance.getUri() + "/items?ids={ids}",
-                HttpMethod.GET,
-                null,
-                new ParameterizedTypeReference<List<ItemDTO>>(){},
-                Map.of("ids",CollUtils.join(itemIds,","))
-        );
-        List<ItemDTO> items = null;
-        if(response.getStatusCode().is2xxSuccessful()){
-            items = response.getBody();
-        }
+        List<ItemDTO> items = itemClient.queryItemByIds(itemIds);
+
         if (CollUtils.isEmpty(items)) {
             return;
         }
