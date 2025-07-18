@@ -5,7 +5,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.openfeign.EnableFeignClients;
 
-@EnableFeignClients
+@EnableFeignClients("com.hmall.api.client")
 @SpringBootApplication
 @MapperScan("com.hmall.cart.mapper")
 public class CartApplication {
