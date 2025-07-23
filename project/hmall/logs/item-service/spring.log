@@ -1,119 +1,53 @@
-16:34:34:229  INFO 2856 --- [main] com.hmall.item.ItemApplication           : Starting ItemApplication using Java 11 on LAPTOP-HYH-PC1 with PID 2856 (D:\HYH\Desktop\Microservice\project\hmall\item-service\target\classes started by HYH in D:\HYH\Desktop\Microservice\project\hmall)
-16:34:34:232 DEBUG 2856 --- [main] com.hmall.item.ItemApplication           : Running with Spring Boot v2.7.12, Spring v5.3.27
-16:34:34:233  INFO 2856 --- [main] com.hmall.item.ItemApplication           : The following 1 profile is active: "local"
-16:34:34:904  INFO 2856 --- [main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=ddd498ca-47db-3ed1-9eea-c4281eb7d057
-16:34:35:137  INFO 2856 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8081 (http)
-16:34:35:145  INFO 2856 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-16:34:35:145  INFO 2856 --- [main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.75]
-16:34:35:240  INFO 2856 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
-16:34:35:240  INFO 2856 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 978 ms
-16:34:37:636  INFO 2856 --- [main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
-16:34:37:665  INFO 2856 --- [main] pertySourcedRequestMappingHandlerMapping : Mapped URL path [/v2/api-docs] onto method [springfox.documentation.swagger2.web.Swagger2ControllerWebMvc#getDocumentation(String, HttpServletRequest)]
-16:34:39:149  INFO 2856 --- [main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
-16:34:39:237  INFO 2856 --- [main] com.alibaba.nacos.common.remote.client   : [RpcClientFactory] create a new rpc client of 1933c55d-3f04-4dec-aa8c-41c7f5d9dbdc
-16:34:39:278  INFO 2856 --- [main] org.reflections.Reflections              : Reflections took 27 ms to scan 1 urls, producing 3 keys and 6 values 
-16:34:39:296  INFO 2856 --- [main] org.reflections.Reflections              : Reflections took 7 ms to scan 1 urls, producing 4 keys and 9 values 
-16:34:39:303  INFO 2856 --- [main] org.reflections.Reflections              : Reflections took 5 ms to scan 1 urls, producing 3 keys and 10 values 
-16:34:39:306  WARN 2856 --- [main] org.reflections.Reflections              : given scan urls are empty. set urls in the configuration
-16:34:39:312  INFO 2856 --- [main] org.reflections.Reflections              : Reflections took 6 ms to scan 1 urls, producing 1 keys and 5 values 
-16:34:39:320  INFO 2856 --- [main] org.reflections.Reflections              : Reflections took 6 ms to scan 1 urls, producing 1 keys and 7 values 
-16:34:39:328  INFO 2856 --- [main] org.reflections.Reflections              : Reflections took 6 ms to scan 1 urls, producing 2 keys and 8 values 
-16:34:39:329  WARN 2856 --- [main] org.reflections.Reflections              : given scan urls are empty. set urls in the configuration
-16:34:39:330  INFO 2856 --- [main] com.alibaba.nacos.common.remote.client   : [1933c55d-3f04-4dec-aa8c-41c7f5d9dbdc] RpcClient init label, labels = {module=naming, source=sdk}
-16:34:39:331  INFO 2856 --- [main] com.alibaba.nacos.common.remote.client   : [1933c55d-3f04-4dec-aa8c-41c7f5d9dbdc] RpcClient init, ServerListFactory = com.alibaba.nacos.client.naming.core.ServerListManager
-16:34:39:331  INFO 2856 --- [main] com.alibaba.nacos.common.remote.client   : [1933c55d-3f04-4dec-aa8c-41c7f5d9dbdc] Registry connection listener to current client:com.alibaba.nacos.client.naming.remote.gprc.redo.NamingGrpcRedoService
-16:34:39:332  INFO 2856 --- [main] com.alibaba.nacos.common.remote.client   : [1933c55d-3f04-4dec-aa8c-41c7f5d9dbdc] Register server push request handler:com.alibaba.nacos.client.naming.remote.gprc.NamingPushRequestHandler
-16:34:39:333  INFO 2856 --- [main] com.alibaba.nacos.common.remote.client   : [1933c55d-3f04-4dec-aa8c-41c7f5d9dbdc] Try to connect to server on start up, server: {serverIp = '192.168.163.128', server main port = 8848}
-16:34:40:446  INFO 2856 --- [main] com.alibaba.nacos.common.remote.client   : [1933c55d-3f04-4dec-aa8c-41c7f5d9dbdc] Success to connect to server [192.168.163.128:8848] on start up, connectionId = 1753173277379_192.168.163.1_51998
-16:34:40:447  INFO 2856 --- [main] com.alibaba.nacos.common.remote.client   : [1933c55d-3f04-4dec-aa8c-41c7f5d9dbdc] Register server push request handler:com.alibaba.nacos.common.remote.client.RpcClient$ConnectResetRequestHandler
-16:34:40:448  INFO 2856 --- [main] com.alibaba.nacos.common.remote.client   : [1933c55d-3f04-4dec-aa8c-41c7f5d9dbdc] Register server push request handler:com.alibaba.nacos.common.remote.client.RpcClient$$Lambda$900/0x000000080068cc40
-16:34:40:447  INFO 2856 --- [com.alibaba.nacos.client.remote.worker] com.alibaba.nacos.common.remote.client   : [1933c55d-3f04-4dec-aa8c-41c7f5d9dbdc] Notify connected event to listeners.
-16:34:40:497  INFO 2856 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8081 (http) with context path ''
-16:34:40:506  INFO 2856 --- [main] c.a.c.n.registry.NacosServiceRegistry    : nacos registry, DEFAULT_GROUP item-service 192.168.163.1:8081 register finished
-16:34:41:006  INFO 2856 --- [nacos-grpc-client-executor-9] com.alibaba.nacos.common.remote.client   : [1933c55d-3f04-4dec-aa8c-41c7f5d9dbdc] Receive server push request, request = NotifySubscriberRequest, requestId = 4
-16:34:41:014  INFO 2856 --- [nacos-grpc-client-executor-9] com.alibaba.nacos.common.remote.client   : [1933c55d-3f04-4dec-aa8c-41c7f5d9dbdc] Ack server push request, request = NotifySubscriberRequest, requestId = 4
-16:34:41:816  INFO 2856 --- [main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
-16:34:41:817  INFO 2856 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Documentation plugins bootstrapped
-16:34:41:819  INFO 2856 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Found 1 custom documentation plugin(s)
-16:34:41:862  INFO 2856 --- [main] s.d.s.w.s.ApiListingReferenceScanner     : Scanning for api listing references
-16:34:41:950  INFO 2856 --- [main] com.hmall.item.ItemApplication           : Started ItemApplication in 9.397 seconds (JVM running for 10.036)
-16:36:27:000  INFO 2856 --- [http-nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-16:36:27:000  INFO 2856 --- [http-nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-16:36:27:001  INFO 2856 --- [http-nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
-16:36:27:053  INFO 2856 --- [http-nio-8081-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-16:36:27:217  INFO 2856 --- [http-nio-8081-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-16:36:27:222 DEBUG 2856 --- [http-nio-8081-exec-1] c.h.i.mapper.ItemMapper.selectBatchIds   : ==>  Preparing: SELECT id,name,price,stock,image,category,brand,spec,sold,comment_count,isAD,status,create_time,update_time,creater,updater FROM item WHERE id IN ( ? )
-16:36:27:236 DEBUG 2856 --- [http-nio-8081-exec-1] c.h.i.mapper.ItemMapper.selectBatchIds   : ==> Parameters: 100000006163(Long)
-16:36:27:257 DEBUG 2856 --- [http-nio-8081-exec-1] c.h.i.mapper.ItemMapper.selectBatchIds   : <==      Total: 1
-16:36:29:017 DEBUG 2856 --- [http-nio-8081-exec-2] c.h.i.mapper.ItemMapper.selectBatchIds   : ==>  Preparing: SELECT id,name,price,stock,image,category,brand,spec,sold,comment_count,isAD,status,create_time,update_time,creater,updater FROM item WHERE id IN ( ? )
-16:36:29:018 DEBUG 2856 --- [http-nio-8081-exec-2] c.h.i.mapper.ItemMapper.selectBatchIds   : ==> Parameters: 100000006163(Long)
-16:36:29:020 DEBUG 2856 --- [http-nio-8081-exec-2] c.h.i.mapper.ItemMapper.selectBatchIds   : <==      Total: 1
-16:36:32:569 DEBUG 2856 --- [http-nio-8081-exec-3] c.h.i.mapper.ItemMapper.selectBatchIds   : ==>  Preparing: SELECT id,name,price,stock,image,category,brand,spec,sold,comment_count,isAD,status,create_time,update_time,creater,updater FROM item WHERE id IN ( ? )
-16:36:32:570 DEBUG 2856 --- [http-nio-8081-exec-3] c.h.i.mapper.ItemMapper.selectBatchIds   : ==> Parameters: 100000006163(Long)
-16:36:32:571 DEBUG 2856 --- [http-nio-8081-exec-3] c.h.i.mapper.ItemMapper.selectBatchIds   : <==      Total: 1
-16:36:39:094 DEBUG 2856 --- [http-nio-8081-exec-4] c.h.i.mapper.ItemMapper.selectBatchIds   : ==>  Preparing: SELECT id,name,price,stock,image,category,brand,spec,sold,comment_count,isAD,status,create_time,update_time,creater,updater FROM item WHERE id IN ( ? )
-16:36:39:094 DEBUG 2856 --- [http-nio-8081-exec-4] c.h.i.mapper.ItemMapper.selectBatchIds   : ==> Parameters: 100000006163(Long)
-16:36:39:097 DEBUG 2856 --- [http-nio-8081-exec-4] c.h.i.mapper.ItemMapper.selectBatchIds   : <==      Total: 1
-16:36:43:059 DEBUG 2856 --- [http-nio-8081-exec-9] c.h.i.mapper.ItemMapper.selectBatchIds   : ==>  Preparing: SELECT id,name,price,stock,image,category,brand,spec,sold,comment_count,isAD,status,create_time,update_time,creater,updater FROM item WHERE id IN ( ? )
-16:36:43:059 DEBUG 2856 --- [http-nio-8081-exec-9] c.h.i.mapper.ItemMapper.selectBatchIds   : ==> Parameters: 100000006163(Long)
-16:36:43:061 DEBUG 2856 --- [http-nio-8081-exec-9] c.h.i.mapper.ItemMapper.selectBatchIds   : <==      Total: 1
-16:36:44:738 DEBUG 2856 --- [http-nio-8081-exec-6] c.h.i.mapper.ItemMapper.selectBatchIds   : ==>  Preparing: SELECT id,name,price,stock,image,category,brand,spec,sold,comment_count,isAD,status,create_time,update_time,creater,updater FROM item WHERE id IN ( ? )
-16:36:44:738 DEBUG 2856 --- [http-nio-8081-exec-6] c.h.i.mapper.ItemMapper.selectBatchIds   : ==> Parameters: 100000006163(Long)
-16:36:44:740 DEBUG 2856 --- [http-nio-8081-exec-6] c.h.i.mapper.ItemMapper.selectBatchIds   : <==      Total: 1
-16:37:18:048 DEBUG 2856 --- [http-nio-8081-exec-7] c.h.i.mapper.ItemMapper.selectBatchIds   : ==>  Preparing: SELECT id,name,price,stock,image,category,brand,spec,sold,comment_count,isAD,status,create_time,update_time,creater,updater FROM item WHERE id IN ( ? )
-16:37:18:049 DEBUG 2856 --- [http-nio-8081-exec-7] c.h.i.mapper.ItemMapper.selectBatchIds   : ==> Parameters: 100000006163(Long)
-16:37:18:052 DEBUG 2856 --- [http-nio-8081-exec-7] c.h.i.mapper.ItemMapper.selectBatchIds   : <==      Total: 1
-16:37:31:612 DEBUG 2856 --- [http-nio-8081-exec-8] c.h.i.mapper.ItemMapper.selectBatchIds   : ==>  Preparing: SELECT id,name,price,stock,image,category,brand,spec,sold,comment_count,isAD,status,create_time,update_time,creater,updater FROM item WHERE id IN ( ? )
-16:37:31:613 DEBUG 2856 --- [http-nio-8081-exec-8] c.h.i.mapper.ItemMapper.selectBatchIds   : ==> Parameters: 100000006163(Long)
-16:37:31:615 DEBUG 2856 --- [http-nio-8081-exec-8] c.h.i.mapper.ItemMapper.selectBatchIds   : <==      Total: 1
-16:37:32:277 DEBUG 2856 --- [http-nio-8081-exec-5] c.h.i.m.ItemMapper.selectPage_mpCount    : ==>  Preparing: SELECT COUNT(*) FROM item WHERE (status = ?)
-16:37:32:277 DEBUG 2856 --- [http-nio-8081-exec-5] c.h.i.m.ItemMapper.selectPage_mpCount    : ==> Parameters: 1(Integer)
-16:37:32:307 DEBUG 2856 --- [http-nio-8081-exec-5] c.h.i.m.ItemMapper.selectPage_mpCount    : <==      Total: 1
-16:37:32:313 DEBUG 2856 --- [http-nio-8081-exec-5] c.h.item.mapper.ItemMapper.selectPage    : ==>  Preparing: SELECT id, name, price, stock, image, category, brand, spec, sold, comment_count, isAD, status, create_time, update_time, creater, updater FROM item WHERE (status = ?) ORDER BY update_time DESC LIMIT ?
-16:37:32:313 DEBUG 2856 --- [http-nio-8081-exec-5] c.h.item.mapper.ItemMapper.selectPage    : ==> Parameters: 1(Integer), 20(Long)
-16:37:32:324 DEBUG 2856 --- [http-nio-8081-exec-5] c.h.item.mapper.ItemMapper.selectPage    : <==      Total: 20
-16:37:34:518 DEBUG 2856 --- [http-nio-8081-exec-10] c.h.i.mapper.ItemMapper.selectBatchIds   : ==>  Preparing: SELECT id,name,price,stock,image,category,brand,spec,sold,comment_count,isAD,status,create_time,update_time,creater,updater FROM item WHERE id IN ( ? , ? )
-16:37:34:518 DEBUG 2856 --- [http-nio-8081-exec-10] c.h.i.mapper.ItemMapper.selectBatchIds   : ==> Parameters: 40305713537(Long), 100000006163(Long)
-16:37:34:520 DEBUG 2856 --- [http-nio-8081-exec-10] c.h.i.mapper.ItemMapper.selectBatchIds   : <==      Total: 2
-16:37:45:114 DEBUG 2856 --- [http-nio-8081-exec-1] c.h.i.mapper.ItemMapper.selectBatchIds   : ==>  Preparing: SELECT id,name,price,stock,image,category,brand,spec,sold,comment_count,isAD,status,create_time,update_time,creater,updater FROM item WHERE id IN ( ? , ? )
-16:37:45:114 DEBUG 2856 --- [http-nio-8081-exec-1] c.h.i.mapper.ItemMapper.selectBatchIds   : ==> Parameters: 40305713537(Long), 100000006163(Long)
-16:37:45:118 DEBUG 2856 --- [http-nio-8081-exec-1] c.h.i.mapper.ItemMapper.selectBatchIds   : <==      Total: 2
-16:37:49:447 DEBUG 2856 --- [http-nio-8081-exec-2] c.h.i.m.ItemMapper.selectPage_mpCount    : ==>  Preparing: SELECT COUNT(*) FROM item WHERE (status = ?)
-16:37:49:448 DEBUG 2856 --- [http-nio-8081-exec-2] c.h.i.m.ItemMapper.selectPage_mpCount    : ==> Parameters: 1(Integer)
-16:37:49:461 DEBUG 2856 --- [http-nio-8081-exec-2] c.h.i.m.ItemMapper.selectPage_mpCount    : <==      Total: 1
-16:37:49:463 DEBUG 2856 --- [http-nio-8081-exec-2] c.h.item.mapper.ItemMapper.selectPage    : ==>  Preparing: SELECT id, name, price, stock, image, category, brand, spec, sold, comment_count, isAD, status, create_time, update_time, creater, updater FROM item WHERE (status = ?) ORDER BY update_time DESC LIMIT ?
-16:37:49:463 DEBUG 2856 --- [http-nio-8081-exec-2] c.h.item.mapper.ItemMapper.selectPage    : ==> Parameters: 1(Integer), 20(Long)
-16:37:49:467 DEBUG 2856 --- [http-nio-8081-exec-2] c.h.item.mapper.ItemMapper.selectPage    : <==      Total: 20
-19:37:08:593 DEBUG 2856 --- [http-nio-8081-exec-9] c.h.i.mapper.ItemMapper.selectBatchIds   : ==>  Preparing: SELECT id,name,price,stock,image,category,brand,spec,sold,comment_count,isAD,status,create_time,update_time,creater,updater FROM item WHERE id IN ( ? , ? )
-19:37:08:595 DEBUG 2856 --- [http-nio-8081-exec-9] c.h.i.mapper.ItemMapper.selectBatchIds   : ==> Parameters: 40305713537(Long), 100000006163(Long)
-19:37:08:597 DEBUG 2856 --- [http-nio-8081-exec-9] c.h.i.mapper.ItemMapper.selectBatchIds   : <==      Total: 2
-19:37:11:021 DEBUG 2856 --- [http-nio-8081-exec-6] c.h.i.mapper.ItemMapper.selectBatchIds   : ==>  Preparing: SELECT id,name,price,stock,image,category,brand,spec,sold,comment_count,isAD,status,create_time,update_time,creater,updater FROM item WHERE id IN ( ? , ? )
-19:37:11:022 DEBUG 2856 --- [http-nio-8081-exec-6] c.h.i.mapper.ItemMapper.selectBatchIds   : ==> Parameters: 40305713537(Long), 100000006163(Long)
-19:37:11:024 DEBUG 2856 --- [http-nio-8081-exec-6] c.h.i.mapper.ItemMapper.selectBatchIds   : <==      Total: 2
-19:37:12:073 DEBUG 2856 --- [http-nio-8081-exec-7] c.h.i.m.ItemMapper.selectPage_mpCount    : ==>  Preparing: SELECT COUNT(*) FROM item WHERE (status = ?)
-19:37:12:074 DEBUG 2856 --- [http-nio-8081-exec-7] c.h.i.m.ItemMapper.selectPage_mpCount    : ==> Parameters: 1(Integer)
-19:37:12:088 DEBUG 2856 --- [http-nio-8081-exec-7] c.h.i.m.ItemMapper.selectPage_mpCount    : <==      Total: 1
-19:37:12:090 DEBUG 2856 --- [http-nio-8081-exec-7] c.h.item.mapper.ItemMapper.selectPage    : ==>  Preparing: SELECT id, name, price, stock, image, category, brand, spec, sold, comment_count, isAD, status, create_time, update_time, creater, updater FROM item WHERE (status = ?) ORDER BY update_time DESC LIMIT ?
-19:37:12:090 DEBUG 2856 --- [http-nio-8081-exec-7] c.h.item.mapper.ItemMapper.selectPage    : ==> Parameters: 1(Integer), 20(Long)
-19:37:12:094 DEBUG 2856 --- [http-nio-8081-exec-7] c.h.item.mapper.ItemMapper.selectPage    : <==      Total: 20
-19:42:10:265 DEBUG 2856 --- [http-nio-8081-exec-10] c.h.i.mapper.ItemMapper.selectBatchIds   : ==>  Preparing: SELECT id,name,price,stock,image,category,brand,spec,sold,comment_count,isAD,status,create_time,update_time,creater,updater FROM item WHERE id IN ( ? , ? , ? )
-19:42:10:266 DEBUG 2856 --- [http-nio-8081-exec-10] c.h.i.mapper.ItemMapper.selectBatchIds   : ==> Parameters: 40305713537(Long), 100000006163(Long), 100001511821(Long)
-19:42:10:267 DEBUG 2856 --- [http-nio-8081-exec-10] c.h.i.mapper.ItemMapper.selectBatchIds   : <==      Total: 3
-19:42:36:263 DEBUG 2856 --- [http-nio-8081-exec-1] c.h.i.m.ItemMapper.selectPage_mpCount    : ==>  Preparing: SELECT COUNT(*) FROM item WHERE (status = ?)
-19:42:36:263 DEBUG 2856 --- [http-nio-8081-exec-1] c.h.i.m.ItemMapper.selectPage_mpCount    : ==> Parameters: 1(Integer)
-19:42:36:277 DEBUG 2856 --- [http-nio-8081-exec-1] c.h.i.m.ItemMapper.selectPage_mpCount    : <==      Total: 1
-19:42:36:279 DEBUG 2856 --- [http-nio-8081-exec-1] c.h.item.mapper.ItemMapper.selectPage    : ==>  Preparing: SELECT id, name, price, stock, image, category, brand, spec, sold, comment_count, isAD, status, create_time, update_time, creater, updater FROM item WHERE (status = ?) ORDER BY update_time DESC LIMIT ?
-19:42:36:280 DEBUG 2856 --- [http-nio-8081-exec-1] c.h.item.mapper.ItemMapper.selectPage    : ==> Parameters: 1(Integer), 20(Long)
-19:42:36:283 DEBUG 2856 --- [http-nio-8081-exec-1] c.h.item.mapper.ItemMapper.selectPage    : <==      Total: 20
-20:16:55:279 DEBUG 2856 --- [http-nio-8081-exec-4] c.h.i.m.ItemMapper.selectPage_mpCount    : ==>  Preparing: SELECT COUNT(*) FROM item WHERE (status = ?)
-20:16:55:279 DEBUG 2856 --- [http-nio-8081-exec-4] c.h.i.m.ItemMapper.selectPage_mpCount    : ==> Parameters: 1(Integer)
-20:16:55:292 DEBUG 2856 --- [http-nio-8081-exec-4] c.h.i.m.ItemMapper.selectPage_mpCount    : <==      Total: 1
-20:16:55:293 DEBUG 2856 --- [http-nio-8081-exec-4] c.h.item.mapper.ItemMapper.selectPage    : ==>  Preparing: SELECT id, name, price, stock, image, category, brand, spec, sold, comment_count, isAD, status, create_time, update_time, creater, updater FROM item WHERE (status = ?) ORDER BY update_time DESC LIMIT ?
-20:16:55:294 DEBUG 2856 --- [http-nio-8081-exec-4] c.h.item.mapper.ItemMapper.selectPage    : ==> Parameters: 1(Integer), 1(Long)
-20:16:55:295 DEBUG 2856 --- [http-nio-8081-exec-4] c.h.item.mapper.ItemMapper.selectPage    : <==      Total: 1
-20:18:17:831 DEBUG 2856 --- [http-nio-8081-exec-6] c.h.i.m.ItemMapper.selectPage_mpCount    : ==>  Preparing: SELECT COUNT(*) FROM item WHERE (status = ?)
-20:18:17:831 DEBUG 2856 --- [http-nio-8081-exec-6] c.h.i.m.ItemMapper.selectPage_mpCount    : ==> Parameters: 1(Integer)
-20:18:17:844 DEBUG 2856 --- [http-nio-8081-exec-6] c.h.i.m.ItemMapper.selectPage_mpCount    : <==      Total: 1
-20:18:17:845 DEBUG 2856 --- [http-nio-8081-exec-6] c.h.item.mapper.ItemMapper.selectPage    : ==>  Preparing: SELECT id, name, price, stock, image, category, brand, spec, sold, comment_count, isAD, status, create_time, update_time, creater, updater FROM item WHERE (status = ?) ORDER BY update_time DESC LIMIT ?
-20:18:17:845 DEBUG 2856 --- [http-nio-8081-exec-6] c.h.item.mapper.ItemMapper.selectPage    : ==> Parameters: 1(Integer), 1(Long)
-20:18:17:847 DEBUG 2856 --- [http-nio-8081-exec-6] c.h.item.mapper.ItemMapper.selectPage    : <==      Total: 1
+15:57:33:422  INFO 17788 --- [main] com.hmall.item.ItemApplication           : Starting ItemApplication using Java 11 on LAPTOP-HYH-PC1 with PID 17788 (D:\HYH\Desktop\Microservice\project\hmall\item-service\target\classes started by HYH in D:\HYH\Desktop\Microservice\project\hmall)
+15:57:33:425 DEBUG 17788 --- [main] com.hmall.item.ItemApplication           : Running with Spring Boot v2.7.12, Spring v5.3.27
+15:57:33:426  INFO 17788 --- [main] com.hmall.item.ItemApplication           : The following 1 profile is active: "local"
+15:57:34:179  INFO 17788 --- [main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=ddd498ca-47db-3ed1-9eea-c4281eb7d057
+15:57:34:416  INFO 17788 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8081 (http)
+15:57:34:425  INFO 17788 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+15:57:34:425  INFO 17788 --- [main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.75]
+15:57:34:562  INFO 17788 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+15:57:34:562  INFO 17788 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1106 ms
+15:57:37:673  INFO 17788 --- [main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+15:57:37:707  INFO 17788 --- [main] pertySourcedRequestMappingHandlerMapping : Mapped URL path [/v2/api-docs] onto method [springfox.documentation.swagger2.web.Swagger2ControllerWebMvc#getDocumentation(String, HttpServletRequest)]
+15:57:39:092  INFO 17788 --- [main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+15:57:39:195  INFO 17788 --- [main] com.alibaba.nacos.common.remote.client   : [RpcClientFactory] create a new rpc client of 5ac348f6-0a89-4708-a5eb-ec1b6bea2fe2
+15:57:39:226  INFO 17788 --- [main] org.reflections.Reflections              : Reflections took 17 ms to scan 1 urls, producing 3 keys and 6 values 
+15:57:39:253  INFO 17788 --- [main] org.reflections.Reflections              : Reflections took 7 ms to scan 1 urls, producing 4 keys and 9 values 
+15:57:39:260  INFO 17788 --- [main] org.reflections.Reflections              : Reflections took 5 ms to scan 1 urls, producing 3 keys and 10 values 
+15:57:39:262  WARN 17788 --- [main] org.reflections.Reflections              : given scan urls are empty. set urls in the configuration
+15:57:39:269  INFO 17788 --- [main] org.reflections.Reflections              : Reflections took 6 ms to scan 1 urls, producing 1 keys and 5 values 
+15:57:39:275  INFO 17788 --- [main] org.reflections.Reflections              : Reflections took 5 ms to scan 1 urls, producing 1 keys and 7 values 
+15:57:39:283  INFO 17788 --- [main] org.reflections.Reflections              : Reflections took 6 ms to scan 1 urls, producing 2 keys and 8 values 
+15:57:39:285  WARN 17788 --- [main] org.reflections.Reflections              : given scan urls are empty. set urls in the configuration
+15:57:39:285  INFO 17788 --- [main] com.alibaba.nacos.common.remote.client   : [5ac348f6-0a89-4708-a5eb-ec1b6bea2fe2] RpcClient init label, labels = {module=naming, source=sdk}
+15:57:39:287  INFO 17788 --- [main] com.alibaba.nacos.common.remote.client   : [5ac348f6-0a89-4708-a5eb-ec1b6bea2fe2] RpcClient init, ServerListFactory = com.alibaba.nacos.client.naming.core.ServerListManager
+15:57:39:287  INFO 17788 --- [main] com.alibaba.nacos.common.remote.client   : [5ac348f6-0a89-4708-a5eb-ec1b6bea2fe2] Registry connection listener to current client:com.alibaba.nacos.client.naming.remote.gprc.redo.NamingGrpcRedoService
+15:57:39:288  INFO 17788 --- [main] com.alibaba.nacos.common.remote.client   : [5ac348f6-0a89-4708-a5eb-ec1b6bea2fe2] Register server push request handler:com.alibaba.nacos.client.naming.remote.gprc.NamingPushRequestHandler
+15:57:39:289  INFO 17788 --- [main] com.alibaba.nacos.common.remote.client   : [5ac348f6-0a89-4708-a5eb-ec1b6bea2fe2] Try to connect to server on start up, server: {serverIp = '192.168.163.128', server main port = 8848}
+15:57:40:852  INFO 17788 --- [main] com.alibaba.nacos.common.remote.client   : [5ac348f6-0a89-4708-a5eb-ec1b6bea2fe2] Success to connect to server [192.168.163.128:8848] on start up, connectionId = 1753257460517_192.168.163.1_58505
+15:57:40:853  INFO 17788 --- [com.alibaba.nacos.client.remote.worker] com.alibaba.nacos.common.remote.client   : [5ac348f6-0a89-4708-a5eb-ec1b6bea2fe2] Notify connected event to listeners.
+15:57:40:854  INFO 17788 --- [main] com.alibaba.nacos.common.remote.client   : [5ac348f6-0a89-4708-a5eb-ec1b6bea2fe2] Register server push request handler:com.alibaba.nacos.common.remote.client.RpcClient$ConnectResetRequestHandler
+15:57:40:854  INFO 17788 --- [main] com.alibaba.nacos.common.remote.client   : [5ac348f6-0a89-4708-a5eb-ec1b6bea2fe2] Register server push request handler:com.alibaba.nacos.common.remote.client.RpcClient$$Lambda$900/0x0000000800681840
+15:57:40:919  INFO 17788 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8081 (http) with context path ''
+15:57:40:932  INFO 17788 --- [main] c.a.c.n.registry.NacosServiceRegistry    : nacos registry, DEFAULT_GROUP item-service 192.168.163.1:8081 register finished
+15:57:41:439  INFO 17788 --- [nacos-grpc-client-executor-11] com.alibaba.nacos.common.remote.client   : [5ac348f6-0a89-4708-a5eb-ec1b6bea2fe2] Receive server push request, request = NotifySubscriberRequest, requestId = 2
+15:57:41:452  INFO 17788 --- [nacos-grpc-client-executor-11] com.alibaba.nacos.common.remote.client   : [5ac348f6-0a89-4708-a5eb-ec1b6bea2fe2] Ack server push request, request = NotifySubscriberRequest, requestId = 2
+15:57:42:469  INFO 17788 --- [main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+15:57:42:469  INFO 17788 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Documentation plugins bootstrapped
+15:57:42:471  INFO 17788 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Found 1 custom documentation plugin(s)
+15:57:42:515  INFO 17788 --- [main] s.d.s.w.s.ApiListingReferenceScanner     : Scanning for api listing references
+15:57:42:599  INFO 17788 --- [main] com.hmall.item.ItemApplication           : Started ItemApplication in 10.968 seconds (JVM running for 11.737)
+16:37:13:287  INFO 17788 --- [http-nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+16:37:13:287  INFO 17788 --- [http-nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+16:37:13:289  INFO 17788 --- [http-nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+16:37:13:336  INFO 17788 --- [http-nio-8081-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+16:37:13:499  INFO 17788 --- [http-nio-8081-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+16:37:13:504 DEBUG 17788 --- [http-nio-8081-exec-1] c.h.i.mapper.ItemMapper.selectBatchIds   : ==>  Preparing: SELECT id,name,price,stock,image,category,brand,spec,sold,comment_count,isAD,status,create_time,update_time,creater,updater FROM item WHERE id IN ( ? , ? , ? )
+16:37:13:518 DEBUG 17788 --- [http-nio-8081-exec-1] c.h.i.mapper.ItemMapper.selectBatchIds   : ==> Parameters: 40305713537(Long), 100000006163(Long), 100001511821(Long)
+16:37:13:538 DEBUG 17788 --- [http-nio-8081-exec-1] c.h.i.mapper.ItemMapper.selectBatchIds   : <==      Total: 3
+16:37:13:758 DEBUG 17788 --- [http-nio-8081-exec-2] c.h.i.mapper.ItemMapper.selectBatchIds   : ==>  Preparing: SELECT id,name,price,stock,image,category,brand,spec,sold,comment_count,isAD,status,create_time,update_time,creater,updater FROM item WHERE id IN ( ? , ? , ? )
+16:37:13:758 DEBUG 17788 --- [http-nio-8081-exec-2] c.h.i.mapper.ItemMapper.selectBatchIds   : ==> Parameters: 40305713537(Long), 100000006163(Long), 100001511821(Long)
+16:37:13:762 DEBUG 17788 --- [http-nio-8081-exec-2] c.h.i.mapper.ItemMapper.selectBatchIds   : <==      Total: 3
+16:48:08:706 DEBUG 17788 --- [http-nio-8081-exec-4] c.h.i.mapper.ItemMapper.selectBatchIds   : ==>  Preparing: SELECT id,name,price,stock,image,category,brand,spec,sold,comment_count,isAD,status,create_time,update_time,creater,updater FROM item WHERE id IN ( ? , ? , ? )
+16:48:08:707 DEBUG 17788 --- [http-nio-8081-exec-4] c.h.i.mapper.ItemMapper.selectBatchIds   : ==> Parameters: 40305713537(Long), 100000006163(Long), 100001511821(Long)
+16:48:08:711 DEBUG 17788 --- [http-nio-8081-exec-4] c.h.i.mapper.ItemMapper.selectBatchIds   : <==      Total: 3

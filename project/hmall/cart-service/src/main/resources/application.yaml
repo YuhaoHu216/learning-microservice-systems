@@ -11,3 +11,10 @@ hm:
     packge: com.hm.cart.controller
   db:
     database: hm-cart
+
+spring:
+  cloud:
+    sentinel:
+      transport:
+        dashboard: localhost:8090
+      http-method-specify: true #是否设置请求方式作为资源名称
