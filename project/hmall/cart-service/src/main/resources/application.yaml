@@ -1,8 +1,15 @@
 server:
   port: 8082
+  tomcat:
+    threads:
+      max: 50    #允许最大的线程数
+    accept-count: 50 # 最大排队等待数量
+    max-connections: 100 # 最大连接数
 
 feign:
   okhttp:
+    enabled: true
+  sentinel:
     enabled: true
 
 hm:
