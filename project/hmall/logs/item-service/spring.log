@@ -66,3 +66,99 @@
 11:26:40:663 DEBUG 12040 --- [http-nio-8081-exec-9] c.h.i.mapper.ItemMapper.selectBatchIds   : ==>  Preparing: SELECT id,name,price,stock,image,category,brand,spec,sold,comment_count,isAD,status,create_time,update_time,creater,updater FROM item WHERE id IN ( ? , ? , ? , ? )
 11:26:40:664 DEBUG 12040 --- [http-nio-8081-exec-9] c.h.i.mapper.ItemMapper.selectBatchIds   : ==> Parameters: 40305713537(Long), 100000006163(Long), 100001511821(Long), 14741770661(Long)
 11:26:40:665 DEBUG 12040 --- [http-nio-8081-exec-9] c.h.i.mapper.ItemMapper.selectBatchIds   : <==      Total: 4
+15:55:12:485  WARN 12040 --- [Thread-4] c.a.nacos.common.notify.NotifyCenter     : [NotifyCenter] Start destroying Publisher
+15:55:12:485  WARN 12040 --- [Thread-7] c.a.n.common.http.HttpClientBeanHolder   : [HttpClientBeanHolder] Start destroying common HttpClient
+15:55:12:487  WARN 12040 --- [Thread-4] c.a.nacos.common.notify.NotifyCenter     : [NotifyCenter] Destruction of the end
+15:55:12:488  WARN 12040 --- [Thread-7] c.a.n.common.http.HttpClientBeanHolder   : [HttpClientBeanHolder] Destruction of the end
+15:55:12:696  INFO 12040 --- [SpringApplicationShutdownHook] c.a.c.n.registry.NacosServiceRegistry    : De-registering from Nacos Server now...
+15:55:12:699  INFO 12040 --- [SpringApplicationShutdownHook] c.a.c.n.registry.NacosServiceRegistry    : De-registration finished.
+15:55:13:023  INFO 12040 --- [SpringApplicationShutdownHook] com.alibaba.nacos.common.remote.client   : Shutdown rpc client, set status to shutdown
+15:55:13:023  INFO 12040 --- [SpringApplicationShutdownHook] com.alibaba.nacos.common.remote.client   : Shutdown client event executor java.util.concurrent.ScheduledThreadPoolExecutor@7b355537[Running, pool size = 2, active threads = 2, queued tasks = 0, completed tasks = 0]
+15:55:13:023  INFO 12040 --- [SpringApplicationShutdownHook] com.alibaba.nacos.common.remote.client   : Close current connection 1753413257645_192.168.163.1_61723
+15:55:13:024  INFO 12040 --- [nacos-grpc-client-executor-3383] c.a.n.c.remote.client.grpc.GrpcClient    : [1753413257645_192.168.163.1_61723]Ignore complete event,isRunning:false,isAbandon=false
+15:55:13:029  INFO 12040 --- [SpringApplicationShutdownHook] c.a.n.c.remote.client.grpc.GrpcClient    : Shutdown grpc executor java.util.concurrent.ThreadPoolExecutor@50107feb[Running, pool size = 5, active threads = 0, queued tasks = 0, completed tasks = 3384]
+15:55:13:033  INFO 12040 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+15:55:13:039  INFO 12040 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+15:55:20:083  INFO 928 --- [main] com.hmall.item.ItemApplication           : The following 1 profile is active: "local"
+15:55:20:645  INFO 928 --- [main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=f1002623-615c-365c-8a29-dbe1f5aeedd5
+15:55:20:683  INFO 928 --- [main] trationDelegate$BeanPostProcessorChecker : Bean 'io.seata.spring.boot.autoconfigure.SeataCoreAutoConfiguration' of type [io.seata.spring.boot.autoconfigure.SeataCoreAutoConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+15:55:20:684  INFO 928 --- [main] trationDelegate$BeanPostProcessorChecker : Bean 'springApplicationContextProvider' of type [io.seata.spring.boot.autoconfigure.provider.SpringApplicationContextProvider] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+15:55:20:684  INFO 928 --- [main] trationDelegate$BeanPostProcessorChecker : Bean 'io.seata.spring.boot.autoconfigure.SeataAutoConfiguration' of type [io.seata.spring.boot.autoconfigure.SeataAutoConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+15:55:20:711  INFO 928 --- [main] trationDelegate$BeanPostProcessorChecker : Bean 'failureHandler' of type [io.seata.tm.api.DefaultFailureHandlerImpl] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+15:55:20:713  INFO 928 --- [main] trationDelegate$BeanPostProcessorChecker : Bean 'org.springframework.cloud.commons.config.CommonsConfigAutoConfiguration' of type [org.springframework.cloud.commons.config.CommonsConfigAutoConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+15:55:20:714  INFO 928 --- [main] trationDelegate$BeanPostProcessorChecker : Bean 'org.springframework.cloud.client.loadbalancer.LoadBalancerDefaultMappingsProviderAutoConfiguration' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerDefaultMappingsProviderAutoConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+15:55:20:714  INFO 928 --- [main] trationDelegate$BeanPostProcessorChecker : Bean 'loadBalancerClientsDefaultsMappingsProvider' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerDefaultMappingsProviderAutoConfiguration$$Lambda$560/0x0000000800655040] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+15:55:20:714  INFO 928 --- [main] trationDelegate$BeanPostProcessorChecker : Bean 'defaultsBindHandlerAdvisor' of type [org.springframework.cloud.commons.config.DefaultsBindHandlerAdvisor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+15:55:20:716  INFO 928 --- [main] trationDelegate$BeanPostProcessorChecker : Bean 'springCloudAlibabaConfiguration' of type [io.seata.spring.boot.autoconfigure.properties.SpringCloudAlibabaConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+15:55:20:717  INFO 928 --- [main] trationDelegate$BeanPostProcessorChecker : Bean 'seataProperties' of type [io.seata.spring.boot.autoconfigure.properties.SeataProperties] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+15:55:20:718  INFO 928 --- [main] i.s.s.b.a.SeataAutoConfiguration         : Automatically configure Seata
+15:55:20:750  INFO 928 --- [main] io.seata.config.ConfigurationFactory     : load Configuration from :Spring Configuration
+15:55:20:753  INFO 928 --- [main] io.seata.config.ConfigurationFactory     : load Configuration from :Spring Configuration
+15:55:20:788  INFO 928 --- [main] i.s.s.a.GlobalTransactionScanner         : Initializing Global Transaction Clients ... 
+15:55:20:826  INFO 928 --- [main] i.s.core.rpc.netty.NettyClientBootstrap  : NettyClientBootstrap has started
+15:55:20:932  INFO 928 --- [main] com.alibaba.nacos.common.remote.client   : [RpcClientFactory] create a new rpc client of 316f3752-71e6-46a4-a284-e0cc09b479ad
+15:55:20:932  INFO 928 --- [main] com.alibaba.nacos.common.remote.client   : [316f3752-71e6-46a4-a284-e0cc09b479ad] RpcClient init label, labels = {module=naming, source=sdk}
+15:55:20:933  INFO 928 --- [main] com.alibaba.nacos.common.remote.client   : [316f3752-71e6-46a4-a284-e0cc09b479ad] RpcClient init, ServerListFactory = com.alibaba.nacos.client.naming.core.ServerListManager
+15:55:20:933  INFO 928 --- [main] com.alibaba.nacos.common.remote.client   : [316f3752-71e6-46a4-a284-e0cc09b479ad] Registry connection listener to current client:com.alibaba.nacos.client.naming.remote.gprc.redo.NamingGrpcRedoService
+15:55:20:933  INFO 928 --- [main] com.alibaba.nacos.common.remote.client   : [316f3752-71e6-46a4-a284-e0cc09b479ad] Register server push request handler:com.alibaba.nacos.client.naming.remote.gprc.NamingPushRequestHandler
+15:55:20:934  INFO 928 --- [main] com.alibaba.nacos.common.remote.client   : [316f3752-71e6-46a4-a284-e0cc09b479ad] Try to connect to server on start up, server: {serverIp = '192.168.163.128', server main port = 8848}
+15:55:21:062  INFO 928 --- [main] com.alibaba.nacos.common.remote.client   : [316f3752-71e6-46a4-a284-e0cc09b479ad] Success to connect to server [192.168.163.128:8848] on start up, connectionId = 1753430120685_192.168.163.1_61692
+15:55:21:062  INFO 928 --- [main] com.alibaba.nacos.common.remote.client   : [316f3752-71e6-46a4-a284-e0cc09b479ad] Register server push request handler:com.alibaba.nacos.common.remote.client.RpcClient$ConnectResetRequestHandler
+15:55:21:062  INFO 928 --- [main] com.alibaba.nacos.common.remote.client   : [316f3752-71e6-46a4-a284-e0cc09b479ad] Register server push request handler:com.alibaba.nacos.common.remote.client.RpcClient$$Lambda$470/0x000000080042b840
+15:55:21:062  INFO 928 --- [com.alibaba.nacos.client.remote.worker] com.alibaba.nacos.common.remote.client   : [316f3752-71e6-46a4-a284-e0cc09b479ad] Notify connected event to listeners.
+15:55:21:095  INFO 928 --- [main] i.s.c.r.netty.NettyClientChannelManager  : will connect to 192.168.163.128:8099
+15:55:21:272  INFO 928 --- [main] i.s.core.rpc.netty.NettyPoolableFactory  : NettyPool create channel to transactionRole:TMROLE,address:192.168.163.128:8099,msg:< RegisterTMRequest{applicationId='item-service', transactionServiceGroup='hmall'} >
+15:55:21:529  INFO 928 --- [main] i.s.c.rpc.netty.TmNettyRemotingClient    : register TM success. client version:1.5.2, server version:1.5.2,channel:[id: 0x5efc054a, L:/192.168.163.1:61694 - R:/192.168.163.128:8099]
+15:55:21:533  INFO 928 --- [main] i.s.core.rpc.netty.NettyPoolableFactory  : register success, cost 35 ms, version:1.5.2,role:TMROLE,channel:[id: 0x5efc054a, L:/192.168.163.1:61694 - R:/192.168.163.128:8099]
+15:55:21:534  INFO 928 --- [main] i.s.s.a.GlobalTransactionScanner         : Transaction Manager Client is initialized. applicationId[item-service] txServiceGroup[hmall]
+15:55:21:540  INFO 928 --- [main] io.seata.rm.datasource.AsyncWorker       : Async Commit Buffer Limit: 10000
+15:55:21:541  INFO 928 --- [main] i.s.rm.datasource.xa.ResourceManagerXA   : ResourceManagerXA init ...
+15:55:21:545  INFO 928 --- [main] i.s.core.rpc.netty.NettyClientBootstrap  : NettyClientBootstrap has started
+15:55:21:545  INFO 928 --- [main] i.s.s.a.GlobalTransactionScanner         : Resource Manager is initialized. applicationId[item-service] txServiceGroup[hmall]
+15:55:21:545  INFO 928 --- [main] i.s.s.a.GlobalTransactionScanner         : Global Transaction Clients are initialized. 
+15:55:21:547  INFO 928 --- [main] trationDelegate$BeanPostProcessorChecker : Bean 'io.seata.spring.boot.autoconfigure.SeataDataSourceAutoConfiguration' of type [io.seata.spring.boot.autoconfigure.SeataDataSourceAutoConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+15:55:21:659  INFO 928 --- [nacos-grpc-client-executor-6] com.alibaba.nacos.common.remote.client   : [316f3752-71e6-46a4-a284-e0cc09b479ad] Receive server push request, request = NotifySubscriberRequest, requestId = 18
+15:55:21:667  INFO 928 --- [nacos-grpc-client-executor-6] com.alibaba.nacos.common.remote.client   : [316f3752-71e6-46a4-a284-e0cc09b479ad] Ack server push request, request = NotifySubscriberRequest, requestId = 18
+15:55:21:741  INFO 928 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8081 (http)
+15:55:21:748  INFO 928 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+15:55:21:748  INFO 928 --- [main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.75]
+15:55:21:846  INFO 928 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+15:55:21:847  INFO 928 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1755 ms
+15:55:21:986  INFO 928 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+15:55:22:149  INFO 928 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+15:55:22:214  INFO 928 --- [main] i.s.c.r.netty.NettyClientChannelManager  : will connect to 192.168.163.128:8099
+15:55:22:215  INFO 928 --- [main] i.s.c.rpc.netty.RmNettyRemotingClient    : RM will register :jdbc:mysql://192.168.163.128:3306/hm-item
+15:55:22:215  INFO 928 --- [main] i.s.core.rpc.netty.NettyPoolableFactory  : NettyPool create channel to transactionRole:RMROLE,address:192.168.163.128:8099,msg:< RegisterRMRequest{resourceIds='jdbc:mysql://192.168.163.128:3306/hm-item', applicationId='item-service', transactionServiceGroup='hmall'} >
+15:55:22:225  INFO 928 --- [main] i.s.c.rpc.netty.RmNettyRemotingClient    : register RM success. client version:1.5.2, server version:1.5.2,channel:[id: 0x1c771a1c, L:/192.168.163.1:61700 - R:/192.168.163.128:8099]
+15:55:22:225  INFO 928 --- [main] i.s.core.rpc.netty.NettyPoolableFactory  : register success, cost 7 ms, version:1.5.2,role:RMROLE,channel:[id: 0x1c771a1c, L:/192.168.163.1:61700 - R:/192.168.163.128:8099]
+15:55:24:613  INFO 928 --- [main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+15:55:24:641  INFO 928 --- [main] pertySourcedRequestMappingHandlerMapping : Mapped URL path [/v2/api-docs] onto method [springfox.documentation.swagger2.web.Swagger2ControllerWebMvc#getDocumentation(String, HttpServletRequest)]
+15:55:25:925  INFO 928 --- [main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+15:55:25:983  INFO 928 --- [main] com.alibaba.nacos.common.remote.client   : [RpcClientFactory] create a new rpc client of d3f27366-19c8-4cf2-b769-f1468531acdd
+15:55:25:984  INFO 928 --- [main] com.alibaba.nacos.common.remote.client   : [d3f27366-19c8-4cf2-b769-f1468531acdd] RpcClient init label, labels = {module=naming, source=sdk}
+15:55:25:984  INFO 928 --- [main] com.alibaba.nacos.common.remote.client   : [d3f27366-19c8-4cf2-b769-f1468531acdd] RpcClient init, ServerListFactory = com.alibaba.nacos.client.naming.core.ServerListManager
+15:55:25:984  INFO 928 --- [main] com.alibaba.nacos.common.remote.client   : [d3f27366-19c8-4cf2-b769-f1468531acdd] Registry connection listener to current client:com.alibaba.nacos.client.naming.remote.gprc.redo.NamingGrpcRedoService
+15:55:25:984  INFO 928 --- [main] com.alibaba.nacos.common.remote.client   : [d3f27366-19c8-4cf2-b769-f1468531acdd] Register server push request handler:com.alibaba.nacos.client.naming.remote.gprc.NamingPushRequestHandler
+15:55:25:984  INFO 928 --- [main] com.alibaba.nacos.common.remote.client   : [d3f27366-19c8-4cf2-b769-f1468531acdd] Try to connect to server on start up, server: {serverIp = '192.168.163.128', server main port = 8848}
+15:55:26:112  INFO 928 --- [main] com.alibaba.nacos.common.remote.client   : [d3f27366-19c8-4cf2-b769-f1468531acdd] Success to connect to server [192.168.163.128:8848] on start up, connectionId = 1753430125736_192.168.163.1_61719
+15:55:26:112  INFO 928 --- [main] com.alibaba.nacos.common.remote.client   : [d3f27366-19c8-4cf2-b769-f1468531acdd] Register server push request handler:com.alibaba.nacos.common.remote.client.RpcClient$ConnectResetRequestHandler
+15:55:26:112  INFO 928 --- [main] com.alibaba.nacos.common.remote.client   : [d3f27366-19c8-4cf2-b769-f1468531acdd] Register server push request handler:com.alibaba.nacos.common.remote.client.RpcClient$$Lambda$470/0x000000080042b840
+15:55:26:112  INFO 928 --- [com.alibaba.nacos.client.remote.worker] com.alibaba.nacos.common.remote.client   : [d3f27366-19c8-4cf2-b769-f1468531acdd] Notify connected event to listeners.
+15:55:26:133  INFO 928 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8081 (http) with context path ''
+15:55:26:140  INFO 928 --- [main] c.a.c.n.registry.NacosServiceRegistry    : nacos registry, DEFAULT_GROUP item-service 192.168.163.1:8081 register finished
+15:55:26:681  INFO 928 --- [nacos-grpc-client-executor-6] com.alibaba.nacos.common.remote.client   : [d3f27366-19c8-4cf2-b769-f1468531acdd] Receive server push request, request = NotifySubscriberRequest, requestId = 22
+15:55:26:688  INFO 928 --- [nacos-grpc-client-executor-6] com.alibaba.nacos.common.remote.client   : [d3f27366-19c8-4cf2-b769-f1468531acdd] Ack server push request, request = NotifySubscriberRequest, requestId = 22
+15:55:27:400  INFO 928 --- [main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+15:55:27:400  INFO 928 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Documentation plugins bootstrapped
+15:55:27:403  INFO 928 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Found 1 custom documentation plugin(s)
+15:55:27:420  INFO 928 --- [main] s.d.s.w.s.ApiListingReferenceScanner     : Scanning for api listing references
+15:55:27:496  INFO 928 --- [main] com.hmall.item.ItemApplication           : Started ItemApplication in 11.936 seconds (JVM running for 12.785)
+15:55:27:501  INFO 928 --- [main] c.a.c.n.refresh.NacosContextRefresher    : [Nacos Config] Listening config: dataId=item-service.yaml, group=DEFAULT_GROUP
+15:55:27:502  INFO 928 --- [main] c.a.c.n.refresh.NacosContextRefresher    : [Nacos Config] Listening config: dataId=item-service-local.yaml, group=DEFAULT_GROUP
+15:55:27:502  INFO 928 --- [main] c.a.c.n.refresh.NacosContextRefresher    : [Nacos Config] Listening config: dataId=item-service, group=DEFAULT_GROUP
+15:58:17:326  INFO 928 --- [http-nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+15:58:17:326  INFO 928 --- [http-nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+15:58:17:327  INFO 928 --- [http-nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+15:58:17:377 DEBUG 928 --- [http-nio-8081-exec-1] c.h.i.mapper.ItemMapper.selectBatchIds   : ==>  Preparing: SELECT id,name,price,stock,image,category,brand,spec,sold,comment_count,isAD,status,create_time,update_time,creater,updater FROM item WHERE id IN ( ? , ? , ? , ? )
+15:58:17:390 DEBUG 928 --- [http-nio-8081-exec-1] c.h.i.mapper.ItemMapper.selectBatchIds   : ==> Parameters: 40305713537(Long), 100000006163(Long), 100001511821(Long), 14741770661(Long)
+15:58:17:406 DEBUG 928 --- [http-nio-8081-exec-1] c.h.i.mapper.ItemMapper.selectBatchIds   : <==      Total: 4
