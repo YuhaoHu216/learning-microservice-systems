@@ -162,3 +162,22 @@
 15:58:17:377 DEBUG 928 --- [http-nio-8081-exec-1] c.h.i.mapper.ItemMapper.selectBatchIds   : ==>  Preparing: SELECT id,name,price,stock,image,category,brand,spec,sold,comment_count,isAD,status,create_time,update_time,creater,updater FROM item WHERE id IN ( ? , ? , ? , ? )
 15:58:17:390 DEBUG 928 --- [http-nio-8081-exec-1] c.h.i.mapper.ItemMapper.selectBatchIds   : ==> Parameters: 40305713537(Long), 100000006163(Long), 100001511821(Long), 14741770661(Long)
 15:58:17:406 DEBUG 928 --- [http-nio-8081-exec-1] c.h.i.mapper.ItemMapper.selectBatchIds   : <==      Total: 4
+20:07:46:058  WARN 928 --- [Thread-1] c.a.n.common.http.HttpClientBeanHolder   : [HttpClientBeanHolder] Start destroying common HttpClient
+20:07:46:058  WARN 928 --- [Thread-5] c.a.nacos.common.notify.NotifyCenter     : [NotifyCenter] Start destroying Publisher
+20:07:46:061  WARN 928 --- [Thread-5] c.a.nacos.common.notify.NotifyCenter     : [NotifyCenter] Destruction of the end
+20:07:46:062  WARN 928 --- [Thread-1] c.a.n.common.http.HttpClientBeanHolder   : [HttpClientBeanHolder] Destruction of the end
+20:07:46:403  INFO 928 --- [SpringContextShutdownHook] c.a.c.n.registry.NacosServiceRegistry    : De-registering from Nacos Server now...
+20:07:46:407  INFO 928 --- [SpringContextShutdownHook] c.a.c.n.registry.NacosServiceRegistry    : De-registration finished.
+20:07:46:732  INFO 928 --- [SpringContextShutdownHook] com.alibaba.nacos.common.remote.client   : Shutdown rpc client, set status to shutdown
+20:07:46:732  INFO 928 --- [SpringContextShutdownHook] com.alibaba.nacos.common.remote.client   : Shutdown client event executor java.util.concurrent.ScheduledThreadPoolExecutor@64591768[Running, pool size = 2, active threads = 2, queued tasks = 0, completed tasks = 0]
+20:07:46:732  INFO 928 --- [SpringContextShutdownHook] com.alibaba.nacos.common.remote.client   : Close current connection 1753430125736_192.168.163.1_61719
+20:07:46:734  INFO 928 --- [nacos-grpc-client-executor-3034] c.a.n.c.remote.client.grpc.GrpcClient    : [1753430125736_192.168.163.1_61719]Ignore complete event,isRunning:false,isAbandon=false
+20:07:46:735  INFO 928 --- [SpringContextShutdownHook] c.a.n.c.remote.client.grpc.GrpcClient    : Shutdown grpc executor java.util.concurrent.ThreadPoolExecutor@26ad09e6[Running, pool size = 5, active threads = 0, queued tasks = 0, completed tasks = 3035]
+20:07:46:740  INFO 928 --- [SpringContextShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+20:07:46:747  INFO 928 --- [SpringContextShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+20:07:46:753  INFO 928 --- [NettyClientSelector_RMROLE_1_1] i.s.c.r.n.AbstractNettyRemotingClient    : channel inactive: [id: 0x1c771a1c, L:/192.168.163.1:61700 ! R:/192.168.163.128:8099]
+20:07:46:753  INFO 928 --- [NettyClientSelector_RMROLE_1_1] i.s.c.r.netty.NettyClientChannelManager  : return to pool, rm channel:[id: 0x1c771a1c, L:/192.168.163.1:61700 ! R:/192.168.163.128:8099]
+20:07:46:753  INFO 928 --- [NettyClientSelector_RMROLE_1_1] i.s.core.rpc.netty.NettyPoolableFactory  : channel valid false,channel:[id: 0x1c771a1c, L:/192.168.163.1:61700 ! R:/192.168.163.128:8099]
+20:07:46:753  INFO 928 --- [NettyClientSelector_RMROLE_1_1] i.s.core.rpc.netty.NettyPoolableFactory  : will destroy channel:[id: 0x1c771a1c, L:/192.168.163.1:61700 ! R:/192.168.163.128:8099]
+20:07:46:753  INFO 928 --- [NettyClientSelector_RMROLE_1_1] i.s.c.r.n.AbstractNettyRemotingClient    : ChannelHandlerContext(AbstractNettyRemotingClient$ClientHandler#0, [id: 0x1c771a1c, L:/192.168.163.1:61700 ! R:/192.168.163.128:8099]) will closed
+20:07:46:753  INFO 928 --- [NettyClientSelector_RMROLE_1_1] i.s.c.r.n.AbstractNettyRemotingClient    : ChannelHandlerContext(AbstractNettyRemotingClient$ClientHandler#0, [id: 0x1c771a1c, L:/192.168.163.1:61700 ! R:/192.168.163.128:8099]) will closed

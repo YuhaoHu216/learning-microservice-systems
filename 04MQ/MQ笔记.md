@@ -140,8 +140,8 @@ https://www.rabbitmq.com/
 
 ```Shell
 docker run \
- -e RABBITMQ_DEFAULT_USER=itheima \
- -e RABBITMQ_DEFAULT_PASS=123321 \
+ -e RABBITMQ_DEFAULT_USER=root \
+ -e RABBITMQ_DEFAULT_PASS=111111 \
  -v mq-plugins:/plugins \
  --name mq \
  --hostname mq \
@@ -151,3 +151,75 @@ docker run \
  -d \
  rabbitmq:3.8-management
 ```
+
+可以看到在安装命令中有两个映射的端口：
+
+- 15672：RabbitMQ提供的管理控制台的端口
+- 5672：RabbitMQ的消息发送处理接口
+
+安装完成后，我们访问 http://192.168.163.128:15672即可看到管理控制台。首次访问需要登录，默认的用户名和密码在配置文件中已经指定了。
+
+RabbitMQ对应的架构如图：
+
+![img](img\RabbitMQ架构图.png)
+
+其中包含几个概念：
+
+- **`publisher`**：生产者，也就是发送消息的一方
+- **`consumer`**：消费者，也就是消费消息的一方
+- **`queue`**：队列，存储消息。生产者投递的消息会暂存在消息队列中，等待消费者处理
+- **`exchange`**：交换机，负责消息路由。生产者发送的消息由交换机决定投递到哪个队列。
+- **`virtual host`**：虚拟主机，起到数据隔离的作用。每个虚拟主机相互独立，有各自的exchange、queue
+
+上述这些东西都可以在RabbitMQ的管理控制台来管理。
+
+## 收发消息
+
+### 交换机
+
+点开Exchanges的选项卡,会发现已经自动创建了很多的交换机,点击任意交换机进到详情界面,用控制台中的publish message发送一条消息.这里是由控制台模拟了生产者发送的消息。由于没有消费者存在，最终消息丢失了，这样说明交换机没有存储消息的能力。
+
+### 队列
+
+打开Queues选项卡,新建队列.再用交换机发送消息依然无法到达队列.发送到交换机的消息只会路由到与其绑定的队列,所以我们还要将其与交换机绑定.
+
+### 绑定关系
+
+进入Exchanges选项卡,点击amp.fanout交换机,进入交换机详情页.点击Bindings菜单,在表单中填写要绑定的队列名称.
+
+回到Queues页面会看到hello.queue中已经有消息了
+
+点击队列名称,进入详情页,查看队列详情,这次点击get message就可以看到消息到达队列了
+
+这个时候如果有消费者监听了MQ的`hello.queue1`或`hello.queue2`队列，自然就能接收到消息了。
+
+## 数据隔离
+
+点击Admin选项卡,会看到RabbitMQ控制台的用户管理页面
+
+这里的用户都是RabbitMQ的管理或运维人员。目前只有安装RabbitMQ时添加的`root`这个用户。仔细观察用户表格中的字段，如下：
+
+- `Name`：`itheima`，也就是用户名
+- `Tags`：`administrator`，说明`root`用户是超级管理员，拥有所有权限
+- `Can access virtual host`： `/`，可以访问的`virtual host`，这里的`/`是默认的`virtual host`
+
+对于小型企业而言，出于成本考虑，我们通常只会搭建一套MQ集群，公司内的多个不同项目同时使用。这个时候为了避免互相干扰， 我们会利用`virtual host`的隔离特性，将不同项目隔离。一般会做两件事情：
+
+- 给每个项目创建独立的运维账号，将管理权限分离。
+- 给每个项目创建不同的`virtual host`，将每个项目的数据隔离。
+
+比如，我们给黑马商城创建一个新的用户，命名为`hmall`
+
+此时hmall用户没有任何`virtual host`的访问权限
+
+首先我们退出当前的root用户,切换到刚刚创建的hmall登录,点击Virtual Hosts菜单,进入virtual host管理页:
+
+可以看到目前只有一个默认的`virtual host`,名字为`/`.我们可以给商城项目创建一个单独的`virtual host`,而不是使用默认的`/`.以`/`开头,`/hmall`
+
+由于我们是登录`hmall`账户后创建的`virtual host`，因此回到`users`菜单，你会发现当前用户已经具备了对`/hmall`这个`virtual host`的访问权限了
+
+此时，点击页面右上角的`virtual host`下拉菜单，切换`virtual host`为 `/hmall`
+
+然后再次查看queues选项卡，会发现之前的队列已经看不到了
+
+这就是基于`virtual host `的隔离效果.

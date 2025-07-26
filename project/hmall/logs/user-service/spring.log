@@ -48,3 +48,16 @@
 15:58:16:664 DEBUG 16068 --- [http-nio-8084-exec-3] c.h.user.mapper.UserMapper.selectOne     : ==>  Preparing: SELECT id,username,password,phone,create_time,update_time,status,balance FROM user WHERE (username = ?)
 15:58:16:666 DEBUG 16068 --- [http-nio-8084-exec-3] c.h.user.mapper.UserMapper.selectOne     : ==> Parameters: jack(String)
 15:58:16:669 DEBUG 16068 --- [http-nio-8084-exec-3] c.h.user.mapper.UserMapper.selectOne     : <==      Total: 1
+20:07:46:073  WARN 16068 --- [Thread-4] c.a.nacos.common.notify.NotifyCenter     : [NotifyCenter] Start destroying Publisher
+20:07:46:073  WARN 16068 --- [Thread-7] c.a.n.common.http.HttpClientBeanHolder   : [HttpClientBeanHolder] Start destroying common HttpClient
+20:07:46:075  WARN 16068 --- [Thread-4] c.a.nacos.common.notify.NotifyCenter     : [NotifyCenter] Destruction of the end
+20:07:46:076  WARN 16068 --- [Thread-7] c.a.n.common.http.HttpClientBeanHolder   : [HttpClientBeanHolder] Destruction of the end
+20:07:46:429  INFO 16068 --- [SpringApplicationShutdownHook] c.a.c.n.registry.NacosServiceRegistry    : De-registering from Nacos Server now...
+20:07:46:433  INFO 16068 --- [SpringApplicationShutdownHook] c.a.c.n.registry.NacosServiceRegistry    : De-registration finished.
+20:07:46:763  INFO 16068 --- [SpringApplicationShutdownHook] com.alibaba.nacos.common.remote.client   : Shutdown rpc client, set status to shutdown
+20:07:46:764  INFO 16068 --- [SpringApplicationShutdownHook] com.alibaba.nacos.common.remote.client   : Shutdown client event executor java.util.concurrent.ScheduledThreadPoolExecutor@17070625[Running, pool size = 2, active threads = 2, queued tasks = 0, completed tasks = 0]
+20:07:46:764  INFO 16068 --- [SpringApplicationShutdownHook] com.alibaba.nacos.common.remote.client   : Close current connection 1753413275707_192.168.163.1_61924
+20:07:46:765  INFO 16068 --- [nacos-grpc-client-executor-6409] c.a.n.c.remote.client.grpc.GrpcClient    : [1753413275707_192.168.163.1_61924]Ignore complete event,isRunning:false,isAbandon=false
+20:07:46:771  INFO 16068 --- [SpringApplicationShutdownHook] c.a.n.c.remote.client.grpc.GrpcClient    : Shutdown grpc executor java.util.concurrent.ThreadPoolExecutor@caa717[Running, pool size = 6, active threads = 0, queued tasks = 0, completed tasks = 6410]
+20:07:46:778  INFO 16068 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+20:07:46:787  INFO 16068 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

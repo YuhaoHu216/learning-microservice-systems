@@ -384,3 +384,22 @@ com.hmall.common.exception.BizIllegalException: 用户购物车课程不能超�
 15:58:17:458 DEBUG 12128 --- [http-nio-8082-exec-1] com.hmall.api.client.ItemClient          : [ItemClient#queryItemByIds] <--- END HTTP (1692-byte body)
 15:58:17:768  INFO 12128 --- [nacos-grpc-client-executor-46] com.alibaba.nacos.common.remote.client   : [1d2693b6-e4ae-40c6-bc4a-b6ae02b2c908] Receive server push request, request = NotifySubscriberRequest, requestId = 25
 15:58:17:768  INFO 12128 --- [nacos-grpc-client-executor-46] com.alibaba.nacos.common.remote.client   : [1d2693b6-e4ae-40c6-bc4a-b6ae02b2c908] Ack server push request, request = NotifySubscriberRequest, requestId = 25
+20:07:46:055  WARN 12128 --- [Thread-1] c.a.n.common.http.HttpClientBeanHolder   : [HttpClientBeanHolder] Start destroying common HttpClient
+20:07:46:055  WARN 12128 --- [Thread-5] c.a.nacos.common.notify.NotifyCenter     : [NotifyCenter] Start destroying Publisher
+20:07:46:058  WARN 12128 --- [Thread-5] c.a.nacos.common.notify.NotifyCenter     : [NotifyCenter] Destruction of the end
+20:07:46:059  WARN 12128 --- [Thread-1] c.a.n.common.http.HttpClientBeanHolder   : [HttpClientBeanHolder] Destruction of the end
+20:07:46:429  INFO 12128 --- [SpringContextShutdownHook] c.a.c.n.registry.NacosServiceRegistry    : De-registering from Nacos Server now...
+20:07:46:431  INFO 12128 --- [SpringContextShutdownHook] c.a.c.n.registry.NacosServiceRegistry    : De-registration finished.
+20:07:46:763  INFO 12128 --- [SpringContextShutdownHook] com.alibaba.nacos.common.remote.client   : Shutdown rpc client, set status to shutdown
+20:07:46:763  INFO 12128 --- [SpringContextShutdownHook] com.alibaba.nacos.common.remote.client   : Shutdown client event executor java.util.concurrent.ScheduledThreadPoolExecutor@41af7383[Running, pool size = 2, active threads = 2, queued tasks = 0, completed tasks = 0]
+20:07:46:763  INFO 12128 --- [SpringContextShutdownHook] com.alibaba.nacos.common.remote.client   : Close current connection 1753430121226_192.168.163.1_61693
+20:07:46:765  INFO 12128 --- [nacos-grpc-client-executor-3073] c.a.n.c.remote.client.grpc.GrpcClient    : [1753430121226_192.168.163.1_61693]Ignore complete event,isRunning:false,isAbandon=false
+20:07:46:770  INFO 12128 --- [SpringContextShutdownHook] c.a.n.c.remote.client.grpc.GrpcClient    : Shutdown grpc executor java.util.concurrent.ThreadPoolExecutor@33bfeb6[Running, pool size = 5, active threads = 0, queued tasks = 0, completed tasks = 3074]
+20:07:46:776  INFO 12128 --- [SpringContextShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+20:07:46:784  INFO 12128 --- [SpringContextShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+20:07:46:794  INFO 12128 --- [NettyClientSelector_RMROLE_1_1] i.s.c.r.n.AbstractNettyRemotingClient    : channel inactive: [id: 0xecb74ae8, L:/192.168.163.1:61613 ! R:/192.168.163.128:8099]
+20:07:46:794  INFO 12128 --- [NettyClientSelector_RMROLE_1_1] i.s.c.r.netty.NettyClientChannelManager  : return to pool, rm channel:[id: 0xecb74ae8, L:/192.168.163.1:61613 ! R:/192.168.163.128:8099]
+20:07:46:794  INFO 12128 --- [NettyClientSelector_RMROLE_1_1] i.s.core.rpc.netty.NettyPoolableFactory  : channel valid false,channel:[id: 0xecb74ae8, L:/192.168.163.1:61613 ! R:/192.168.163.128:8099]
+20:07:46:794  INFO 12128 --- [NettyClientSelector_RMROLE_1_1] i.s.core.rpc.netty.NettyPoolableFactory  : will destroy channel:[id: 0xecb74ae8, L:/192.168.163.1:61613 ! R:/192.168.163.128:8099]
+20:07:46:796  INFO 12128 --- [NettyClientSelector_RMROLE_1_1] i.s.c.r.n.AbstractNettyRemotingClient    : ChannelHandlerContext(AbstractNettyRemotingClient$ClientHandler#0, [id: 0xecb74ae8, L:/192.168.163.1:61613 ! R:/192.168.163.128:8099]) will closed
+20:07:46:796  INFO 12128 --- [NettyClientSelector_RMROLE_1_1] i.s.c.r.n.AbstractNettyRemotingClient    : ChannelHandlerContext(AbstractNettyRemotingClient$ClientHandler#0, [id: 0xecb74ae8, L:/192.168.163.1:61613 ! R:/192.168.163.128:8099]) will closed
