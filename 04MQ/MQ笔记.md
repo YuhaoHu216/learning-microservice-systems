@@ -128,7 +128,7 @@
 
 据统计，目前国内消息队列使用最多的还是RabbitMQ，再加上其各方面都比较均衡，稳定性也好，因此我们选择RabbitMQ来学习。
 
-# RabbitMQ
+# 2.RabbitMQ
 
 RabbitMQ是基于Erlang语言开发的开源消息通信中间件，官网地址：
 
@@ -223,3 +223,110 @@ RabbitMQ对应的架构如图：
 然后再次查看queues选项卡，会发现之前的队列已经看不到了
 
 这就是基于`virtual host `的隔离效果.
+
+# 3.SpringAMQP
+
+由于`RabbitMQ`采用了AMQP协议，因此它具备跨语言的特性。任何语言只要遵循AMQP协议收发消息，都可以与`RabbitMQ`交互。并且`RabbitMQ`官方也提供了各种不同语言的客户端。
+
+但是，RabbitMQ官方提供的Java客户端编码相对复杂，一般生产环境下我们更多会结合Spring来使用。而Spring的官方刚好基于RabbitMQ提供了这样一套消息收发的模板工具：SpringAMQP。并且还基于SpringBoot对其实现了自动装配，使用起来非常方便。
+
+SpringAmqp的官方地址：https://spring.io/projects/spring-amqp
+
+SpringAMQP提供了三个功能：
+
+- 自动声明队列、交换机及其绑定关系
+- 基于注解的监听器模式，异步接收消息
+- 封装了RabbitTemplate工具，用于发送消息
+
+## 快速入门
+
+
+
+在之前的案例中，我们都是经过交换机发送消息到队列，不过有时候为了测试方便，我们也可以直接向队列发送消息，跳过交换机。
+
+- publisher直接发送消息到队列
+- 消费者监听并处理队列中的消息
+
+**注意**：这种模式一般测试使用，很少在生产中使用。
+
+
+
+为了方便测试，我们现在控制台新建一个队列：simple.queue
+
+**消息发送**
+
+这里我们在demo工程里来作入门
+
+首先配置MQ地址，在`publisher`服务的`application.yml`中添加配置：
+
+```YAML
+spring:
+  rabbitmq:
+    host: 192.168.163.128 # 你的虚拟机IP
+    port: 5672 # 端口
+    virtual-host: /hmall # 虚拟主机
+    username: hmall # 用户名
+    password: 123 # 密码
+```
+
+然后在`publisher`服务中编写测试类`SpringAmqpTest`，并利用`RabbitTemplate`实现消息发送：
+
+```Java
+import org.junit.jupiter.api.Test;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+public class SpringAmqpTest {
+
+    @Autowired
+    private RabbitTemplate rabbitTemplate;
+
+    @Test
+    public void testSimpleQueue() {
+        // 队列名称
+        String queueName = "simple.queue";
+        // 消息
+        String message = "hello, spring amqp!";
+        // 发送消息
+        rabbitTemplate.convertAndSend(queueName, message);
+    }
+}
+```
+
+在控制台中就可以看到消息已经发送到队列中
+
+**消息接收**
+
+首先配置MQ地址，在`consumer`服务的`application.yml`中添加配置：
+
+```YAML
+spring:
+  rabbitmq:
+    host: 192.168.163.128 # 你的虚拟机IP
+    port: 5672 # 端口
+    virtual-host: /hmall # 虚拟主机
+    username: hmall # 用户名
+    password: 111111 # 密码
+```
+
+然后在`consumer`服务的`com.itheima.consumer.listener`包中新建一个类`SpringRabbitListener`，代码如下：
+
+```Java
+package com.itheima.consumer.listener;
+
+import org.springframework.amqp.rabbit.annotation.RabbitListener;
+import org.springframework.stereotype.Component;
+
+@Component
+public class SpringRabbitListener {
+        // 利用RabbitListener来声明要监听的队列信息
+    // 将来一旦监听的队列中有了消息，就会推送给当前服务，调用当前方法，处理消息。
+    // 可以看到方法体中接收的就是消息体的内容
+    @RabbitListener(queues = "simple.queue")
+    public void listenSimpleQueueMessage(String msg) throws InterruptedException {
+        System.out.println("spring 消费者接收到消息：【" + msg + "】");
+    }
+}
+```

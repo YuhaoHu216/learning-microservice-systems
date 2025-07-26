@@ -2,3 +2,4 @@
 project/hmall/logs
 .gitignore
 *.log
+*.gz
