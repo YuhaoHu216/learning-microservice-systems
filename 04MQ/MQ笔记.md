@@ -330,3 +330,84 @@ public class SpringRabbitListener {
     }
 }
 ```
+
+## WorkQueues模型
+
+Work queues，任务模型。简单来说就是**让多个消费者**绑定到一个队列，共同消费队列中的消息.
+
+当消息处理比较耗时的时候，可能生产消息的速度会远远大于消息的消费速度。长此以往，消息就会堆积越来越多，无法及时处理。
+
+此时就可以使用work 模型，**多个消费者共同处理消息处理，消息处理的速度就能大大提高**了。
+
+先来模拟这样的场景,先在控制台创建一个新的队列,命名为work.queue
+
+**消息发送**
+
+这次我们循环发送，模拟大量消息堆积现象。
+
+在publisher服务中的SpringAmqpTest类中添加一个测试方法：
+
+```Java
+/**
+     * workQueue
+     * 向队列中不停发送消息，模拟消息堆积。
+     */
+@Test
+public void testWorkQueue() throws InterruptedException {
+    // 队列名称
+    String queueName = "simple.queue";
+    // 消息
+    String message = "hello, message_";
+    for (int i = 0; i < 50; i++) {
+        // 发送消息，每20毫秒发送一次，相当于每秒发送50条消息
+        rabbitTemplate.convertAndSend(queueName, message + i);
+        Thread.sleep(20);
+    }
+}
+```
+
+**消息接收**
+
+要模拟多个消费者绑定同一个队列，我们在consumer服务的SpringRabbitListener中添加2个新的方法：
+
+```Java
+@RabbitListener(queues = "work.queue")
+public void listenWorkQueue1(String msg) throws InterruptedException {
+    System.out.println("消费者1接收到消息：【" + msg + "】" + LocalTime.now());
+    Thread.sleep(20);
+}
+
+@RabbitListener(queues = "work.queue")
+public void listenWorkQueue2(String msg) throws InterruptedException {
+    System.err.println("消费者2........接收到消息：【" + msg + "】" + LocalTime.now());
+    Thread.sleep(200);
+}
+```
+
+注意到这两消费者，都设置了`Thead.sleep`，模拟任务耗时：
+
+- 消费者1 sleep了20毫秒，相当于每秒钟处理50个消息
+- 消费者2 sleep了200毫秒，相当于每秒处理5个消息
+
+启动ConsumerApplication后，在执行publisher服务中刚刚编写的发送测试方法testWorkQueue。
+
+可以看到消费者1和消费者2竟然每人消费了25条消息：
+
+- 消费者1很快完成了自己的25条消息
+- 消费者2却在缓慢的处理自己的25条消息。
+
+也就是说消息是平均分配给每个消费者，并没有考虑到消费者的处理能力。导致1个消费者空闲，另一个消费者忙的不可开交。没有充分利用每一个消费者的能力，最终消息处理的耗时远远超过了1秒。这样显然是有问题的。
+
+在spring中有一个简单的配置，可以解决这个问题。我们修改consumer服务的application.yml文件，添加配置：
+
+```YAML
+spring:
+  rabbitmq:
+    listener:
+      simple:
+        prefetch: 1 # 每次只能获取一条消息，处理完成才能获取下一个消息
+```
+
+可以发现，由于消费者1处理速度较快，所以处理了更多的消息；消费者2处理速度较慢，只处理了6条消息。而最终总的执行耗时也在1秒左右，大大提升。
+
+正所谓能者多劳，这样充分利用了每一个消费者的处理能力，可以有效避免消息积压问题。
