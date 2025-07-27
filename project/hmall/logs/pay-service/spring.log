@@ -1,65 +1,507 @@
-22:20:28:855  INFO 31344 --- [main] com.hmall.pay.PayApplication             : Starting PayApplication using Java 11 on LAPTOP-HYH-PC1 with PID 31344 (D:\HYH\Desktop\Microservice\project\hmall\pay-service\target\classes started by HYH in D:\HYH\Desktop\Microservice\project\hmall)
-22:20:28:858 DEBUG 31344 --- [main] com.hmall.pay.PayApplication             : Running with Spring Boot v2.7.12, Spring v5.3.27
-22:20:28:858  INFO 31344 --- [main] com.hmall.pay.PayApplication             : The following 1 profile is active: "local"
-22:20:29:649  INFO 31344 --- [main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=01d8b01a-9dca-395a-8a21-45a8fef661c6
-22:20:29:881  INFO 31344 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8086 (http)
-22:20:29:889  INFO 31344 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-22:20:29:889  INFO 31344 --- [main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.75]
-22:20:29:982  INFO 31344 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
-22:20:29:982  INFO 31344 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1093 ms
-22:20:30:160  INFO 31344 --- [main] o.s.c.openfeign.FeignClientFactoryBean   : For 'user-service' URL not provided. Will try picking an instance via load-balancing.
-22:20:30:193  INFO 31344 --- [main] o.s.c.openfeign.FeignClientFactoryBean   : For 'trade-service' URL not provided. Will try picking an instance via load-balancing.
-22:20:32:493  INFO 31344 --- [main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
-22:20:32:515  INFO 31344 --- [main] pertySourcedRequestMappingHandlerMapping : Mapped URL path [/v2/api-docs] onto method [springfox.documentation.swagger2.web.Swagger2ControllerWebMvc#getDocumentation(String, HttpServletRequest)]
-22:20:33:882  INFO 31344 --- [main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
-22:20:33:991  INFO 31344 --- [main] com.alibaba.nacos.common.remote.client   : [RpcClientFactory] create a new rpc client of c3994496-ffbe-4d5b-acfd-fa80a2faec04
-22:20:34:019  INFO 31344 --- [main] org.reflections.Reflections              : Reflections took 15 ms to scan 1 urls, producing 3 keys and 6 values 
-22:20:34:037  INFO 31344 --- [main] org.reflections.Reflections              : Reflections took 6 ms to scan 1 urls, producing 4 keys and 9 values 
-22:20:34:044  INFO 31344 --- [main] org.reflections.Reflections              : Reflections took 6 ms to scan 1 urls, producing 3 keys and 10 values 
-22:20:34:047  WARN 31344 --- [main] org.reflections.Reflections              : given scan urls are empty. set urls in the configuration
-22:20:34:053  INFO 31344 --- [main] org.reflections.Reflections              : Reflections took 6 ms to scan 1 urls, producing 1 keys and 5 values 
-22:20:34:060  INFO 31344 --- [main] org.reflections.Reflections              : Reflections took 6 ms to scan 1 urls, producing 1 keys and 7 values 
-22:20:34:068  INFO 31344 --- [main] org.reflections.Reflections              : Reflections took 6 ms to scan 1 urls, producing 2 keys and 8 values 
-22:20:34:070  WARN 31344 --- [main] org.reflections.Reflections              : given scan urls are empty. set urls in the configuration
-22:20:34:070  INFO 31344 --- [main] com.alibaba.nacos.common.remote.client   : [c3994496-ffbe-4d5b-acfd-fa80a2faec04] RpcClient init label, labels = {module=naming, source=sdk}
-22:20:34:071  INFO 31344 --- [main] com.alibaba.nacos.common.remote.client   : [c3994496-ffbe-4d5b-acfd-fa80a2faec04] RpcClient init, ServerListFactory = com.alibaba.nacos.client.naming.core.ServerListManager
-22:20:34:071  INFO 31344 --- [main] com.alibaba.nacos.common.remote.client   : [c3994496-ffbe-4d5b-acfd-fa80a2faec04] Registry connection listener to current client:com.alibaba.nacos.client.naming.remote.gprc.redo.NamingGrpcRedoService
-22:20:34:071  INFO 31344 --- [main] com.alibaba.nacos.common.remote.client   : [c3994496-ffbe-4d5b-acfd-fa80a2faec04] Register server push request handler:com.alibaba.nacos.client.naming.remote.gprc.NamingPushRequestHandler
-22:20:34:073  INFO 31344 --- [main] com.alibaba.nacos.common.remote.client   : [c3994496-ffbe-4d5b-acfd-fa80a2faec04] Try to connect to server on start up, server: {serverIp = '192.168.163.128', server main port = 8848}
-22:20:35:152  INFO 31344 --- [main] com.alibaba.nacos.common.remote.client   : [c3994496-ffbe-4d5b-acfd-fa80a2faec04] Success to connect to server [192.168.163.128:8848] on start up, connectionId = 1753107633206_192.168.163.1_54661
-22:20:35:153  INFO 31344 --- [main] com.alibaba.nacos.common.remote.client   : [c3994496-ffbe-4d5b-acfd-fa80a2faec04] Register server push request handler:com.alibaba.nacos.common.remote.client.RpcClient$ConnectResetRequestHandler
-22:20:35:153  INFO 31344 --- [com.alibaba.nacos.client.remote.worker] com.alibaba.nacos.common.remote.client   : [c3994496-ffbe-4d5b-acfd-fa80a2faec04] Notify connected event to listeners.
-22:20:35:154  INFO 31344 --- [main] com.alibaba.nacos.common.remote.client   : [c3994496-ffbe-4d5b-acfd-fa80a2faec04] Register server push request handler:com.alibaba.nacos.common.remote.client.RpcClient$$Lambda$974/0x0000000800747040
-22:20:35:209  INFO 31344 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8086 (http) with context path ''
-22:20:35:217  INFO 31344 --- [main] c.a.c.n.registry.NacosServiceRegistry    : nacos registry, DEFAULT_GROUP pay-service 192.168.163.1:8086 register finished
-22:20:35:742  INFO 31344 --- [nacos-grpc-client-executor-8] com.alibaba.nacos.common.remote.client   : [c3994496-ffbe-4d5b-acfd-fa80a2faec04] Receive server push request, request = NotifySubscriberRequest, requestId = 27
-22:20:35:751  INFO 31344 --- [nacos-grpc-client-executor-8] com.alibaba.nacos.common.remote.client   : [c3994496-ffbe-4d5b-acfd-fa80a2faec04] Ack server push request, request = NotifySubscriberRequest, requestId = 27
-22:20:36:556  INFO 31344 --- [main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
-22:20:36:557  INFO 31344 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Documentation plugins bootstrapped
-22:20:36:559  INFO 31344 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Found 1 custom documentation plugin(s)
-22:20:36:574  INFO 31344 --- [main] s.d.s.w.s.ApiListingReferenceScanner     : Scanning for api listing references
-22:20:36:631  INFO 31344 --- [main] com.hmall.pay.PayApplication             : Started PayApplication in 9.564 seconds (JVM running for 10.21)
-22:21:23:427  INFO 31344 --- [http-nio-8086-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-22:21:23:427  INFO 31344 --- [http-nio-8086-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-22:21:23:428  INFO 31344 --- [http-nio-8086-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
-22:21:23:520  INFO 31344 --- [http-nio-8086-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-22:21:23:679  INFO 31344 --- [http-nio-8086-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-22:21:23:684 DEBUG 31344 --- [http-nio-8086-exec-1] c.h.pay.mapper.PayOrderMapper.selectOne  : ==>  Preparing: SELECT id,biz_order_no,pay_order_no,biz_user_id,pay_channel_code,amount,pay_type,status,expand_json,result_code,result_msg,pay_success_time,pay_over_time,qr_code_url,create_time,update_time,creater,updater,is_delete FROM pay_order WHERE (biz_order_no = ?)
-22:21:23:697 DEBUG 31344 --- [http-nio-8086-exec-1] c.h.pay.mapper.PayOrderMapper.selectOne  : ==> Parameters: 1947300877555511298(Long)
-22:21:23:711 DEBUG 31344 --- [http-nio-8086-exec-1] c.h.pay.mapper.PayOrderMapper.selectOne  : <==      Total: 0
-22:21:23:743 DEBUG 31344 --- [http-nio-8086-exec-1] c.h.pay.mapper.PayOrderMapper.insert     : ==>  Preparing: INSERT INTO pay_order ( id, biz_order_no, pay_order_no, biz_user_id, pay_channel_code, amount, pay_type, status, pay_over_time ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ? )
-22:21:23:745 DEBUG 31344 --- [http-nio-8086-exec-1] c.h.pay.mapper.PayOrderMapper.insert     : ==> Parameters: 1947300880797683714(Long), 1947300877555511298(Long), 1947300880797683713(Long), 2(Long), balance(String), 71800(Integer), 5(Integer), 1(Integer), 2025-07-22T00:21:23.739722700(LocalDateTime)
-22:21:23:748 DEBUG 31344 --- [http-nio-8086-exec-1] c.h.pay.mapper.PayOrderMapper.insert     : <==    Updates: 1
-22:26:34:097  WARN 31344 --- [Thread-4] c.a.nacos.common.notify.NotifyCenter     : [NotifyCenter] Start destroying Publisher
-22:26:34:097  WARN 31344 --- [Thread-7] c.a.n.common.http.HttpClientBeanHolder   : [HttpClientBeanHolder] Start destroying common HttpClient
-22:26:34:097  WARN 31344 --- [Thread-4] c.a.nacos.common.notify.NotifyCenter     : [NotifyCenter] Destruction of the end
-22:26:34:098  WARN 31344 --- [Thread-7] c.a.n.common.http.HttpClientBeanHolder   : [HttpClientBeanHolder] Destruction of the end
-22:26:34:512  INFO 31344 --- [SpringApplicationShutdownHook] c.a.c.n.registry.NacosServiceRegistry    : De-registering from Nacos Server now...
-22:26:34:517  INFO 31344 --- [SpringApplicationShutdownHook] c.a.c.n.registry.NacosServiceRegistry    : De-registration finished.
-22:26:34:838  INFO 31344 --- [SpringApplicationShutdownHook] com.alibaba.nacos.common.remote.client   : Shutdown rpc client, set status to shutdown
-22:26:34:838  INFO 31344 --- [SpringApplicationShutdownHook] com.alibaba.nacos.common.remote.client   : Shutdown client event executor java.util.concurrent.ScheduledThreadPoolExecutor@1fca9e4c[Running, pool size = 2, active threads = 2, queued tasks = 0, completed tasks = 0]
-22:26:34:838  INFO 31344 --- [SpringApplicationShutdownHook] com.alibaba.nacos.common.remote.client   : Close current connection 1753107633206_192.168.163.1_54661
-22:26:34:841  INFO 31344 --- [nacos-grpc-client-executor-86] c.a.n.c.remote.client.grpc.GrpcClient    : [1753107633206_192.168.163.1_54661]Ignore complete event,isRunning:false,isAbandon=false
-22:26:34:843  INFO 31344 --- [SpringApplicationShutdownHook] c.a.n.c.remote.client.grpc.GrpcClient    : Shutdown grpc executor java.util.concurrent.ThreadPoolExecutor@36e586c8[Running, pool size = 4, active threads = 0, queued tasks = 0, completed tasks = 87]
-22:26:34:847  INFO 31344 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-22:26:34:859  INFO 31344 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+18:27:21:150  INFO 18232 --- [main] com.hmall.pay.PayApplication             : Starting PayApplication using Java 11 on LAPTOP-HYH-PC1 with PID 18232 (D:\HYH\Desktop\Microservice\project\hmall\pay-service\target\classes started by HYH in D:\HYH\Desktop\Microservice\project\hmall)
+18:27:21:156 DEBUG 18232 --- [main] com.hmall.pay.PayApplication             : Running with Spring Boot v2.7.12, Spring v5.3.27
+18:27:21:157  INFO 18232 --- [main] com.hmall.pay.PayApplication             : The following 1 profile is active: "local"
+18:27:22:451  INFO 18232 --- [main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=3ca7418c-d5dd-3997-baa2-cb984f7a25f2
+18:27:22:858  INFO 18232 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8086 (http)
+18:27:22:866  INFO 18232 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+18:27:22:866  INFO 18232 --- [main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.75]
+18:27:23:062  INFO 18232 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+18:27:23:062  INFO 18232 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1837 ms
+18:27:23:238  INFO 18232 --- [main] o.s.c.openfeign.FeignClientFactoryBean   : For 'user-service' URL not provided. Will try picking an instance via load-balancing.
+18:27:23:290  INFO 18232 --- [main] o.s.c.openfeign.FeignClientFactoryBean   : For 'trade-service' URL not provided. Will try picking an instance via load-balancing.
+18:27:26:179  INFO 18232 --- [main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+18:27:26:205  INFO 18232 --- [main] pertySourcedRequestMappingHandlerMapping : Mapped URL path [/v2/api-docs] onto method [springfox.documentation.swagger2.web.Swagger2ControllerWebMvc#getDocumentation(String, HttpServletRequest)]
+18:27:27:737  INFO 18232 --- [main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+18:27:27:880  INFO 18232 --- [main] com.alibaba.nacos.common.remote.client   : [RpcClientFactory] create a new rpc client of 4fea0767-e28a-4b42-8192-62284cf24524
+18:27:27:912  INFO 18232 --- [main] org.reflections.Reflections              : Reflections took 18 ms to scan 1 urls, producing 3 keys and 6 values 
+18:27:27:931  INFO 18232 --- [main] org.reflections.Reflections              : Reflections took 8 ms to scan 1 urls, producing 4 keys and 9 values 
+18:27:27:939  INFO 18232 --- [main] org.reflections.Reflections              : Reflections took 5 ms to scan 1 urls, producing 3 keys and 10 values 
+18:27:27:940  WARN 18232 --- [main] org.reflections.Reflections              : given scan urls are empty. set urls in the configuration
+18:27:27:947  INFO 18232 --- [main] org.reflections.Reflections              : Reflections took 5 ms to scan 1 urls, producing 1 keys and 5 values 
+18:27:27:954  INFO 18232 --- [main] org.reflections.Reflections              : Reflections took 6 ms to scan 1 urls, producing 1 keys and 7 values 
+18:27:27:962  INFO 18232 --- [main] org.reflections.Reflections              : Reflections took 6 ms to scan 1 urls, producing 2 keys and 8 values 
+18:27:27:964  WARN 18232 --- [main] org.reflections.Reflections              : given scan urls are empty. set urls in the configuration
+18:27:27:964  INFO 18232 --- [main] com.alibaba.nacos.common.remote.client   : [4fea0767-e28a-4b42-8192-62284cf24524] RpcClient init label, labels = {module=naming, source=sdk}
+18:27:27:966  INFO 18232 --- [main] com.alibaba.nacos.common.remote.client   : [4fea0767-e28a-4b42-8192-62284cf24524] RpcClient init, ServerListFactory = com.alibaba.nacos.client.naming.core.ServerListManager
+18:27:27:966  INFO 18232 --- [main] com.alibaba.nacos.common.remote.client   : [4fea0767-e28a-4b42-8192-62284cf24524] Registry connection listener to current client:com.alibaba.nacos.client.naming.remote.gprc.redo.NamingGrpcRedoService
+18:27:27:966  INFO 18232 --- [main] com.alibaba.nacos.common.remote.client   : [4fea0767-e28a-4b42-8192-62284cf24524] Register server push request handler:com.alibaba.nacos.client.naming.remote.gprc.NamingPushRequestHandler
+18:27:27:968  INFO 18232 --- [main] com.alibaba.nacos.common.remote.client   : [4fea0767-e28a-4b42-8192-62284cf24524] Try to connect to server on start up, server: {serverIp = '192.168.163.128', server main port = 8848}
+18:27:29:244  INFO 18232 --- [main] com.alibaba.nacos.common.remote.client   : [4fea0767-e28a-4b42-8192-62284cf24524] Success to connect to server [192.168.163.128:8848] on start up, connectionId = 1753612046072_192.168.163.1_64578
+18:27:29:245  INFO 18232 --- [com.alibaba.nacos.client.remote.worker] com.alibaba.nacos.common.remote.client   : [4fea0767-e28a-4b42-8192-62284cf24524] Notify connected event to listeners.
+18:27:29:245  INFO 18232 --- [main] com.alibaba.nacos.common.remote.client   : [4fea0767-e28a-4b42-8192-62284cf24524] Register server push request handler:com.alibaba.nacos.common.remote.client.RpcClient$ConnectResetRequestHandler
+18:27:29:246  INFO 18232 --- [main] com.alibaba.nacos.common.remote.client   : [4fea0767-e28a-4b42-8192-62284cf24524] Register server push request handler:com.alibaba.nacos.common.remote.client.RpcClient$$Lambda$1067/0x0000000800763440
+18:27:29:292  INFO 18232 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8086 (http) with context path ''
+18:27:29:303  INFO 18232 --- [main] c.a.c.n.registry.NacosServiceRegistry    : nacos registry, DEFAULT_GROUP pay-service 192.168.163.1:8086 register finished
+18:27:29:845  INFO 18232 --- [nacos-grpc-client-executor-9] com.alibaba.nacos.common.remote.client   : [4fea0767-e28a-4b42-8192-62284cf24524] Receive server push request, request = NotifySubscriberRequest, requestId = 8
+18:27:29:865  INFO 18232 --- [nacos-grpc-client-executor-9] com.alibaba.nacos.common.remote.client   : [4fea0767-e28a-4b42-8192-62284cf24524] Ack server push request, request = NotifySubscriberRequest, requestId = 8
+18:27:30:569  INFO 18232 --- [main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+18:27:30:570  INFO 18232 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Documentation plugins bootstrapped
+18:27:30:572  INFO 18232 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Found 1 custom documentation plugin(s)
+18:27:30:588  INFO 18232 --- [main] s.d.s.w.s.ApiListingReferenceScanner     : Scanning for api listing references
+18:27:30:645  INFO 18232 --- [main] com.hmall.pay.PayApplication             : Started PayApplication in 11.677 seconds (JVM running for 12.673)
+18:29:04:430  INFO 18232 --- [http-nio-8086-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+18:29:04:430  INFO 18232 --- [http-nio-8086-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+18:29:04:431  INFO 18232 --- [http-nio-8086-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+18:29:04:515  INFO 18232 --- [http-nio-8086-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+18:29:04:650  INFO 18232 --- [http-nio-8086-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+18:29:04:655 DEBUG 18232 --- [http-nio-8086-exec-1] c.h.pay.mapper.PayOrderMapper.selectOne  : ==>  Preparing: SELECT id,biz_order_no,pay_order_no,biz_user_id,pay_channel_code,amount,pay_type,status,expand_json,result_code,result_msg,pay_success_time,pay_over_time,qr_code_url,create_time,update_time,creater,updater,is_delete FROM pay_order WHERE (biz_order_no = ?)
+18:29:04:670 DEBUG 18232 --- [http-nio-8086-exec-1] c.h.pay.mapper.PayOrderMapper.selectOne  : ==> Parameters: 1949416737959096321(Long)
+18:29:04:685 DEBUG 18232 --- [http-nio-8086-exec-1] c.h.pay.mapper.PayOrderMapper.selectOne  : <==      Total: 0
+18:29:04:716 DEBUG 18232 --- [http-nio-8086-exec-1] c.h.pay.mapper.PayOrderMapper.insert     : ==>  Preparing: INSERT INTO pay_order ( id, biz_order_no, pay_order_no, biz_user_id, pay_channel_code, amount, pay_type, status, pay_over_time ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ? )
+18:29:04:718 DEBUG 18232 --- [http-nio-8086-exec-1] c.h.pay.mapper.PayOrderMapper.insert     : ==> Parameters: 1949416743474667522(Long), 1949416737959096321(Long), 1949416743474667521(Long), 1(Long), balance(String), 193700(Integer), 5(Integer), 1(Integer), 2025-07-27T20:29:04.712907800(LocalDateTime)
+18:29:04:722 DEBUG 18232 --- [http-nio-8086-exec-1] c.h.pay.mapper.PayOrderMapper.insert     : <==    Updates: 1
+18:29:27:513 DEBUG 18232 --- [http-nio-8086-exec-2] c.h.p.mapper.PayOrderMapper.selectById   : ==>  Preparing: SELECT id,biz_order_no,pay_order_no,biz_user_id,pay_channel_code,amount,pay_type,status,expand_json,result_code,result_msg,pay_success_time,pay_over_time,qr_code_url,create_time,update_time,creater,updater,is_delete FROM pay_order WHERE id=?
+18:29:27:513 DEBUG 18232 --- [http-nio-8086-exec-2] c.h.p.mapper.PayOrderMapper.selectById   : ==> Parameters: 1949416743474667522(Long)
+18:29:27:517 DEBUG 18232 --- [http-nio-8086-exec-2] c.h.p.mapper.PayOrderMapper.selectById   : <==      Total: 1
+18:29:27:520 DEBUG 18232 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] ---> PUT http://user-service/users/money/deduct?pw=123&amount=193700 HTTP/1.1
+18:29:27:520 DEBUG 18232 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] user-info: 1
+18:29:27:520 DEBUG 18232 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] ---> END HTTP (0-byte body)
+18:29:27:690 DEBUG 18232 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] <--- HTTP/1.1 200 (168ms)
+18:29:27:690 DEBUG 18232 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] connection: keep-alive
+18:29:27:690 DEBUG 18232 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] content-length: 0
+18:29:27:690 DEBUG 18232 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] date: Sun, 27 Jul 2025 10:29:27 GMT
+18:29:27:690 DEBUG 18232 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] keep-alive: timeout=60
+18:29:27:690 DEBUG 18232 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] 
+18:29:27:690 DEBUG 18232 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] <--- END HTTP (0-byte body)
+18:29:27:693 DEBUG 18232 --- [http-nio-8086-exec-2] c.h.pay.mapper.PayOrderMapper.update     : ==>  Preparing: UPDATE pay_order SET status=?,pay_success_time=? WHERE (id = ? AND status IN (?,?))
+18:29:27:694 DEBUG 18232 --- [http-nio-8086-exec-2] c.h.pay.mapper.PayOrderMapper.update     : ==> Parameters: 3(Integer), 2025-07-27T18:29:27.690181200(LocalDateTime), 1949416743474667522(Long), 0(Integer), 1(Integer)
+18:29:27:696 DEBUG 18232 --- [http-nio-8086-exec-2] c.h.pay.mapper.PayOrderMapper.update     : <==    Updates: 1
+18:29:27:700  INFO 18232 --- [http-nio-8086-exec-2] o.s.a.r.c.CachingConnectionFactory       : Attempting to connect to: [192.168.163.128:5672]
+18:29:27:723  INFO 18232 --- [http-nio-8086-exec-2] o.s.a.r.c.CachingConnectionFactory       : Created new connection: rabbitConnectionFactory#5f45bc8e:0/SimpleConnection@38e74e54 [delegate=amqp://hmall@192.168.163.128:5672//hmall, localPort= 64743]
+18:29:27:744 ERROR 18232 --- [AMQP Connection 192.168.163.128:5672] o.s.a.r.c.CachingConnectionFactory       : Shutdown Signal: channel error; protocol method: #method<channel.close>(reply-code=404, reply-text=NOT_FOUND - no exchange 'pay.direct' in vhost '/hmall', class-id=60, method-id=40)
+18:29:28:133  INFO 18232 --- [nacos-grpc-client-executor-36] com.alibaba.nacos.common.remote.client   : [4fea0767-e28a-4b42-8192-62284cf24524] Receive server push request, request = NotifySubscriberRequest, requestId = 18
+18:29:28:133  INFO 18232 --- [nacos-grpc-client-executor-36] com.alibaba.nacos.common.remote.client   : [4fea0767-e28a-4b42-8192-62284cf24524] Ack server push request, request = NotifySubscriberRequest, requestId = 18
+18:36:51:060 DEBUG 18232 --- [http-nio-8086-exec-4] c.h.pay.mapper.PayOrderMapper.selectOne  : ==>  Preparing: SELECT id,biz_order_no,pay_order_no,biz_user_id,pay_channel_code,amount,pay_type,status,expand_json,result_code,result_msg,pay_success_time,pay_over_time,qr_code_url,create_time,update_time,creater,updater,is_delete FROM pay_order WHERE (biz_order_no = ?)
+18:36:51:061 DEBUG 18232 --- [http-nio-8086-exec-4] c.h.pay.mapper.PayOrderMapper.selectOne  : ==> Parameters: 1949418698011881473(Long)
+18:36:51:062 DEBUG 18232 --- [http-nio-8086-exec-4] c.h.pay.mapper.PayOrderMapper.selectOne  : <==      Total: 0
+18:36:51:064 DEBUG 18232 --- [http-nio-8086-exec-4] c.h.pay.mapper.PayOrderMapper.insert     : ==>  Preparing: INSERT INTO pay_order ( id, biz_order_no, pay_order_no, biz_user_id, pay_channel_code, amount, pay_type, status, pay_over_time ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ? )
+18:36:51:065 DEBUG 18232 --- [http-nio-8086-exec-4] c.h.pay.mapper.PayOrderMapper.insert     : ==> Parameters: 1949418699488337922(Long), 1949418698011881473(Long), 1949418699488337921(Long), 1(Long), balance(String), 35400(Integer), 5(Integer), 1(Integer), 2025-07-27T20:36:51.063629300(LocalDateTime)
+18:36:51:068 DEBUG 18232 --- [http-nio-8086-exec-4] c.h.pay.mapper.PayOrderMapper.insert     : <==    Updates: 1
+18:36:54:599 DEBUG 18232 --- [http-nio-8086-exec-9] c.h.p.mapper.PayOrderMapper.selectById   : ==>  Preparing: SELECT id,biz_order_no,pay_order_no,biz_user_id,pay_channel_code,amount,pay_type,status,expand_json,result_code,result_msg,pay_success_time,pay_over_time,qr_code_url,create_time,update_time,creater,updater,is_delete FROM pay_order WHERE id=?
+18:36:54:599 DEBUG 18232 --- [http-nio-8086-exec-9] c.h.p.mapper.PayOrderMapper.selectById   : ==> Parameters: 1949418699488337922(Long)
+18:36:54:601 DEBUG 18232 --- [http-nio-8086-exec-9] c.h.p.mapper.PayOrderMapper.selectById   : <==      Total: 1
+18:36:54:601 DEBUG 18232 --- [http-nio-8086-exec-9] com.hmall.api.client.UserClient          : [UserClient#deductMoney] ---> PUT http://user-service/users/money/deduct?pw=123&amount=35400 HTTP/1.1
+18:36:54:601 DEBUG 18232 --- [http-nio-8086-exec-9] com.hmall.api.client.UserClient          : [UserClient#deductMoney] user-info: 1
+18:36:54:602 DEBUG 18232 --- [http-nio-8086-exec-9] com.hmall.api.client.UserClient          : [UserClient#deductMoney] ---> END HTTP (0-byte body)
+18:36:54:681 DEBUG 18232 --- [http-nio-8086-exec-9] com.hmall.api.client.UserClient          : [UserClient#deductMoney] <--- HTTP/1.1 200 (79ms)
+18:36:54:681 DEBUG 18232 --- [http-nio-8086-exec-9] com.hmall.api.client.UserClient          : [UserClient#deductMoney] connection: keep-alive
+18:36:54:681 DEBUG 18232 --- [http-nio-8086-exec-9] com.hmall.api.client.UserClient          : [UserClient#deductMoney] content-length: 0
+18:36:54:682 DEBUG 18232 --- [http-nio-8086-exec-9] com.hmall.api.client.UserClient          : [UserClient#deductMoney] date: Sun, 27 Jul 2025 10:36:54 GMT
+18:36:54:682 DEBUG 18232 --- [http-nio-8086-exec-9] com.hmall.api.client.UserClient          : [UserClient#deductMoney] keep-alive: timeout=60
+18:36:54:682 DEBUG 18232 --- [http-nio-8086-exec-9] com.hmall.api.client.UserClient          : [UserClient#deductMoney] 
+18:36:54:682 DEBUG 18232 --- [http-nio-8086-exec-9] com.hmall.api.client.UserClient          : [UserClient#deductMoney] <--- END HTTP (0-byte body)
+18:36:54:683 DEBUG 18232 --- [http-nio-8086-exec-9] c.h.pay.mapper.PayOrderMapper.update     : ==>  Preparing: UPDATE pay_order SET status=?,pay_success_time=? WHERE (id = ? AND status IN (?,?))
+18:36:54:684 DEBUG 18232 --- [http-nio-8086-exec-9] c.h.pay.mapper.PayOrderMapper.update     : ==> Parameters: 3(Integer), 2025-07-27T18:36:54.682226800(LocalDateTime), 1949418699488337922(Long), 0(Integer), 1(Integer)
+18:36:54:685 DEBUG 18232 --- [http-nio-8086-exec-9] c.h.pay.mapper.PayOrderMapper.update     : <==    Updates: 1
+18:36:54:690 ERROR 18232 --- [AMQP Connection 192.168.163.128:5672] o.s.a.r.c.CachingConnectionFactory       : Shutdown Signal: channel error; protocol method: #method<channel.close>(reply-code=404, reply-text=NOT_FOUND - no exchange 'pay.direct' in vhost '/hmall', class-id=60, method-id=40)
+19:10:28:764 DEBUG 18232 --- [http-nio-8086-exec-7] c.h.pay.mapper.PayOrderMapper.selectOne  : ==>  Preparing: SELECT id,biz_order_no,pay_order_no,biz_user_id,pay_channel_code,amount,pay_type,status,expand_json,result_code,result_msg,pay_success_time,pay_over_time,qr_code_url,create_time,update_time,creater,updater,is_delete FROM pay_order WHERE (biz_order_no = ?)
+19:10:28:766 DEBUG 18232 --- [http-nio-8086-exec-7] c.h.pay.mapper.PayOrderMapper.selectOne  : ==> Parameters: 1949427160838090753(Long)
+19:10:28:767 DEBUG 18232 --- [http-nio-8086-exec-7] c.h.pay.mapper.PayOrderMapper.selectOne  : <==      Total: 0
+19:10:28:768 DEBUG 18232 --- [http-nio-8086-exec-7] c.h.pay.mapper.PayOrderMapper.insert     : ==>  Preparing: INSERT INTO pay_order ( id, biz_order_no, pay_order_no, biz_user_id, pay_channel_code, amount, pay_type, status, pay_over_time ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ? )
+19:10:28:769 DEBUG 18232 --- [http-nio-8086-exec-7] c.h.pay.mapper.PayOrderMapper.insert     : ==> Parameters: 1949427162327130115(Long), 1949427160838090753(Long), 1949427162327130114(Long), 1(Long), balance(String), 144600(Integer), 5(Integer), 1(Integer), 2025-07-27T21:10:28.768115300(LocalDateTime)
+19:10:28:770 DEBUG 18232 --- [http-nio-8086-exec-7] c.h.pay.mapper.PayOrderMapper.insert     : <==    Updates: 1
+19:10:48:137 DEBUG 18232 --- [http-nio-8086-exec-8] c.h.p.mapper.PayOrderMapper.selectById   : ==>  Preparing: SELECT id,biz_order_no,pay_order_no,biz_user_id,pay_channel_code,amount,pay_type,status,expand_json,result_code,result_msg,pay_success_time,pay_over_time,qr_code_url,create_time,update_time,creater,updater,is_delete FROM pay_order WHERE id=?
+19:10:48:138 DEBUG 18232 --- [http-nio-8086-exec-8] c.h.p.mapper.PayOrderMapper.selectById   : ==> Parameters: 1949427162327130115(Long)
+19:10:48:139 DEBUG 18232 --- [http-nio-8086-exec-8] c.h.p.mapper.PayOrderMapper.selectById   : <==      Total: 1
+19:10:48:140 DEBUG 18232 --- [http-nio-8086-exec-8] com.hmall.api.client.UserClient          : [UserClient#deductMoney] ---> PUT http://user-service/users/money/deduct?pw=123&amount=144600 HTTP/1.1
+19:10:48:140 DEBUG 18232 --- [http-nio-8086-exec-8] com.hmall.api.client.UserClient          : [UserClient#deductMoney] user-info: 1
+19:10:48:140 DEBUG 18232 --- [http-nio-8086-exec-8] com.hmall.api.client.UserClient          : [UserClient#deductMoney] ---> END HTTP (0-byte body)
+19:10:48:218 DEBUG 18232 --- [http-nio-8086-exec-8] com.hmall.api.client.UserClient          : [UserClient#deductMoney] <--- HTTP/1.1 200 (77ms)
+19:10:48:218 DEBUG 18232 --- [http-nio-8086-exec-8] com.hmall.api.client.UserClient          : [UserClient#deductMoney] connection: keep-alive
+19:10:48:218 DEBUG 18232 --- [http-nio-8086-exec-8] com.hmall.api.client.UserClient          : [UserClient#deductMoney] content-length: 0
+19:10:48:218 DEBUG 18232 --- [http-nio-8086-exec-8] com.hmall.api.client.UserClient          : [UserClient#deductMoney] date: Sun, 27 Jul 2025 11:10:48 GMT
+19:10:48:218 DEBUG 18232 --- [http-nio-8086-exec-8] com.hmall.api.client.UserClient          : [UserClient#deductMoney] keep-alive: timeout=60
+19:10:48:218 DEBUG 18232 --- [http-nio-8086-exec-8] com.hmall.api.client.UserClient          : [UserClient#deductMoney] 
+19:10:48:218 DEBUG 18232 --- [http-nio-8086-exec-8] com.hmall.api.client.UserClient          : [UserClient#deductMoney] <--- END HTTP (0-byte body)
+19:10:48:219 DEBUG 18232 --- [http-nio-8086-exec-8] c.h.pay.mapper.PayOrderMapper.update     : ==>  Preparing: UPDATE pay_order SET status=?,pay_success_time=? WHERE (id = ? AND status IN (?,?))
+19:10:48:220 DEBUG 18232 --- [http-nio-8086-exec-8] c.h.pay.mapper.PayOrderMapper.update     : ==> Parameters: 3(Integer), 2025-07-27T19:10:48.218637600(LocalDateTime), 1949427162327130115(Long), 0(Integer), 1(Integer)
+19:10:48:222 DEBUG 18232 --- [http-nio-8086-exec-8] c.h.pay.mapper.PayOrderMapper.update     : <==    Updates: 1
+19:10:48:224 ERROR 18232 --- [AMQP Connection 192.168.163.128:5672] o.s.a.r.c.CachingConnectionFactory       : Shutdown Signal: channel error; protocol method: #method<channel.close>(reply-code=404, reply-text=NOT_FOUND - no exchange 'pay.direct' in vhost '/hmall', class-id=60, method-id=40)
+19:13:37:091  WARN 18232 --- [Thread-7] c.a.n.common.http.HttpClientBeanHolder   : [HttpClientBeanHolder] Start destroying common HttpClient
+19:13:37:091  WARN 18232 --- [Thread-4] c.a.nacos.common.notify.NotifyCenter     : [NotifyCenter] Start destroying Publisher
+19:13:37:092  WARN 18232 --- [Thread-4] c.a.nacos.common.notify.NotifyCenter     : [NotifyCenter] Destruction of the end
+19:13:37:092  WARN 18232 --- [Thread-7] c.a.n.common.http.HttpClientBeanHolder   : [HttpClientBeanHolder] Destruction of the end
+19:13:37:285  INFO 18232 --- [SpringApplicationShutdownHook] c.a.c.n.registry.NacosServiceRegistry    : De-registering from Nacos Server now...
+19:13:37:287  INFO 18232 --- [SpringApplicationShutdownHook] c.a.c.n.registry.NacosServiceRegistry    : De-registration finished.
+19:13:37:606  INFO 18232 --- [SpringApplicationShutdownHook] com.alibaba.nacos.common.remote.client   : Shutdown rpc client, set status to shutdown
+19:13:37:606  INFO 18232 --- [SpringApplicationShutdownHook] com.alibaba.nacos.common.remote.client   : Shutdown client event executor java.util.concurrent.ScheduledThreadPoolExecutor@54fea054[Running, pool size = 2, active threads = 2, queued tasks = 0, completed tasks = 0]
+19:13:37:606  INFO 18232 --- [SpringApplicationShutdownHook] com.alibaba.nacos.common.remote.client   : Close current connection 1753612046072_192.168.163.1_64578
+19:13:37:607  INFO 18232 --- [nacos-grpc-client-executor-600] c.a.n.c.remote.client.grpc.GrpcClient    : [1753612046072_192.168.163.1_64578]Ignore complete event,isRunning:false,isAbandon=false
+19:13:37:610  INFO 18232 --- [SpringApplicationShutdownHook] c.a.n.c.remote.client.grpc.GrpcClient    : Shutdown grpc executor java.util.concurrent.ThreadPoolExecutor@6244f8b7[Running, pool size = 6, active threads = 0, queued tasks = 0, completed tasks = 601]
+19:13:37:613  INFO 18232 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+19:13:37:621  INFO 18232 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+19:13:42:152  INFO 21020 --- [main] com.hmall.pay.PayApplication             : Starting PayApplication using Java 11 on LAPTOP-HYH-PC1 with PID 21020 (D:\HYH\Desktop\Microservice\project\hmall\pay-service\target\classes started by HYH in D:\HYH\Desktop\Microservice\project\hmall)
+19:13:42:154 DEBUG 21020 --- [main] com.hmall.pay.PayApplication             : Running with Spring Boot v2.7.12, Spring v5.3.27
+19:13:42:154  INFO 21020 --- [main] com.hmall.pay.PayApplication             : The following 1 profile is active: "local"
+19:13:42:942  INFO 21020 --- [main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=3ca7418c-d5dd-3997-baa2-cb984f7a25f2
+19:13:43:220  INFO 21020 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8086 (http)
+19:13:43:230  INFO 21020 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+19:13:43:230  INFO 21020 --- [main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.75]
+19:13:43:329  INFO 21020 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+19:13:43:330  INFO 21020 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1146 ms
+19:13:43:476  INFO 21020 --- [main] o.s.c.openfeign.FeignClientFactoryBean   : For 'user-service' URL not provided. Will try picking an instance via load-balancing.
+19:13:43:520  INFO 21020 --- [main] o.s.c.openfeign.FeignClientFactoryBean   : For 'trade-service' URL not provided. Will try picking an instance via load-balancing.
+19:13:45:979  INFO 21020 --- [main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+19:13:46:002  INFO 21020 --- [main] pertySourcedRequestMappingHandlerMapping : Mapped URL path [/v2/api-docs] onto method [springfox.documentation.swagger2.web.Swagger2ControllerWebMvc#getDocumentation(String, HttpServletRequest)]
+19:13:47:308  INFO 21020 --- [main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+19:13:47:438  INFO 21020 --- [main] com.alibaba.nacos.common.remote.client   : [RpcClientFactory] create a new rpc client of 0a24ea63-b610-4e29-8aff-e8583b8c418a
+19:13:47:468  INFO 21020 --- [main] org.reflections.Reflections              : Reflections took 17 ms to scan 1 urls, producing 3 keys and 6 values 
+19:13:47:488  INFO 21020 --- [main] org.reflections.Reflections              : Reflections took 7 ms to scan 1 urls, producing 4 keys and 9 values 
+19:13:47:496  INFO 21020 --- [main] org.reflections.Reflections              : Reflections took 5 ms to scan 1 urls, producing 3 keys and 10 values 
+19:13:47:499  WARN 21020 --- [main] org.reflections.Reflections              : given scan urls are empty. set urls in the configuration
+19:13:47:505  INFO 21020 --- [main] org.reflections.Reflections              : Reflections took 5 ms to scan 1 urls, producing 1 keys and 5 values 
+19:13:47:513  INFO 21020 --- [main] org.reflections.Reflections              : Reflections took 6 ms to scan 1 urls, producing 1 keys and 7 values 
+19:13:47:520  INFO 21020 --- [main] org.reflections.Reflections              : Reflections took 5 ms to scan 1 urls, producing 2 keys and 8 values 
+19:13:47:522  WARN 21020 --- [main] org.reflections.Reflections              : given scan urls are empty. set urls in the configuration
+19:13:47:523  INFO 21020 --- [main] com.alibaba.nacos.common.remote.client   : [0a24ea63-b610-4e29-8aff-e8583b8c418a] RpcClient init label, labels = {module=naming, source=sdk}
+19:13:47:525  INFO 21020 --- [main] com.alibaba.nacos.common.remote.client   : [0a24ea63-b610-4e29-8aff-e8583b8c418a] RpcClient init, ServerListFactory = com.alibaba.nacos.client.naming.core.ServerListManager
+19:13:47:525  INFO 21020 --- [main] com.alibaba.nacos.common.remote.client   : [0a24ea63-b610-4e29-8aff-e8583b8c418a] Registry connection listener to current client:com.alibaba.nacos.client.naming.remote.gprc.redo.NamingGrpcRedoService
+19:13:47:526  INFO 21020 --- [main] com.alibaba.nacos.common.remote.client   : [0a24ea63-b610-4e29-8aff-e8583b8c418a] Register server push request handler:com.alibaba.nacos.client.naming.remote.gprc.NamingPushRequestHandler
+19:13:47:528  INFO 21020 --- [main] com.alibaba.nacos.common.remote.client   : [0a24ea63-b610-4e29-8aff-e8583b8c418a] Try to connect to server on start up, server: {serverIp = '192.168.163.128', server main port = 8848}
+19:13:48:650  INFO 21020 --- [main] com.alibaba.nacos.common.remote.client   : [0a24ea63-b610-4e29-8aff-e8583b8c418a] Success to connect to server [192.168.163.128:8848] on start up, connectionId = 1753614825448_192.168.163.1_49424
+19:13:48:650  INFO 21020 --- [com.alibaba.nacos.client.remote.worker] com.alibaba.nacos.common.remote.client   : [0a24ea63-b610-4e29-8aff-e8583b8c418a] Notify connected event to listeners.
+19:13:48:652  INFO 21020 --- [main] com.alibaba.nacos.common.remote.client   : [0a24ea63-b610-4e29-8aff-e8583b8c418a] Register server push request handler:com.alibaba.nacos.common.remote.client.RpcClient$ConnectResetRequestHandler
+19:13:48:652  INFO 21020 --- [main] com.alibaba.nacos.common.remote.client   : [0a24ea63-b610-4e29-8aff-e8583b8c418a] Register server push request handler:com.alibaba.nacos.common.remote.client.RpcClient$$Lambda$1067/0x0000000800762c40
+19:13:48:699  INFO 21020 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8086 (http) with context path ''
+19:13:48:707  INFO 21020 --- [main] c.a.c.n.registry.NacosServiceRegistry    : nacos registry, DEFAULT_GROUP pay-service 192.168.163.1:8086 register finished
+19:13:49:248  INFO 21020 --- [nacos-grpc-client-executor-9] com.alibaba.nacos.common.remote.client   : [0a24ea63-b610-4e29-8aff-e8583b8c418a] Receive server push request, request = NotifySubscriberRequest, requestId = 22
+19:13:49:256  INFO 21020 --- [nacos-grpc-client-executor-9] com.alibaba.nacos.common.remote.client   : [0a24ea63-b610-4e29-8aff-e8583b8c418a] Ack server push request, request = NotifySubscriberRequest, requestId = 22
+19:13:49:962  INFO 21020 --- [main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+19:13:49:963  INFO 21020 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Documentation plugins bootstrapped
+19:13:49:966  INFO 21020 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Found 1 custom documentation plugin(s)
+19:13:49:981  INFO 21020 --- [main] s.d.s.w.s.ApiListingReferenceScanner     : Scanning for api listing references
+19:13:50:042  INFO 21020 --- [main] com.hmall.pay.PayApplication             : Started PayApplication in 9.607 seconds (JVM running for 10.307)
+19:14:38:006  INFO 21020 --- [http-nio-8086-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+19:14:38:006  INFO 21020 --- [http-nio-8086-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+19:14:38:007  INFO 21020 --- [http-nio-8086-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+19:14:38:094  INFO 21020 --- [http-nio-8086-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+19:14:39:353  INFO 21020 --- [http-nio-8086-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+19:14:39:359 DEBUG 21020 --- [http-nio-8086-exec-1] c.h.pay.mapper.PayOrderMapper.selectOne  : ==>  Preparing: SELECT id,biz_order_no,pay_order_no,biz_user_id,pay_channel_code,amount,pay_type,status,expand_json,result_code,result_msg,pay_success_time,pay_over_time,qr_code_url,create_time,update_time,creater,updater,is_delete FROM pay_order WHERE (biz_order_no = ?)
+19:14:39:372 DEBUG 21020 --- [http-nio-8086-exec-1] c.h.pay.mapper.PayOrderMapper.selectOne  : ==> Parameters: 1949428206088007681(Long)
+19:14:39:384 DEBUG 21020 --- [http-nio-8086-exec-1] c.h.pay.mapper.PayOrderMapper.selectOne  : <==      Total: 0
+19:14:39:418 DEBUG 21020 --- [http-nio-8086-exec-1] c.h.pay.mapper.PayOrderMapper.insert     : ==>  Preparing: INSERT INTO pay_order ( id, biz_order_no, pay_order_no, biz_user_id, pay_channel_code, amount, pay_type, status, pay_over_time ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ? )
+19:14:39:421 DEBUG 21020 --- [http-nio-8086-exec-1] c.h.pay.mapper.PayOrderMapper.insert     : ==> Parameters: 1949428213646225410(Long), 1949428206088007681(Long), 1949428213646225409(Long), 1(Long), balance(String), 144600(Integer), 5(Integer), 1(Integer), 2025-07-27T21:14:39.415219600(LocalDateTime)
+19:14:39:424 DEBUG 21020 --- [http-nio-8086-exec-1] c.h.pay.mapper.PayOrderMapper.insert     : <==    Updates: 1
+19:14:45:664 DEBUG 21020 --- [http-nio-8086-exec-2] c.h.p.mapper.PayOrderMapper.selectById   : ==>  Preparing: SELECT id,biz_order_no,pay_order_no,biz_user_id,pay_channel_code,amount,pay_type,status,expand_json,result_code,result_msg,pay_success_time,pay_over_time,qr_code_url,create_time,update_time,creater,updater,is_delete FROM pay_order WHERE id=?
+19:14:45:665 DEBUG 21020 --- [http-nio-8086-exec-2] c.h.p.mapper.PayOrderMapper.selectById   : ==> Parameters: 1949428213646225410(Long)
+19:14:45:669 DEBUG 21020 --- [http-nio-8086-exec-2] c.h.p.mapper.PayOrderMapper.selectById   : <==      Total: 1
+19:14:45:671 DEBUG 21020 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] ---> PUT http://user-service/users/money/deduct?pw=123&amount=144600 HTTP/1.1
+19:14:45:671 DEBUG 21020 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] user-info: 1
+19:14:45:671 DEBUG 21020 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] ---> END HTTP (0-byte body)
+19:14:45:834 DEBUG 21020 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] <--- HTTP/1.1 200 (162ms)
+19:14:45:834 DEBUG 21020 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] connection: keep-alive
+19:14:45:834 DEBUG 21020 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] content-length: 0
+19:14:45:834 DEBUG 21020 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] date: Sun, 27 Jul 2025 11:14:45 GMT
+19:14:45:834 DEBUG 21020 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] keep-alive: timeout=60
+19:14:45:834 DEBUG 21020 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] 
+19:14:45:834 DEBUG 21020 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] <--- END HTTP (0-byte body)
+19:14:45:839 DEBUG 21020 --- [http-nio-8086-exec-2] c.h.pay.mapper.PayOrderMapper.update     : ==>  Preparing: UPDATE pay_order SET status=?,pay_success_time=? WHERE (id = ? AND status IN (?,?))
+19:14:45:839 DEBUG 21020 --- [http-nio-8086-exec-2] c.h.pay.mapper.PayOrderMapper.update     : ==> Parameters: 3(Integer), 2025-07-27T19:14:45.834888700(LocalDateTime), 1949428213646225410(Long), 0(Integer), 1(Integer)
+19:14:45:841 DEBUG 21020 --- [http-nio-8086-exec-2] c.h.pay.mapper.PayOrderMapper.update     : <==    Updates: 1
+19:14:45:844  INFO 21020 --- [http-nio-8086-exec-2] o.s.a.r.c.CachingConnectionFactory       : Attempting to connect to: [192.168.163.128:5672]
+19:14:45:868  INFO 21020 --- [http-nio-8086-exec-2] o.s.a.r.c.CachingConnectionFactory       : Created new connection: rabbitConnectionFactory#9205c0a:0/SimpleConnection@1497f895 [delegate=amqp://hmall@192.168.163.128:5672//hmall, localPort= 49494]
+19:14:45:888 ERROR 21020 --- [AMQP Connection 192.168.163.128:5672] o.s.a.r.c.CachingConnectionFactory       : Shutdown Signal: channel error; protocol method: #method<channel.close>(reply-code=404, reply-text=NOT_FOUND - no exchange 'pay.direct' in vhost '/hmall', class-id=60, method-id=40)
+19:14:46:270  INFO 21020 --- [nacos-grpc-client-executor-24] com.alibaba.nacos.common.remote.client   : [0a24ea63-b610-4e29-8aff-e8583b8c418a] Receive server push request, request = NotifySubscriberRequest, requestId = 23
+19:14:46:271  INFO 21020 --- [nacos-grpc-client-executor-24] com.alibaba.nacos.common.remote.client   : [0a24ea63-b610-4e29-8aff-e8583b8c418a] Ack server push request, request = NotifySubscriberRequest, requestId = 23
+19:16:30:801 DEBUG 21020 --- [http-nio-8086-exec-3] c.h.pay.mapper.PayOrderMapper.selectOne  : ==>  Preparing: SELECT id,biz_order_no,pay_order_no,biz_user_id,pay_channel_code,amount,pay_type,status,expand_json,result_code,result_msg,pay_success_time,pay_over_time,qr_code_url,create_time,update_time,creater,updater,is_delete FROM pay_order WHERE (biz_order_no = ?)
+19:16:30:802 DEBUG 21020 --- [http-nio-8086-exec-3] c.h.pay.mapper.PayOrderMapper.selectOne  : ==> Parameters: 1949428678408642561(Long)
+19:16:30:804 DEBUG 21020 --- [http-nio-8086-exec-3] c.h.pay.mapper.PayOrderMapper.selectOne  : <==      Total: 0
+19:16:30:806 DEBUG 21020 --- [http-nio-8086-exec-3] c.h.pay.mapper.PayOrderMapper.insert     : ==>  Preparing: INSERT INTO pay_order ( id, biz_order_no, pay_order_no, biz_user_id, pay_channel_code, amount, pay_type, status, pay_over_time ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ? )
+19:16:30:807 DEBUG 21020 --- [http-nio-8086-exec-3] c.h.pay.mapper.PayOrderMapper.insert     : ==> Parameters: 1949428680820387843(Long), 1949428678408642561(Long), 1949428680820387842(Long), 1(Long), balance(String), 35400(Integer), 5(Integer), 1(Integer), 2025-07-27T21:16:30.805308300(LocalDateTime)
+19:16:30:811 DEBUG 21020 --- [http-nio-8086-exec-3] c.h.pay.mapper.PayOrderMapper.insert     : <==    Updates: 1
+19:16:49:381 DEBUG 21020 --- [http-nio-8086-exec-5] c.h.p.mapper.PayOrderMapper.selectById   : ==>  Preparing: SELECT id,biz_order_no,pay_order_no,biz_user_id,pay_channel_code,amount,pay_type,status,expand_json,result_code,result_msg,pay_success_time,pay_over_time,qr_code_url,create_time,update_time,creater,updater,is_delete FROM pay_order WHERE id=?
+19:16:49:381 DEBUG 21020 --- [http-nio-8086-exec-5] c.h.p.mapper.PayOrderMapper.selectById   : ==> Parameters: 1949428680820387843(Long)
+19:16:49:383 DEBUG 21020 --- [http-nio-8086-exec-5] c.h.p.mapper.PayOrderMapper.selectById   : <==      Total: 1
+19:16:49:383 DEBUG 21020 --- [http-nio-8086-exec-5] com.hmall.api.client.UserClient          : [UserClient#deductMoney] ---> PUT http://user-service/users/money/deduct?pw=123&amount=35400 HTTP/1.1
+19:16:49:383 DEBUG 21020 --- [http-nio-8086-exec-5] com.hmall.api.client.UserClient          : [UserClient#deductMoney] user-info: 1
+19:16:49:384 DEBUG 21020 --- [http-nio-8086-exec-5] com.hmall.api.client.UserClient          : [UserClient#deductMoney] ---> END HTTP (0-byte body)
+19:16:49:463 DEBUG 21020 --- [http-nio-8086-exec-5] com.hmall.api.client.UserClient          : [UserClient#deductMoney] <--- HTTP/1.1 200 (79ms)
+19:16:49:463 DEBUG 21020 --- [http-nio-8086-exec-5] com.hmall.api.client.UserClient          : [UserClient#deductMoney] connection: keep-alive
+19:16:49:463 DEBUG 21020 --- [http-nio-8086-exec-5] com.hmall.api.client.UserClient          : [UserClient#deductMoney] content-length: 0
+19:16:49:463 DEBUG 21020 --- [http-nio-8086-exec-5] com.hmall.api.client.UserClient          : [UserClient#deductMoney] date: Sun, 27 Jul 2025 11:16:49 GMT
+19:16:49:463 DEBUG 21020 --- [http-nio-8086-exec-5] com.hmall.api.client.UserClient          : [UserClient#deductMoney] keep-alive: timeout=60
+19:16:49:463 DEBUG 21020 --- [http-nio-8086-exec-5] com.hmall.api.client.UserClient          : [UserClient#deductMoney] 
+19:16:49:463 DEBUG 21020 --- [http-nio-8086-exec-5] com.hmall.api.client.UserClient          : [UserClient#deductMoney] <--- END HTTP (0-byte body)
+19:16:49:466 DEBUG 21020 --- [http-nio-8086-exec-5] c.h.pay.mapper.PayOrderMapper.update     : ==>  Preparing: UPDATE pay_order SET status=?,pay_success_time=? WHERE (id = ? AND status IN (?,?))
+19:16:49:467 DEBUG 21020 --- [http-nio-8086-exec-5] c.h.pay.mapper.PayOrderMapper.update     : ==> Parameters: 3(Integer), 2025-07-27T19:16:49.463791600(LocalDateTime), 1949428680820387843(Long), 0(Integer), 1(Integer)
+19:16:49:468 DEBUG 21020 --- [http-nio-8086-exec-5] c.h.pay.mapper.PayOrderMapper.update     : <==    Updates: 1
+19:21:12:914 DEBUG 21020 --- [http-nio-8086-exec-7] c.h.pay.mapper.PayOrderMapper.selectOne  : ==>  Preparing: SELECT id,biz_order_no,pay_order_no,biz_user_id,pay_channel_code,amount,pay_type,status,expand_json,result_code,result_msg,pay_success_time,pay_over_time,qr_code_url,create_time,update_time,creater,updater,is_delete FROM pay_order WHERE (biz_order_no = ?)
+19:21:12:914 DEBUG 21020 --- [http-nio-8086-exec-7] c.h.pay.mapper.PayOrderMapper.selectOne  : ==> Parameters: 1949429862779428865(Long)
+19:21:12:915 DEBUG 21020 --- [http-nio-8086-exec-7] c.h.pay.mapper.PayOrderMapper.selectOne  : <==      Total: 0
+19:21:12:916 DEBUG 21020 --- [http-nio-8086-exec-7] c.h.pay.mapper.PayOrderMapper.insert     : ==>  Preparing: INSERT INTO pay_order ( id, biz_order_no, pay_order_no, biz_user_id, pay_channel_code, amount, pay_type, status, pay_over_time ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ? )
+19:21:12:916 DEBUG 21020 --- [http-nio-8086-exec-7] c.h.pay.mapper.PayOrderMapper.insert     : ==> Parameters: 1949429864062906370(Long), 1949429862779428865(Long), 1949429864062906369(Long), 1(Long), balance(String), 35400(Integer), 5(Integer), 1(Integer), 2025-07-27T21:21:12.916312200(LocalDateTime)
+19:21:12:921 DEBUG 21020 --- [http-nio-8086-exec-7] c.h.pay.mapper.PayOrderMapper.insert     : <==    Updates: 1
+19:21:22:125 DEBUG 21020 --- [http-nio-8086-exec-8] c.h.p.mapper.PayOrderMapper.selectById   : ==>  Preparing: SELECT id,biz_order_no,pay_order_no,biz_user_id,pay_channel_code,amount,pay_type,status,expand_json,result_code,result_msg,pay_success_time,pay_over_time,qr_code_url,create_time,update_time,creater,updater,is_delete FROM pay_order WHERE id=?
+19:21:22:126 DEBUG 21020 --- [http-nio-8086-exec-8] c.h.p.mapper.PayOrderMapper.selectById   : ==> Parameters: 1949429864062906370(Long)
+19:21:22:127 DEBUG 21020 --- [http-nio-8086-exec-8] c.h.p.mapper.PayOrderMapper.selectById   : <==      Total: 1
+19:21:22:128 DEBUG 21020 --- [http-nio-8086-exec-8] com.hmall.api.client.UserClient          : [UserClient#deductMoney] ---> PUT http://user-service/users/money/deduct?pw=123&amount=35400 HTTP/1.1
+19:21:22:128 DEBUG 21020 --- [http-nio-8086-exec-8] com.hmall.api.client.UserClient          : [UserClient#deductMoney] user-info: 1
+19:21:22:128 DEBUG 21020 --- [http-nio-8086-exec-8] com.hmall.api.client.UserClient          : [UserClient#deductMoney] ---> END HTTP (0-byte body)
+19:21:22:206 DEBUG 21020 --- [http-nio-8086-exec-8] com.hmall.api.client.UserClient          : [UserClient#deductMoney] <--- HTTP/1.1 200 (77ms)
+19:21:22:206 DEBUG 21020 --- [http-nio-8086-exec-8] com.hmall.api.client.UserClient          : [UserClient#deductMoney] connection: keep-alive
+19:21:22:206 DEBUG 21020 --- [http-nio-8086-exec-8] com.hmall.api.client.UserClient          : [UserClient#deductMoney] content-length: 0
+19:21:22:206 DEBUG 21020 --- [http-nio-8086-exec-8] com.hmall.api.client.UserClient          : [UserClient#deductMoney] date: Sun, 27 Jul 2025 11:21:22 GMT
+19:21:22:206 DEBUG 21020 --- [http-nio-8086-exec-8] com.hmall.api.client.UserClient          : [UserClient#deductMoney] keep-alive: timeout=60
+19:21:22:206 DEBUG 21020 --- [http-nio-8086-exec-8] com.hmall.api.client.UserClient          : [UserClient#deductMoney] 
+19:21:22:206 DEBUG 21020 --- [http-nio-8086-exec-8] com.hmall.api.client.UserClient          : [UserClient#deductMoney] <--- END HTTP (0-byte body)
+19:21:22:207 DEBUG 21020 --- [http-nio-8086-exec-8] c.h.pay.mapper.PayOrderMapper.update     : ==>  Preparing: UPDATE pay_order SET status=?,pay_success_time=? WHERE (id = ? AND status IN (?,?))
+19:21:22:208 DEBUG 21020 --- [http-nio-8086-exec-8] c.h.pay.mapper.PayOrderMapper.update     : ==> Parameters: 3(Integer), 2025-07-27T19:21:22.206444200(LocalDateTime), 1949429864062906370(Long), 0(Integer), 1(Integer)
+19:21:22:208 DEBUG 21020 --- [http-nio-8086-exec-8] c.h.pay.mapper.PayOrderMapper.update     : <==    Updates: 1
+19:21:55:060 DEBUG 21020 --- [http-nio-8086-exec-10] c.h.pay.mapper.PayOrderMapper.selectOne  : ==>  Preparing: SELECT id,biz_order_no,pay_order_no,biz_user_id,pay_channel_code,amount,pay_type,status,expand_json,result_code,result_msg,pay_success_time,pay_over_time,qr_code_url,create_time,update_time,creater,updater,is_delete FROM pay_order WHERE (biz_order_no = ?)
+19:21:55:061 DEBUG 21020 --- [http-nio-8086-exec-10] c.h.pay.mapper.PayOrderMapper.selectOne  : ==> Parameters: 1949430039477067777(Long)
+19:21:55:061 DEBUG 21020 --- [http-nio-8086-exec-10] c.h.pay.mapper.PayOrderMapper.selectOne  : <==      Total: 0
+19:21:55:062 DEBUG 21020 --- [http-nio-8086-exec-10] c.h.pay.mapper.PayOrderMapper.insert     : ==>  Preparing: INSERT INTO pay_order ( id, biz_order_no, pay_order_no, biz_user_id, pay_channel_code, amount, pay_type, status, pay_over_time ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ? )
+19:21:55:062 DEBUG 21020 --- [http-nio-8086-exec-10] c.h.pay.mapper.PayOrderMapper.insert     : ==> Parameters: 1949430040827654147(Long), 1949430039477067777(Long), 1949430040827654146(Long), 1(Long), balance(String), 35400(Integer), 5(Integer), 1(Integer), 2025-07-27T21:21:55.062701100(LocalDateTime)
+19:21:55:066 DEBUG 21020 --- [http-nio-8086-exec-10] c.h.pay.mapper.PayOrderMapper.insert     : <==    Updates: 1
+19:22:21:014 DEBUG 21020 --- [http-nio-8086-exec-9] c.h.p.mapper.PayOrderMapper.selectById   : ==>  Preparing: SELECT id,biz_order_no,pay_order_no,biz_user_id,pay_channel_code,amount,pay_type,status,expand_json,result_code,result_msg,pay_success_time,pay_over_time,qr_code_url,create_time,update_time,creater,updater,is_delete FROM pay_order WHERE id=?
+19:22:21:014 DEBUG 21020 --- [http-nio-8086-exec-9] c.h.p.mapper.PayOrderMapper.selectById   : ==> Parameters: 1949430040827654147(Long)
+19:22:21:016 DEBUG 21020 --- [http-nio-8086-exec-9] c.h.p.mapper.PayOrderMapper.selectById   : <==      Total: 1
+19:22:21:016 DEBUG 21020 --- [http-nio-8086-exec-9] com.hmall.api.client.UserClient          : [UserClient#deductMoney] ---> PUT http://user-service/users/money/deduct?pw=123&amount=35400 HTTP/1.1
+19:22:21:016 DEBUG 21020 --- [http-nio-8086-exec-9] com.hmall.api.client.UserClient          : [UserClient#deductMoney] user-info: 1
+19:22:21:016 DEBUG 21020 --- [http-nio-8086-exec-9] com.hmall.api.client.UserClient          : [UserClient#deductMoney] ---> END HTTP (0-byte body)
+19:22:21:095 DEBUG 21020 --- [http-nio-8086-exec-9] com.hmall.api.client.UserClient          : [UserClient#deductMoney] <--- HTTP/1.1 200 (78ms)
+19:22:21:095 DEBUG 21020 --- [http-nio-8086-exec-9] com.hmall.api.client.UserClient          : [UserClient#deductMoney] connection: keep-alive
+19:22:21:095 DEBUG 21020 --- [http-nio-8086-exec-9] com.hmall.api.client.UserClient          : [UserClient#deductMoney] content-length: 0
+19:22:21:095 DEBUG 21020 --- [http-nio-8086-exec-9] com.hmall.api.client.UserClient          : [UserClient#deductMoney] date: Sun, 27 Jul 2025 11:22:21 GMT
+19:22:21:095 DEBUG 21020 --- [http-nio-8086-exec-9] com.hmall.api.client.UserClient          : [UserClient#deductMoney] keep-alive: timeout=60
+19:22:21:095 DEBUG 21020 --- [http-nio-8086-exec-9] com.hmall.api.client.UserClient          : [UserClient#deductMoney] 
+19:22:21:095 DEBUG 21020 --- [http-nio-8086-exec-9] com.hmall.api.client.UserClient          : [UserClient#deductMoney] <--- END HTTP (0-byte body)
+19:22:21:097 DEBUG 21020 --- [http-nio-8086-exec-9] c.h.pay.mapper.PayOrderMapper.update     : ==>  Preparing: UPDATE pay_order SET status=?,pay_success_time=? WHERE (id = ? AND status IN (?,?))
+19:22:21:097 DEBUG 21020 --- [http-nio-8086-exec-9] c.h.pay.mapper.PayOrderMapper.update     : ==> Parameters: 3(Integer), 2025-07-27T19:22:21.095770(LocalDateTime), 1949430040827654147(Long), 0(Integer), 1(Integer)
+19:22:21:099 DEBUG 21020 --- [http-nio-8086-exec-9] c.h.pay.mapper.PayOrderMapper.update     : <==    Updates: 1
+19:57:30:627  WARN 21020 --- [Thread-4] c.a.nacos.common.notify.NotifyCenter     : [NotifyCenter] Start destroying Publisher
+19:57:30:628  WARN 21020 --- [Thread-4] c.a.nacos.common.notify.NotifyCenter     : [NotifyCenter] Destruction of the end
+19:57:30:627  WARN 21020 --- [Thread-7] c.a.n.common.http.HttpClientBeanHolder   : [HttpClientBeanHolder] Start destroying common HttpClient
+19:57:30:629  WARN 21020 --- [Thread-7] c.a.n.common.http.HttpClientBeanHolder   : [HttpClientBeanHolder] Destruction of the end
+19:57:30:873  INFO 21020 --- [SpringApplicationShutdownHook] c.a.c.n.registry.NacosServiceRegistry    : De-registering from Nacos Server now...
+19:57:30:875  INFO 21020 --- [SpringApplicationShutdownHook] c.a.c.n.registry.NacosServiceRegistry    : De-registration finished.
+19:57:31:205  INFO 21020 --- [SpringApplicationShutdownHook] com.alibaba.nacos.common.remote.client   : Shutdown rpc client, set status to shutdown
+19:57:31:205  INFO 21020 --- [SpringApplicationShutdownHook] com.alibaba.nacos.common.remote.client   : Shutdown client event executor java.util.concurrent.ScheduledThreadPoolExecutor@68bbbee7[Running, pool size = 2, active threads = 2, queued tasks = 0, completed tasks = 0]
+19:57:31:205  INFO 21020 --- [SpringApplicationShutdownHook] com.alibaba.nacos.common.remote.client   : Close current connection 1753614825448_192.168.163.1_49424
+19:57:31:207  INFO 21020 --- [nacos-grpc-client-executor-564] c.a.n.c.remote.client.grpc.GrpcClient    : [1753614825448_192.168.163.1_49424]Ignore complete event,isRunning:false,isAbandon=false
+19:57:31:209  INFO 21020 --- [SpringApplicationShutdownHook] c.a.n.c.remote.client.grpc.GrpcClient    : Shutdown grpc executor java.util.concurrent.ThreadPoolExecutor@5d550db7[Running, pool size = 5, active threads = 0, queued tasks = 0, completed tasks = 565]
+19:57:31:212  INFO 21020 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+19:57:31:220  INFO 21020 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+19:57:35:019  INFO 1312 --- [main] com.hmall.pay.PayApplication             : Starting PayApplication using Java 11 on LAPTOP-HYH-PC1 with PID 1312 (D:\HYH\Desktop\Microservice\project\hmall\pay-service\target\classes started by HYH in D:\HYH\Desktop\Microservice\project\hmall)
+19:57:35:021 DEBUG 1312 --- [main] com.hmall.pay.PayApplication             : Running with Spring Boot v2.7.12, Spring v5.3.27
+19:57:35:021  INFO 1312 --- [main] com.hmall.pay.PayApplication             : The following 1 profile is active: "local"
+19:57:35:776  INFO 1312 --- [main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=3ca7418c-d5dd-3997-baa2-cb984f7a25f2
+19:57:36:023  INFO 1312 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8086 (http)
+19:57:36:031  INFO 1312 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+19:57:36:031  INFO 1312 --- [main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.75]
+19:57:36:120  INFO 1312 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+19:57:36:121  INFO 1312 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1062 ms
+19:57:36:271  INFO 1312 --- [main] o.s.c.openfeign.FeignClientFactoryBean   : For 'user-service' URL not provided. Will try picking an instance via load-balancing.
+19:57:36:321  INFO 1312 --- [main] o.s.c.openfeign.FeignClientFactoryBean   : For 'trade-service' URL not provided. Will try picking an instance via load-balancing.
+19:57:38:911  INFO 1312 --- [main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+19:57:38:934  INFO 1312 --- [main] pertySourcedRequestMappingHandlerMapping : Mapped URL path [/v2/api-docs] onto method [springfox.documentation.swagger2.web.Swagger2ControllerWebMvc#getDocumentation(String, HttpServletRequest)]
+19:57:40:314  INFO 1312 --- [main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+19:57:40:456  INFO 1312 --- [main] com.alibaba.nacos.common.remote.client   : [RpcClientFactory] create a new rpc client of 697fa8d8-3399-4bc3-9377-162a3c3ccde1
+19:57:40:487  INFO 1312 --- [main] org.reflections.Reflections              : Reflections took 18 ms to scan 1 urls, producing 3 keys and 6 values 
+19:57:40:506  INFO 1312 --- [main] org.reflections.Reflections              : Reflections took 8 ms to scan 1 urls, producing 4 keys and 9 values 
+19:57:40:514  INFO 1312 --- [main] org.reflections.Reflections              : Reflections took 7 ms to scan 1 urls, producing 3 keys and 10 values 
+19:57:40:517  WARN 1312 --- [main] org.reflections.Reflections              : given scan urls are empty. set urls in the configuration
+19:57:40:523  INFO 1312 --- [main] org.reflections.Reflections              : Reflections took 5 ms to scan 1 urls, producing 1 keys and 5 values 
+19:57:40:531  INFO 1312 --- [main] org.reflections.Reflections              : Reflections took 6 ms to scan 1 urls, producing 1 keys and 7 values 
+19:57:40:539  INFO 1312 --- [main] org.reflections.Reflections              : Reflections took 6 ms to scan 1 urls, producing 2 keys and 8 values 
+19:57:40:541  WARN 1312 --- [main] org.reflections.Reflections              : given scan urls are empty. set urls in the configuration
+19:57:40:542  INFO 1312 --- [main] com.alibaba.nacos.common.remote.client   : [697fa8d8-3399-4bc3-9377-162a3c3ccde1] RpcClient init label, labels = {module=naming, source=sdk}
+19:57:40:544  INFO 1312 --- [main] com.alibaba.nacos.common.remote.client   : [697fa8d8-3399-4bc3-9377-162a3c3ccde1] RpcClient init, ServerListFactory = com.alibaba.nacos.client.naming.core.ServerListManager
+19:57:40:544  INFO 1312 --- [main] com.alibaba.nacos.common.remote.client   : [697fa8d8-3399-4bc3-9377-162a3c3ccde1] Registry connection listener to current client:com.alibaba.nacos.client.naming.remote.gprc.redo.NamingGrpcRedoService
+19:57:40:545  INFO 1312 --- [main] com.alibaba.nacos.common.remote.client   : [697fa8d8-3399-4bc3-9377-162a3c3ccde1] Register server push request handler:com.alibaba.nacos.client.naming.remote.gprc.NamingPushRequestHandler
+19:57:40:546  INFO 1312 --- [main] com.alibaba.nacos.common.remote.client   : [697fa8d8-3399-4bc3-9377-162a3c3ccde1] Try to connect to server on start up, server: {serverIp = '192.168.163.128', server main port = 8848}
+19:57:41:703  INFO 1312 --- [main] com.alibaba.nacos.common.remote.client   : [697fa8d8-3399-4bc3-9377-162a3c3ccde1] Success to connect to server [192.168.163.128:8848] on start up, connectionId = 1753617458468_192.168.163.1_50853
+19:57:41:705  INFO 1312 --- [main] com.alibaba.nacos.common.remote.client   : [697fa8d8-3399-4bc3-9377-162a3c3ccde1] Register server push request handler:com.alibaba.nacos.common.remote.client.RpcClient$ConnectResetRequestHandler
+19:57:41:704  INFO 1312 --- [com.alibaba.nacos.client.remote.worker] com.alibaba.nacos.common.remote.client   : [697fa8d8-3399-4bc3-9377-162a3c3ccde1] Notify connected event to listeners.
+19:57:41:706  INFO 1312 --- [main] com.alibaba.nacos.common.remote.client   : [697fa8d8-3399-4bc3-9377-162a3c3ccde1] Register server push request handler:com.alibaba.nacos.common.remote.client.RpcClient$$Lambda$1067/0x0000000800764440
+19:57:41:750  INFO 1312 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8086 (http) with context path ''
+19:57:41:758  INFO 1312 --- [main] c.a.c.n.registry.NacosServiceRegistry    : nacos registry, DEFAULT_GROUP pay-service 192.168.163.1:8086 register finished
+19:57:42:318  INFO 1312 --- [nacos-grpc-client-executor-9] com.alibaba.nacos.common.remote.client   : [697fa8d8-3399-4bc3-9377-162a3c3ccde1] Receive server push request, request = NotifySubscriberRequest, requestId = 36
+19:57:42:326  INFO 1312 --- [nacos-grpc-client-executor-9] com.alibaba.nacos.common.remote.client   : [697fa8d8-3399-4bc3-9377-162a3c3ccde1] Ack server push request, request = NotifySubscriberRequest, requestId = 36
+19:57:43:027  INFO 1312 --- [main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+19:57:43:029  INFO 1312 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Documentation plugins bootstrapped
+19:57:43:031  INFO 1312 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Found 1 custom documentation plugin(s)
+19:57:43:047  INFO 1312 --- [main] s.d.s.w.s.ApiListingReferenceScanner     : Scanning for api listing references
+19:57:43:111  INFO 1312 --- [main] com.hmall.pay.PayApplication             : Started PayApplication in 9.855 seconds (JVM running for 10.587)
+19:58:12:800  INFO 1312 --- [http-nio-8086-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+19:58:12:801  INFO 1312 --- [http-nio-8086-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+19:58:12:802  INFO 1312 --- [http-nio-8086-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+19:58:12:885  INFO 1312 --- [http-nio-8086-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+19:58:13:018  INFO 1312 --- [http-nio-8086-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+19:58:13:024 DEBUG 1312 --- [http-nio-8086-exec-1] c.h.pay.mapper.PayOrderMapper.selectOne  : ==>  Preparing: SELECT id,biz_order_no,pay_order_no,biz_user_id,pay_channel_code,amount,pay_type,status,expand_json,result_code,result_msg,pay_success_time,pay_over_time,qr_code_url,create_time,update_time,creater,updater,is_delete FROM pay_order WHERE (biz_order_no = ?)
+19:58:13:037 DEBUG 1312 --- [http-nio-8086-exec-1] c.h.pay.mapper.PayOrderMapper.selectOne  : ==> Parameters: 1949439172477546497(Long)
+19:58:13:051 DEBUG 1312 --- [http-nio-8086-exec-1] c.h.pay.mapper.PayOrderMapper.selectOne  : <==      Total: 0
+19:58:13:083 DEBUG 1312 --- [http-nio-8086-exec-1] c.h.pay.mapper.PayOrderMapper.insert     : ==>  Preparing: INSERT INTO pay_order ( id, biz_order_no, pay_order_no, biz_user_id, pay_channel_code, amount, pay_type, status, pay_over_time ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ? )
+19:58:13:086 DEBUG 1312 --- [http-nio-8086-exec-1] c.h.pay.mapper.PayOrderMapper.insert     : ==> Parameters: 1949439176155934723(Long), 1949439172477546497(Long), 1949439176155934722(Long), 1(Long), balance(String), 144600(Integer), 5(Integer), 1(Integer), 2025-07-27T21:58:13.080158400(LocalDateTime)
+19:58:13:089 DEBUG 1312 --- [http-nio-8086-exec-1] c.h.pay.mapper.PayOrderMapper.insert     : <==    Updates: 1
+19:58:38:153 DEBUG 1312 --- [http-nio-8086-exec-2] c.h.p.mapper.PayOrderMapper.selectById   : ==>  Preparing: SELECT id,biz_order_no,pay_order_no,biz_user_id,pay_channel_code,amount,pay_type,status,expand_json,result_code,result_msg,pay_success_time,pay_over_time,qr_code_url,create_time,update_time,creater,updater,is_delete FROM pay_order WHERE id=?
+19:58:38:153 DEBUG 1312 --- [http-nio-8086-exec-2] c.h.p.mapper.PayOrderMapper.selectById   : ==> Parameters: 1949439176155934723(Long)
+19:58:38:158 DEBUG 1312 --- [http-nio-8086-exec-2] c.h.p.mapper.PayOrderMapper.selectById   : <==      Total: 1
+19:58:38:160 DEBUG 1312 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] ---> PUT http://user-service/users/money/deduct?pw=123&amount=144600 HTTP/1.1
+19:58:38:160 DEBUG 1312 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] user-info: 1
+19:58:38:160 DEBUG 1312 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] ---> END HTTP (0-byte body)
+19:58:38:326 DEBUG 1312 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] <--- HTTP/1.1 200 (164ms)
+19:58:38:326 DEBUG 1312 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] connection: keep-alive
+19:58:38:326 DEBUG 1312 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] content-length: 0
+19:58:38:326 DEBUG 1312 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] date: Sun, 27 Jul 2025 11:58:38 GMT
+19:58:38:326 DEBUG 1312 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] keep-alive: timeout=60
+19:58:38:326 DEBUG 1312 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] 
+19:58:38:326 DEBUG 1312 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] <--- END HTTP (0-byte body)
+19:58:38:331 DEBUG 1312 --- [http-nio-8086-exec-2] c.h.pay.mapper.PayOrderMapper.update     : ==>  Preparing: UPDATE pay_order SET status=?,pay_success_time=? WHERE (id = ? AND status IN (?,?))
+19:58:38:331 DEBUG 1312 --- [http-nio-8086-exec-2] c.h.pay.mapper.PayOrderMapper.update     : ==> Parameters: 3(Integer), 2025-07-27T19:58:38.327587300(LocalDateTime), 1949439176155934723(Long), 0(Integer), 1(Integer)
+19:58:38:332 DEBUG 1312 --- [http-nio-8086-exec-2] c.h.pay.mapper.PayOrderMapper.update     : <==    Updates: 1
+19:58:38:336  INFO 1312 --- [http-nio-8086-exec-2] o.s.a.r.c.CachingConnectionFactory       : Attempting to connect to: [192.168.163.128:5672]
+19:58:38:359  INFO 1312 --- [http-nio-8086-exec-2] o.s.a.r.c.CachingConnectionFactory       : Created new connection: rabbitConnectionFactory#23f5008a:0/SimpleConnection@20c43fe1 [delegate=amqp://hmall@192.168.163.128:5672//hmall, localPort= 50909]
+19:58:38:759  INFO 1312 --- [nacos-grpc-client-executor-23] com.alibaba.nacos.common.remote.client   : [697fa8d8-3399-4bc3-9377-162a3c3ccde1] Receive server push request, request = NotifySubscriberRequest, requestId = 39
+19:58:38:760  INFO 1312 --- [nacos-grpc-client-executor-23] com.alibaba.nacos.common.remote.client   : [697fa8d8-3399-4bc3-9377-162a3c3ccde1] Ack server push request, request = NotifySubscriberRequest, requestId = 39
+20:00:32:045  WARN 1312 --- [Thread-4] c.a.nacos.common.notify.NotifyCenter     : [NotifyCenter] Start destroying Publisher
+20:00:32:045  WARN 1312 --- [Thread-7] c.a.n.common.http.HttpClientBeanHolder   : [HttpClientBeanHolder] Start destroying common HttpClient
+20:00:32:046  WARN 1312 --- [Thread-4] c.a.nacos.common.notify.NotifyCenter     : [NotifyCenter] Destruction of the end
+20:00:32:047  WARN 1312 --- [Thread-7] c.a.n.common.http.HttpClientBeanHolder   : [HttpClientBeanHolder] Destruction of the end
+20:00:32:239  INFO 1312 --- [SpringApplicationShutdownHook] c.a.c.n.registry.NacosServiceRegistry    : De-registering from Nacos Server now...
+20:00:32:244  INFO 1312 --- [SpringApplicationShutdownHook] c.a.c.n.registry.NacosServiceRegistry    : De-registration finished.
+20:00:32:564  INFO 1312 --- [SpringApplicationShutdownHook] com.alibaba.nacos.common.remote.client   : Shutdown rpc client, set status to shutdown
+20:00:32:564  INFO 1312 --- [SpringApplicationShutdownHook] com.alibaba.nacos.common.remote.client   : Shutdown client event executor java.util.concurrent.ScheduledThreadPoolExecutor@5420982f[Running, pool size = 2, active threads = 2, queued tasks = 0, completed tasks = 0]
+20:00:32:564  INFO 1312 --- [SpringApplicationShutdownHook] com.alibaba.nacos.common.remote.client   : Close current connection 1753617458468_192.168.163.1_50853
+20:00:32:566  INFO 1312 --- [nacos-grpc-client-executor-50] c.a.n.c.remote.client.grpc.GrpcClient    : [1753617458468_192.168.163.1_50853]Ignore complete event,isRunning:false,isAbandon=false
+20:00:32:568  INFO 1312 --- [SpringApplicationShutdownHook] c.a.n.c.remote.client.grpc.GrpcClient    : Shutdown grpc executor java.util.concurrent.ThreadPoolExecutor@e827a8c[Running, pool size = 5, active threads = 0, queued tasks = 0, completed tasks = 51]
+20:00:32:570  INFO 1312 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+20:00:32:578  INFO 1312 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+20:00:36:110  INFO 19104 --- [main] com.hmall.pay.PayApplication             : Starting PayApplication using Java 11 on LAPTOP-HYH-PC1 with PID 19104 (D:\HYH\Desktop\Microservice\project\hmall\pay-service\target\classes started by HYH in D:\HYH\Desktop\Microservice\project\hmall)
+20:00:36:111 DEBUG 19104 --- [main] com.hmall.pay.PayApplication             : Running with Spring Boot v2.7.12, Spring v5.3.27
+20:00:36:112  INFO 19104 --- [main] com.hmall.pay.PayApplication             : The following 1 profile is active: "local"
+20:00:36:873  INFO 19104 --- [main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=3ca7418c-d5dd-3997-baa2-cb984f7a25f2
+20:00:37:126  INFO 19104 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8086 (http)
+20:00:37:132  INFO 19104 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+20:00:37:133  INFO 19104 --- [main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.75]
+20:00:37:221  INFO 19104 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+20:00:37:222  INFO 19104 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1082 ms
+20:00:37:361  INFO 19104 --- [main] o.s.c.openfeign.FeignClientFactoryBean   : For 'user-service' URL not provided. Will try picking an instance via load-balancing.
+20:00:37:407  INFO 19104 --- [main] o.s.c.openfeign.FeignClientFactoryBean   : For 'trade-service' URL not provided. Will try picking an instance via load-balancing.
+20:00:39:840  INFO 19104 --- [main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+20:00:39:861  INFO 19104 --- [main] pertySourcedRequestMappingHandlerMapping : Mapped URL path [/v2/api-docs] onto method [springfox.documentation.swagger2.web.Swagger2ControllerWebMvc#getDocumentation(String, HttpServletRequest)]
+20:00:41:174  INFO 19104 --- [main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+20:00:41:302  INFO 19104 --- [main] com.alibaba.nacos.common.remote.client   : [RpcClientFactory] create a new rpc client of 4e684a51-3f55-4f99-9ba2-48b6bb9b19a2
+20:00:41:333  INFO 19104 --- [main] org.reflections.Reflections              : Reflections took 16 ms to scan 1 urls, producing 3 keys and 6 values 
+20:00:41:351  INFO 19104 --- [main] org.reflections.Reflections              : Reflections took 7 ms to scan 1 urls, producing 4 keys and 9 values 
+20:00:41:359  INFO 19104 --- [main] org.reflections.Reflections              : Reflections took 6 ms to scan 1 urls, producing 3 keys and 10 values 
+20:00:41:361  WARN 19104 --- [main] org.reflections.Reflections              : given scan urls are empty. set urls in the configuration
+20:00:41:366  INFO 19104 --- [main] org.reflections.Reflections              : Reflections took 5 ms to scan 1 urls, producing 1 keys and 5 values 
+20:00:41:373  INFO 19104 --- [main] org.reflections.Reflections              : Reflections took 5 ms to scan 1 urls, producing 1 keys and 7 values 
+20:00:41:381  INFO 19104 --- [main] org.reflections.Reflections              : Reflections took 5 ms to scan 1 urls, producing 2 keys and 8 values 
+20:00:41:384  WARN 19104 --- [main] org.reflections.Reflections              : given scan urls are empty. set urls in the configuration
+20:00:41:384  INFO 19104 --- [main] com.alibaba.nacos.common.remote.client   : [4e684a51-3f55-4f99-9ba2-48b6bb9b19a2] RpcClient init label, labels = {module=naming, source=sdk}
+20:00:41:386  INFO 19104 --- [main] com.alibaba.nacos.common.remote.client   : [4e684a51-3f55-4f99-9ba2-48b6bb9b19a2] RpcClient init, ServerListFactory = com.alibaba.nacos.client.naming.core.ServerListManager
+20:00:41:386  INFO 19104 --- [main] com.alibaba.nacos.common.remote.client   : [4e684a51-3f55-4f99-9ba2-48b6bb9b19a2] Registry connection listener to current client:com.alibaba.nacos.client.naming.remote.gprc.redo.NamingGrpcRedoService
+20:00:41:386  INFO 19104 --- [main] com.alibaba.nacos.common.remote.client   : [4e684a51-3f55-4f99-9ba2-48b6bb9b19a2] Register server push request handler:com.alibaba.nacos.client.naming.remote.gprc.NamingPushRequestHandler
+20:00:41:388  INFO 19104 --- [main] com.alibaba.nacos.common.remote.client   : [4e684a51-3f55-4f99-9ba2-48b6bb9b19a2] Try to connect to server on start up, server: {serverIp = '192.168.163.128', server main port = 8848}
+20:00:42:505  INFO 19104 --- [main] com.alibaba.nacos.common.remote.client   : [4e684a51-3f55-4f99-9ba2-48b6bb9b19a2] Success to connect to server [192.168.163.128:8848] on start up, connectionId = 1753617639272_192.168.163.1_51037
+20:00:42:506  INFO 19104 --- [com.alibaba.nacos.client.remote.worker] com.alibaba.nacos.common.remote.client   : [4e684a51-3f55-4f99-9ba2-48b6bb9b19a2] Notify connected event to listeners.
+20:00:42:508  INFO 19104 --- [main] com.alibaba.nacos.common.remote.client   : [4e684a51-3f55-4f99-9ba2-48b6bb9b19a2] Register server push request handler:com.alibaba.nacos.common.remote.client.RpcClient$ConnectResetRequestHandler
+20:00:42:508  INFO 19104 --- [main] com.alibaba.nacos.common.remote.client   : [4e684a51-3f55-4f99-9ba2-48b6bb9b19a2] Register server push request handler:com.alibaba.nacos.common.remote.client.RpcClient$$Lambda$1067/0x0000000800764440
+20:00:42:555  INFO 19104 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8086 (http) with context path ''
+20:00:42:564  INFO 19104 --- [main] c.a.c.n.registry.NacosServiceRegistry    : nacos registry, DEFAULT_GROUP pay-service 192.168.163.1:8086 register finished
+20:00:43:068  INFO 19104 --- [nacos-grpc-client-executor-9] com.alibaba.nacos.common.remote.client   : [4e684a51-3f55-4f99-9ba2-48b6bb9b19a2] Receive server push request, request = NotifySubscriberRequest, requestId = 41
+20:00:43:077  INFO 19104 --- [nacos-grpc-client-executor-9] com.alibaba.nacos.common.remote.client   : [4e684a51-3f55-4f99-9ba2-48b6bb9b19a2] Ack server push request, request = NotifySubscriberRequest, requestId = 41
+20:00:43:826  INFO 19104 --- [main] o.s.cloud.commons.util.InetUtils         : Cannot determine local hostname
+20:00:43:827  INFO 19104 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Documentation plugins bootstrapped
+20:00:43:830  INFO 19104 --- [main] d.s.w.p.DocumentationPluginsBootstrapper : Found 1 custom documentation plugin(s)
+20:00:43:855  INFO 19104 --- [main] s.d.s.w.s.ApiListingReferenceScanner     : Scanning for api listing references
+20:00:43:926  INFO 19104 --- [main] com.hmall.pay.PayApplication             : Started PayApplication in 9.549 seconds (JVM running for 10.231)
+20:00:53:594  INFO 19104 --- [http-nio-8086-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+20:00:53:595  INFO 19104 --- [http-nio-8086-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+20:00:53:596  INFO 19104 --- [http-nio-8086-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+20:00:53:681  INFO 19104 --- [http-nio-8086-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+20:00:53:814  INFO 19104 --- [http-nio-8086-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+20:00:53:819 DEBUG 19104 --- [http-nio-8086-exec-1] c.h.pay.mapper.PayOrderMapper.selectOne  : ==>  Preparing: SELECT id,biz_order_no,pay_order_no,biz_user_id,pay_channel_code,amount,pay_type,status,expand_json,result_code,result_msg,pay_success_time,pay_over_time,qr_code_url,create_time,update_time,creater,updater,is_delete FROM pay_order WHERE (biz_order_no = ?)
+20:00:53:833 DEBUG 19104 --- [http-nio-8086-exec-1] c.h.pay.mapper.PayOrderMapper.selectOne  : ==> Parameters: 1949439847873736705(Long)
+20:00:53:845 DEBUG 19104 --- [http-nio-8086-exec-1] c.h.pay.mapper.PayOrderMapper.selectOne  : <==      Total: 0
+20:00:53:878 DEBUG 19104 --- [http-nio-8086-exec-1] c.h.pay.mapper.PayOrderMapper.insert     : ==>  Preparing: INSERT INTO pay_order ( id, biz_order_no, pay_order_no, biz_user_id, pay_channel_code, amount, pay_type, status, pay_over_time ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ? )
+20:00:53:880 DEBUG 19104 --- [http-nio-8086-exec-1] c.h.pay.mapper.PayOrderMapper.insert     : ==> Parameters: 1949439850574893058(Long), 1949439847873736705(Long), 1949439850574893057(Long), 1(Long), balance(String), 13700(Integer), 5(Integer), 1(Integer), 2025-07-27T22:00:53.875391500(LocalDateTime)
+20:00:53:884 DEBUG 19104 --- [http-nio-8086-exec-1] c.h.pay.mapper.PayOrderMapper.insert     : <==    Updates: 1
+20:01:00:175 DEBUG 19104 --- [http-nio-8086-exec-2] c.h.p.mapper.PayOrderMapper.selectById   : ==>  Preparing: SELECT id,biz_order_no,pay_order_no,biz_user_id,pay_channel_code,amount,pay_type,status,expand_json,result_code,result_msg,pay_success_time,pay_over_time,qr_code_url,create_time,update_time,creater,updater,is_delete FROM pay_order WHERE id=?
+20:01:00:175 DEBUG 19104 --- [http-nio-8086-exec-2] c.h.p.mapper.PayOrderMapper.selectById   : ==> Parameters: 1949439850574893058(Long)
+20:01:00:180 DEBUG 19104 --- [http-nio-8086-exec-2] c.h.p.mapper.PayOrderMapper.selectById   : <==      Total: 1
+20:01:00:182 DEBUG 19104 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] ---> PUT http://user-service/users/money/deduct?pw=123&amount=13700 HTTP/1.1
+20:01:00:182 DEBUG 19104 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] user-info: 1
+20:01:00:182 DEBUG 19104 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] ---> END HTTP (0-byte body)
+20:01:00:346 DEBUG 19104 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] <--- HTTP/1.1 200 (162ms)
+20:01:00:346 DEBUG 19104 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] connection: keep-alive
+20:01:00:346 DEBUG 19104 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] content-length: 0
+20:01:00:346 DEBUG 19104 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] date: Sun, 27 Jul 2025 12:01:00 GMT
+20:01:00:346 DEBUG 19104 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] keep-alive: timeout=60
+20:01:00:346 DEBUG 19104 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] 
+20:01:00:346 DEBUG 19104 --- [http-nio-8086-exec-2] com.hmall.api.client.UserClient          : [UserClient#deductMoney] <--- END HTTP (0-byte body)
+20:01:00:350 DEBUG 19104 --- [http-nio-8086-exec-2] c.h.pay.mapper.PayOrderMapper.update     : ==>  Preparing: UPDATE pay_order SET status=?,pay_success_time=? WHERE (id = ? AND status IN (?,?))
+20:01:00:351 DEBUG 19104 --- [http-nio-8086-exec-2] c.h.pay.mapper.PayOrderMapper.update     : ==> Parameters: 3(Integer), 2025-07-27T20:01:00.347357900(LocalDateTime), 1949439850574893058(Long), 0(Integer), 1(Integer)
+20:01:00:352 DEBUG 19104 --- [http-nio-8086-exec-2] c.h.pay.mapper.PayOrderMapper.update     : <==    Updates: 1
+20:01:00:355  INFO 19104 --- [http-nio-8086-exec-2] o.s.a.r.c.CachingConnectionFactory       : Attempting to connect to: [192.168.163.128:5672]
+20:01:00:379  INFO 19104 --- [http-nio-8086-exec-2] o.s.a.r.c.CachingConnectionFactory       : Created new connection: rabbitConnectionFactory#3866c96e:0/SimpleConnection@468077fd [delegate=amqp://hmall@192.168.163.128:5672//hmall, localPort= 51089]
+20:01:00:762  INFO 19104 --- [nacos-grpc-client-executor-15] com.alibaba.nacos.common.remote.client   : [4e684a51-3f55-4f99-9ba2-48b6bb9b19a2] Receive server push request, request = NotifySubscriberRequest, requestId = 43
+20:01:00:762  INFO 19104 --- [nacos-grpc-client-executor-15] com.alibaba.nacos.common.remote.client   : [4e684a51-3f55-4f99-9ba2-48b6bb9b19a2] Ack server push request, request = NotifySubscriberRequest, requestId = 43
+20:08:15:387 DEBUG 19104 --- [http-nio-8086-exec-4] c.h.pay.mapper.PayOrderMapper.selectOne  : ==>  Preparing: SELECT id,biz_order_no,pay_order_no,biz_user_id,pay_channel_code,amount,pay_type,status,expand_json,result_code,result_msg,pay_success_time,pay_over_time,qr_code_url,create_time,update_time,creater,updater,is_delete FROM pay_order WHERE (biz_order_no = ?)
+20:08:15:387 DEBUG 19104 --- [http-nio-8086-exec-4] c.h.pay.mapper.PayOrderMapper.selectOne  : ==> Parameters: 1949441700040646658(Long)
+20:08:15:389 DEBUG 19104 --- [http-nio-8086-exec-4] c.h.pay.mapper.PayOrderMapper.selectOne  : <==      Total: 0
+20:08:15:391 DEBUG 19104 --- [http-nio-8086-exec-4] c.h.pay.mapper.PayOrderMapper.insert     : ==>  Preparing: INSERT INTO pay_order ( id, biz_order_no, pay_order_no, biz_user_id, pay_channel_code, amount, pay_type, status, pay_over_time ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ? )
+20:08:15:392 DEBUG 19104 --- [http-nio-8086-exec-4] c.h.pay.mapper.PayOrderMapper.insert     : ==> Parameters: 1949441702414635011(Long), 1949441700040646658(Long), 1949441702414635010(Long), 1(Long), balance(String), 13700(Integer), 5(Integer), 1(Integer), 2025-07-27T22:08:15.390070(LocalDateTime)
+20:08:15:397 DEBUG 19104 --- [http-nio-8086-exec-4] c.h.pay.mapper.PayOrderMapper.insert     : <==    Updates: 1
+20:08:21:831 DEBUG 19104 --- [http-nio-8086-exec-3] c.h.p.mapper.PayOrderMapper.selectById   : ==>  Preparing: SELECT id,biz_order_no,pay_order_no,biz_user_id,pay_channel_code,amount,pay_type,status,expand_json,result_code,result_msg,pay_success_time,pay_over_time,qr_code_url,create_time,update_time,creater,updater,is_delete FROM pay_order WHERE id=?
+20:08:21:833 DEBUG 19104 --- [http-nio-8086-exec-3] c.h.p.mapper.PayOrderMapper.selectById   : ==> Parameters: 1949441702414635011(Long)
+20:08:21:834 DEBUG 19104 --- [http-nio-8086-exec-3] c.h.p.mapper.PayOrderMapper.selectById   : <==      Total: 1
+20:08:21:835 DEBUG 19104 --- [http-nio-8086-exec-3] com.hmall.api.client.UserClient          : [UserClient#deductMoney] ---> PUT http://user-service/users/money/deduct?pw=123&amount=13700 HTTP/1.1
+20:08:21:835 DEBUG 19104 --- [http-nio-8086-exec-3] com.hmall.api.client.UserClient          : [UserClient#deductMoney] user-info: 1
+20:08:21:835 DEBUG 19104 --- [http-nio-8086-exec-3] com.hmall.api.client.UserClient          : [UserClient#deductMoney] ---> END HTTP (0-byte body)
+20:08:21:913 DEBUG 19104 --- [http-nio-8086-exec-3] com.hmall.api.client.UserClient          : [UserClient#deductMoney] <--- HTTP/1.1 200 (77ms)
+20:08:21:914 DEBUG 19104 --- [http-nio-8086-exec-3] com.hmall.api.client.UserClient          : [UserClient#deductMoney] connection: keep-alive
+20:08:21:914 DEBUG 19104 --- [http-nio-8086-exec-3] com.hmall.api.client.UserClient          : [UserClient#deductMoney] content-length: 0
+20:08:21:914 DEBUG 19104 --- [http-nio-8086-exec-3] com.hmall.api.client.UserClient          : [UserClient#deductMoney] date: Sun, 27 Jul 2025 12:08:21 GMT
+20:08:21:914 DEBUG 19104 --- [http-nio-8086-exec-3] com.hmall.api.client.UserClient          : [UserClient#deductMoney] keep-alive: timeout=60
+20:08:21:914 DEBUG 19104 --- [http-nio-8086-exec-3] com.hmall.api.client.UserClient          : [UserClient#deductMoney] 
+20:08:21:914 DEBUG 19104 --- [http-nio-8086-exec-3] com.hmall.api.client.UserClient          : [UserClient#deductMoney] <--- END HTTP (0-byte body)
+20:08:21:916 DEBUG 19104 --- [http-nio-8086-exec-3] c.h.pay.mapper.PayOrderMapper.update     : ==>  Preparing: UPDATE pay_order SET status=?,pay_success_time=? WHERE (id = ? AND status IN (?,?))
+20:08:21:916 DEBUG 19104 --- [http-nio-8086-exec-3] c.h.pay.mapper.PayOrderMapper.update     : ==> Parameters: 3(Integer), 2025-07-27T20:08:21.914160400(LocalDateTime), 1949441702414635011(Long), 0(Integer), 1(Integer)
+20:08:21:918 DEBUG 19104 --- [http-nio-8086-exec-3] c.h.pay.mapper.PayOrderMapper.update     : <==    Updates: 1
+20:22:57:785 DEBUG 19104 --- [http-nio-8086-exec-6] c.h.pay.mapper.PayOrderMapper.selectOne  : ==>  Preparing: SELECT id,biz_order_no,pay_order_no,biz_user_id,pay_channel_code,amount,pay_type,status,expand_json,result_code,result_msg,pay_success_time,pay_over_time,qr_code_url,create_time,update_time,creater,updater,is_delete FROM pay_order WHERE (biz_order_no = ?)
+20:22:57:785 DEBUG 19104 --- [http-nio-8086-exec-6] c.h.pay.mapper.PayOrderMapper.selectOne  : ==> Parameters: 1949445401031507970(Long)
+20:22:57:786 DEBUG 19104 --- [http-nio-8086-exec-6] c.h.pay.mapper.PayOrderMapper.selectOne  : <==      Total: 0
+20:22:57:787 DEBUG 19104 --- [http-nio-8086-exec-6] c.h.pay.mapper.PayOrderMapper.insert     : ==>  Preparing: INSERT INTO pay_order ( id, biz_order_no, pay_order_no, biz_user_id, pay_channel_code, amount, pay_type, status, pay_over_time ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ? )
+20:22:57:788 DEBUG 19104 --- [http-nio-8086-exec-6] c.h.pay.mapper.PayOrderMapper.insert     : ==> Parameters: 1949445403443318787(Long), 1949445401031507970(Long), 1949445403443318786(Long), 1(Long), balance(String), 35400(Integer), 5(Integer), 1(Integer), 2025-07-27T22:22:57.787857700(LocalDateTime)
+20:22:57:792 DEBUG 19104 --- [http-nio-8086-exec-6] c.h.pay.mapper.PayOrderMapper.insert     : <==    Updates: 1
+20:23:11:142 DEBUG 19104 --- [http-nio-8086-exec-8] c.h.p.mapper.PayOrderMapper.selectById   : ==>  Preparing: SELECT id,biz_order_no,pay_order_no,biz_user_id,pay_channel_code,amount,pay_type,status,expand_json,result_code,result_msg,pay_success_time,pay_over_time,qr_code_url,create_time,update_time,creater,updater,is_delete FROM pay_order WHERE id=?
+20:23:11:142 DEBUG 19104 --- [http-nio-8086-exec-8] c.h.p.mapper.PayOrderMapper.selectById   : ==> Parameters: 1949445403443318787(Long)
+20:23:11:144 DEBUG 19104 --- [http-nio-8086-exec-8] c.h.p.mapper.PayOrderMapper.selectById   : <==      Total: 1
+20:23:11:144 DEBUG 19104 --- [http-nio-8086-exec-8] com.hmall.api.client.UserClient          : [UserClient#deductMoney] ---> PUT http://user-service/users/money/deduct?pw=123&amount=35400 HTTP/1.1
+20:23:11:144 DEBUG 19104 --- [http-nio-8086-exec-8] com.hmall.api.client.UserClient          : [UserClient#deductMoney] user-info: 1
+20:23:11:144 DEBUG 19104 --- [http-nio-8086-exec-8] com.hmall.api.client.UserClient          : [UserClient#deductMoney] ---> END HTTP (0-byte body)
+20:23:11:224 DEBUG 19104 --- [http-nio-8086-exec-8] com.hmall.api.client.UserClient          : [UserClient#deductMoney] <--- HTTP/1.1 200 (79ms)
+20:23:11:224 DEBUG 19104 --- [http-nio-8086-exec-8] com.hmall.api.client.UserClient          : [UserClient#deductMoney] connection: keep-alive
+20:23:11:224 DEBUG 19104 --- [http-nio-8086-exec-8] com.hmall.api.client.UserClient          : [UserClient#deductMoney] content-length: 0
+20:23:11:224 DEBUG 19104 --- [http-nio-8086-exec-8] com.hmall.api.client.UserClient          : [UserClient#deductMoney] date: Sun, 27 Jul 2025 12:23:11 GMT
+20:23:11:224 DEBUG 19104 --- [http-nio-8086-exec-8] com.hmall.api.client.UserClient          : [UserClient#deductMoney] keep-alive: timeout=60
+20:23:11:224 DEBUG 19104 --- [http-nio-8086-exec-8] com.hmall.api.client.UserClient          : [UserClient#deductMoney] 
+20:23:11:224 DEBUG 19104 --- [http-nio-8086-exec-8] com.hmall.api.client.UserClient          : [UserClient#deductMoney] <--- END HTTP (0-byte body)
+20:23:11:225 DEBUG 19104 --- [http-nio-8086-exec-8] c.h.pay.mapper.PayOrderMapper.update     : ==>  Preparing: UPDATE pay_order SET status=?,pay_success_time=? WHERE (id = ? AND status IN (?,?))
+20:23:11:225 DEBUG 19104 --- [http-nio-8086-exec-8] c.h.pay.mapper.PayOrderMapper.update     : ==> Parameters: 3(Integer), 2025-07-27T20:23:11.224200100(LocalDateTime), 1949445403443318787(Long), 0(Integer), 1(Integer)
+20:23:11:227 DEBUG 19104 --- [http-nio-8086-exec-8] c.h.pay.mapper.PayOrderMapper.update     : <==    Updates: 1
+20:28:52:904 DEBUG 19104 --- [http-nio-8086-exec-10] c.h.pay.mapper.PayOrderMapper.selectOne  : ==>  Preparing: SELECT id,biz_order_no,pay_order_no,biz_user_id,pay_channel_code,amount,pay_type,status,expand_json,result_code,result_msg,pay_success_time,pay_over_time,qr_code_url,create_time,update_time,creater,updater,is_delete FROM pay_order WHERE (biz_order_no = ?)
+20:28:52:904 DEBUG 19104 --- [http-nio-8086-exec-10] c.h.pay.mapper.PayOrderMapper.selectOne  : ==> Parameters: 1949446890663800834(Long)
+20:28:52:906 DEBUG 19104 --- [http-nio-8086-exec-10] c.h.pay.mapper.PayOrderMapper.selectOne  : <==      Total: 0
+20:28:52:907 DEBUG 19104 --- [http-nio-8086-exec-10] c.h.pay.mapper.PayOrderMapper.insert     : ==>  Preparing: INSERT INTO pay_order ( id, biz_order_no, pay_order_no, biz_user_id, pay_channel_code, amount, pay_type, status, pay_over_time ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ? )
+20:28:52:908 DEBUG 19104 --- [http-nio-8086-exec-10] c.h.pay.mapper.PayOrderMapper.insert     : ==> Parameters: 1949446892895195138(Long), 1949446890663800834(Long), 1949446892895195137(Long), 1(Long), balance(String), 13700(Integer), 5(Integer), 1(Integer), 2025-07-27T22:28:52.907297600(LocalDateTime)
+20:28:52:911 DEBUG 19104 --- [http-nio-8086-exec-10] c.h.pay.mapper.PayOrderMapper.insert     : <==    Updates: 1
+20:28:57:420 DEBUG 19104 --- [http-nio-8086-exec-1] c.h.p.mapper.PayOrderMapper.selectById   : ==>  Preparing: SELECT id,biz_order_no,pay_order_no,biz_user_id,pay_channel_code,amount,pay_type,status,expand_json,result_code,result_msg,pay_success_time,pay_over_time,qr_code_url,create_time,update_time,creater,updater,is_delete FROM pay_order WHERE id=?
+20:28:57:420 DEBUG 19104 --- [http-nio-8086-exec-1] c.h.p.mapper.PayOrderMapper.selectById   : ==> Parameters: 1949446892895195138(Long)
+20:28:57:423 DEBUG 19104 --- [http-nio-8086-exec-1] c.h.p.mapper.PayOrderMapper.selectById   : <==      Total: 1
+20:28:57:424 DEBUG 19104 --- [http-nio-8086-exec-1] com.hmall.api.client.UserClient          : [UserClient#deductMoney] ---> PUT http://user-service/users/money/deduct?pw=123&amount=13700 HTTP/1.1
+20:28:57:424 DEBUG 19104 --- [http-nio-8086-exec-1] com.hmall.api.client.UserClient          : [UserClient#deductMoney] user-info: 1
+20:28:57:424 DEBUG 19104 --- [http-nio-8086-exec-1] com.hmall.api.client.UserClient          : [UserClient#deductMoney] ---> END HTTP (0-byte body)
+20:28:57:501 DEBUG 19104 --- [http-nio-8086-exec-1] com.hmall.api.client.UserClient          : [UserClient#deductMoney] <--- HTTP/1.1 200 (77ms)
+20:28:57:501 DEBUG 19104 --- [http-nio-8086-exec-1] com.hmall.api.client.UserClient          : [UserClient#deductMoney] connection: keep-alive
+20:28:57:501 DEBUG 19104 --- [http-nio-8086-exec-1] com.hmall.api.client.UserClient          : [UserClient#deductMoney] content-length: 0
+20:28:57:501 DEBUG 19104 --- [http-nio-8086-exec-1] com.hmall.api.client.UserClient          : [UserClient#deductMoney] date: Sun, 27 Jul 2025 12:28:57 GMT
+20:28:57:501 DEBUG 19104 --- [http-nio-8086-exec-1] com.hmall.api.client.UserClient          : [UserClient#deductMoney] keep-alive: timeout=60
+20:28:57:501 DEBUG 19104 --- [http-nio-8086-exec-1] com.hmall.api.client.UserClient          : [UserClient#deductMoney] 
+20:28:57:501 DEBUG 19104 --- [http-nio-8086-exec-1] com.hmall.api.client.UserClient          : [UserClient#deductMoney] <--- END HTTP (0-byte body)
+20:28:57:502 DEBUG 19104 --- [http-nio-8086-exec-1] c.h.pay.mapper.PayOrderMapper.update     : ==>  Preparing: UPDATE pay_order SET status=?,pay_success_time=? WHERE (id = ? AND status IN (?,?))
+20:28:57:503 DEBUG 19104 --- [http-nio-8086-exec-1] c.h.pay.mapper.PayOrderMapper.update     : ==> Parameters: 3(Integer), 2025-07-27T20:28:57.501671400(LocalDateTime), 1949446892895195138(Long), 0(Integer), 1(Integer)
+20:28:57:505 DEBUG 19104 --- [http-nio-8086-exec-1] c.h.pay.mapper.PayOrderMapper.update     : <==    Updates: 1

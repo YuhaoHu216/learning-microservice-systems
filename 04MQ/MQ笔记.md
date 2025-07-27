@@ -902,12 +902,29 @@ public void listenSimpleQueueMessage(Map<String, Object> msg) throws Interrupted
 ```YAML
 spring:
   rabbitmq:
-    host: 192.168.150.101 # 你的虚拟机IP
+    host: 192.168.163.128 # 你的虚拟机IP
     port: 5672 # 端口
     virtual-host: /hmall # 虚拟主机
     username: hmall # 用户名
-    password: 123 # 密码
+    password: 111111 # 密码
 ```
+
+## 配置消息转换器
+
+在hm-common里添加一个配置类,config.MqConfig
+
+```java
+@Configuration
+@ConditionalOnClass(RabbitTemplate.class)  // 只有引入了amqp的微服务才会加载这个配置类
+public class MqConfig {
+    @Bean
+    public MessageConverter messageConverter() {
+        return new Jackson2JsonMessageConverter();
+    }
+}
+```
+
+不在同一个包所以要在hm-common的spring-factories文件里添加
 
 ### 接收消息
 
@@ -922,7 +939,7 @@ public class PayStatusListener {
 
     @RabbitListener(bindings = @QueueBinding(
             value = @Queue(name = "trade.pay.success.queue", durable = "true"),
-            exchange = @Exchange(name = "pay.topic"),
+            exchange = @Exchange(name = "pay.direct"),
             key = "pay.success"
     ))
     public void listenPaySuccess(Long orderId){
@@ -933,3 +950,36 @@ public class PayStatusListener {
 
 ### 发送消息
 
+修改`pay-service`服务下的`com.hmall.pay.service.impl.PayOrderServiceImpl`类中的`tryPayOrderByBalance`方法：
+
+```Java
+private final RabbitTemplate rabbitTemplate;
+
+@Override
+@Transactional
+public void tryPayOrderByBalance(PayOrderDTO payOrderDTO) {
+    // 1.查询支付单
+    PayOrder po = getById(payOrderDTO.getId());
+    // 2.判断状态
+    if(!PayStatus.WAIT_BUYER_PAY.equalsValue(po.getStatus())){
+        // 订单不是未支付，状态异常
+        throw new BizIllegalException("交易已支付或关闭！");
+    }
+    // 3.尝试扣减余额
+    userClient.deductMoney(payOrderDTO.getPw(), po.getAmount());
+    // 4.修改支付单状态
+    boolean success = markPayOrderSuccess(payOrderDTO.getId(), LocalDateTime.now());
+    if (!success) {
+        throw new BizIllegalException("交易已支付或关闭！");
+    }
+    // 5.修改订单状态
+    // tradeClient.markOrderPaySuccess(po.getBizOrderNo());
+    try {
+        rabbitTemplate.convertAndSend("pay.direct", "pay.success", po.getBizOrderNo());
+    } catch (Exception e) {
+        log.error("支付成功的消息发送失败，支付单id：{}， 交易单id：{}", po.getId(), po.getBizOrderNo(), e);
+    }
+}
+```
+
+为了不影响原来的逻辑,所以用来try....catch..
