@@ -4,6 +4,7 @@ import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalTime;
+import java.util.Map;
 
 @Component
 public class SpringRabbitListener {
@@ -35,5 +36,30 @@ public class SpringRabbitListener {
     @RabbitListener(queues = "fanout.queue2")
     public void listenFanoutQueue2(String msg) {
         System.out.println("消费者2接收到Fanout消息：【" + msg + "】");
+    }
+
+    @RabbitListener(queues = "direct.queue1")
+    public void listenDirectQueue1(String msg){
+        System.out.println("消费者1接收到Direct消息：【" + msg + "】");
+    }
+
+    @RabbitListener(queues = "direct.queue2")
+    public void listenDirectQueue2(String msg){
+        System.out.println("消费者2接收到direct.queue2的消息：【" + msg + "】");
+    }
+
+    @RabbitListener(queues = "topic.queue1")
+    public void listenTopicQueue1(String msg){
+        System.out.println("消费者1接收到Topic消息：【" + msg + "】");
+    }
+
+    @RabbitListener(queues = "topic.queue2")
+    public void listenTopicQueue2(String msg){
+        System.out.println("消费者2接收到Topic消息：【" + msg + "】");
+    }
+
+    @RabbitListener(queues = "object.queue")
+    public void listenSimpleQueueMessage(Map<String,Object> msg) throws InterruptedException{
+        System.out.println("消费者1接收到消息：【" + msg + "】");
     }
 }

@@ -5,6 +5,9 @@ import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
@@ -47,5 +50,27 @@ class PublisherApplicationTest {
         // 消息
         String message = "hello, everyone!";
         rabbitTemplate.convertAndSend(exchangeName, "", message);
+    }
+
+    @Test
+    public void testSendDirectExchange(){
+        String exchangeName = "hmall.direct";
+        String message = "鬼子排放核废水";
+        rabbitTemplate.convertAndSend(exchangeName,"red",message);
+    }
+
+    @Test
+    public void testSendTopicExchange(){
+        String exchangeName = "hmall.topic";
+        String message = "王者荣耀我cnm";
+        rabbitTemplate.convertAndSend(exchangeName,"china.big",message);
+    }
+
+    @Test
+    public void testSendMap() throws InterruptedException{
+        Map<String,Object> msg = new HashMap<>();
+        msg.put("name","张三and李四");
+        msg.put("age",18);
+        rabbitTemplate.convertAndSend("object.queue",msg);
     }
 }

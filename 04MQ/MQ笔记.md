@@ -458,6 +458,8 @@ Fanout，英文翻译是扇出，我觉得在MQ中叫广播更合适。
 - 创建一个名为` hmall.fanout`的交换机，类型是`Fanout`
 - 创建两个队列`fanout.queue1`和`fanout.queue2`，绑定到交换机`hmall.fanout`
 
+![](img\fanout交换机的队列绑定.png)
+
 **消息发送**
 
 在publisher服务的SpringAmqpTest类中添加测试方法：
@@ -507,4 +509,427 @@ public void listenFanoutQueue2(String msg) {
 - Exchange不再把消息交给每一个绑定的队列，而是根据消息的`Routing Key`进行判断，只有队列的`Routingkey`与消息的 `Routing key`完全一致，才会接收到消息
 
 **入门：**
+
+1.  声明一个名为`hmall.direct`的交换机，类型为Direct
+2. 声明队列`direct.queue1`，绑定`hmall.direct`，`bindingKey`为`blud`和`red`
+3. 声明队列`direct.queue2`，绑定`hmall.direct`，`bindingKey`为`yellow`和`red`
+4.  在`consumer`服务中，编写两个消费者方法，分别监听direct.queue1和direct.queue2 
+5.  在publisher中编写测试方法，向`hmall.direct`发送消息 
+
+![](img\direct交换机的绑定.png)
+
+**消息发送**
+
+```Java
+@Test
+public void testSendDirectExchange() {
+    // 交换机名称
+    String exchangeName = "hmall.direct";
+    // 消息
+    String message = "红色警报！日本乱排核废水，导致海洋生物变异，惊现哥斯拉！";
+    // 发送消息
+    rabbitTemplate.convertAndSend(exchangeName, "red", message);
+}
+```
+
+**消息接收**
+
+```Java
+@RabbitListener(queues = "direct.queue1")
+public void listenDirectQueue1(String msg) {
+    System.out.println("消费者1接收到direct.queue1的消息：【" + msg + "】");
+}
+
+@RabbitListener(queues = "direct.queue2")
+public void listenDirectQueue2(String msg) {
+    System.out.println("消费者2接收到direct.queue2的消息：【" + msg + "】");
+}
+```
+
+可将发送的key改为blue就会发现只有一个消费者接收到消息了
+
+描述下Direct交换机与Fanout交换机的差异？
+
+- Fanout交换机将消息路由给每一个与之绑定的队列
+- Direct交换机根据RoutingKey判断路由给哪个队列
+- 如果多个队列具有相同的RoutingKey，则与Fanout功能类似
+
+### Topic交换机
+
+`Topic`类型的`Exchange`与`Direct`相比，都是可以根据`RoutingKey`把消息路由到不同的队列。
+
+只不过`Topic`类型`Exchange`可以让队列在绑定`BindingKey` 的时候使用通配符！
+
+```
+BindingKey` 一般都是有一个或多个单词组成，多个单词之间以`.`分割，例如： `item.insert
+```
+
+通配符规则：
+
+- `#`：匹配一个或多个词
+- `*`：匹配不多不少恰好1个词
+
+举例：
+
+- `item.#`：能够匹配`item.spu.insert` 或者 `item.spu`
+- `item.*`：只能匹配`item.spu`
+
+**入门**
+
+首先在控制台创建队列，交换机，并用通配符绑定队列和交换机。
+
+![](img\topic交换机机的队列绑定.png)
+
+**消息发送**
+
+在publisher服务的SpringAmqpTest类中添加测试方法：
+
+```Java
+/**
+ * topicExchange
+ */
+@Test
+public void testSendTopicExchange() {
+    // 交换机名称
+    String exchangeName = "hmall.topic";
+    // 消息
+    String message = "喜报！孙悟空大战哥斯拉，胜!";
+    // 发送消息
+    rabbitTemplate.convertAndSend(exchangeName, "china.news", message);
+}
+```
+
+**消息接收**
+
+在consumer服务的SpringRabbitListener中添加方法：
+
+```Java
+@RabbitListener(queues = "topic.queue1")
+public void listenTopicQueue1(String msg){
+    System.out.println("消费者1接收到topic.queue1的消息：【" + msg + "】");
+}
+
+@RabbitListener(queues = "topic.queue2")
+public void listenTopicQueue2(String msg){
+    System.out.println("消费者2接收到topic.queue2的消息：【" + msg + "】");
+}
+```
+
+描述下Direct交换机与Topic交换机的差异？
+
+- Topic交换机接收的消息RoutingKey必须是多个单词，以 **`.`** 分割
+- Topic交换机与队列绑定时的bindingKey可以指定通配符
+- `#`：代表0个或多个词
+- `*`：代表1个词
+
+## 声明队列和交换机
+
+在之前我们都是基于RabbitMQ控制台来创建队列、交换机。但是在实际开发时，队列和交换机是程序员定义的，将来项目上线，又要交给运维去创建。那么程序员就需要把程序中运行的所有队列和交换机都写下来，交给运维。在这个过程中是很容易出现错误的。
+
+因此推荐的做法是由程序启动时检查队列和交换机是否存在，如果不存在自动创建。
+
+### 基本API
+
+SpringAMQP提供了一个Queue类用创建队列，并且提供了一个Exchange接口来表示所有不同类型的交换机
+
+，我们可以自己创建队列和交换机，不过SpringAMQP还提供了ExchangeBuilder来简化这个过程。而在绑定队列和交换机时就要用BindingBuilder来创建Binding对象。
+
+### fanout示例
+
+在consumer中创建一个类，声明队列和交换机：
+
+```Java
+@Configuration
+public class FanoutConfig {
+    /**
+     * 声明交换机
+     * @return Fanout类型交换机
+     */
+    @Bean
+    public FanoutExchange fanoutExchange(){
+        return new FanoutExchange("hmall.fanout");
+    }
+
+    /**
+     * 第1个队列
+     */
+    @Bean
+    public Queue fanoutQueue1(){
+        return new Queue("fanout.queue1");
+    }
+
+    /**
+     * 绑定队列和交换机
+     */
+    @Bean
+    public Binding bindingQueue1(Queue fanoutQueue1, FanoutExchange fanoutExchange){
+        return BindingBuilder.bind(fanoutQueue1).to(fanoutExchange);
+    }
+
+    /**
+     * 第2个队列
+     */
+    @Bean
+    public Queue fanoutQueue2(){
+        return new Queue("fanout.queue2");
+    }
+
+    /**
+     * 绑定队列和交换机
+     */
+    @Bean
+    public Binding bindingQueue2(Queue fanoutQueue2, FanoutExchange fanoutExchange){
+        return BindingBuilder.bind(fanoutQueue2).to(fanoutExchange);
+    }
+}
+```
+
+### direct示例
+
+direct模式由于要绑定多个KEY，会非常麻烦，每一个Key都要编写一个binding：
+
+```Java
+@Configuration
+public class DirectConfig {
+
+    /**
+     * 声明交换机
+     * @return Direct类型交换机
+     */
+    @Bean
+    public DirectExchange directExchange(){
+        return ExchangeBuilder.directExchange("hmall.direct").build();
+    }
+
+    /**
+     * 第1个队列
+     */
+    @Bean
+    public Queue directQueue1(){
+        return new Queue("direct.queue1");
+    }
+
+    /**
+     * 绑定队列和交换机
+     */
+    @Bean
+    public Binding bindingQueue1WithRed(Queue directQueue1, DirectExchange directExchange){
+        return BindingBuilder.bind(directQueue1).to(directExchange).with("red");
+    }
+    /**
+     * 绑定队列和交换机
+     */
+    @Bean
+    public Binding bindingQueue1WithBlue(Queue directQueue1, DirectExchange directExchange){
+        return BindingBuilder.bind(directQueue1).to(directExchange).with("blue");
+    }
+
+    /**
+     * 第2个队列
+     */
+    @Bean
+    public Queue directQueue2(){
+        return new Queue("direct.queue2");
+    }
+
+    /**
+     * 绑定队列和交换机
+     */
+    @Bean
+    public Binding bindingQueue2WithRed(Queue directQueue2, DirectExchange directExchange){
+        return BindingBuilder.bind(directQueue2).to(directExchange).with("red");
+    }
+    /**
+     * 绑定队列和交换机
+     */
+    @Bean
+    public Binding bindingQueue2WithYellow(Queue directQueue2, DirectExchange directExchange){
+        return BindingBuilder.bind(directQueue2).to(directExchange).with("yellow");
+    }
+}
+```
+
+### 基于注解声明
+
+基于@Bean的方式声明队列和交换机比较麻烦，Spring还提供了基于注解方式来声明。
+
+例如，我们同样声明Direct模式的交换机和队列：
+
+```Java
+@RabbitListener(bindings = @QueueBinding(
+    value = @Queue(name = "topic.queue1"),
+    exchange = @Exchange(name = "hmall.topic", type = ExchangeTypes.TOPIC),
+    key = "china.#"
+))
+public void listenTopicQueue1(String msg){
+    System.out.println("消费者1接收到topic.queue1的消息：【" + msg + "】");
+}
+
+@RabbitListener(bindings = @QueueBinding(
+    value = @Queue(name = "topic.queue2"),
+    exchange = @Exchange(name = "hmall.topic", type = ExchangeTypes.TOPIC),
+    key = "#.news"
+))
+public void listenTopicQueue2(String msg){
+    System.out.println("消费者2接收到topic.queue2的消息：【" + msg + "】");
+}
+```
+
+## 消息转换器
+
+Spring的消息发送代码接收的消息体是一个Object，而在数据传输时，它会把你发送的消息序列化为字节发送给MQ，接收消息的时候，还会把字节反序列化为Java对象。
+
+只不过，默认情况下Spring采用的序列化方式是JDK序列化。众所周知，JDK序列化存在下列问题：
+
+- 数据体积过大
+- 有安全漏洞
+- 可读性差
+
+### 测试默认转换器
+
+1）创建测试队列
+
+首先，我们在consumer服务中声明一个新的配置类./config/MessageConfig：
+
+利用@Bean的方式创建一个队列
+
+```java
+@Configuration
+public class MessageConfig{
+    @Bean
+    public Queue objectQueue(){
+        return new Queue("object.queue");
+    }
+}
+```
+
+注意，这里我们先不要给这个队列添加消费者，我们要查看消息体的格式。
+
+重启consumer服务以后，该队列就会被自动创建出来了
+
+2）发送消息
+
+我们在publisher模块的SpringAmqpTest中新增一个消息发送的代码，发送一个Map对象：
+
+```Java
+@Test
+public void testSendMap() throws InterruptedException {
+    // 准备消息
+    Map<String,Object> msg = new HashMap<>();
+    msg.put("name", "柳岩");
+    msg.put("age", 21);
+    // 发送消息
+    rabbitTemplate.convertAndSend("object.queue", msg);
+}
+```
+
+回到控制台会发现,消息的格式对人来说并不友好
+
+### 配置JSON转换器
+
+在`publisher`和`consumer`两个服务中都引入依赖：
+
+```XML
+<dependency>
+    <groupId>com.fasterxml.jackson.dataformat</groupId>
+    <artifactId>jackson-dataformat-xml</artifactId>
+    <version>2.9.10</version>
+</dependency>
+```
+
+注意，如果项目中引入了`spring-boot-starter-web`依赖，则无需再次引入`Jackson`依赖。
+
+配置消息转换器，在`publisher`和`consumer`两个服务的启动类中添加一个Bean即可：
+
+```Java
+@Bean
+public MessageConverter messageConverter(){
+    // 1.定义消息转换器
+    Jackson2JsonMessageConverter jackson2JsonMessageConverter = new Jackson2JsonMessageConverter();
+    // 2.配置自动创建消息id，用于识别不同消息，也可以在业务中基于ID判断是否是重复消息
+    jackson2JsonMessageConverter.setCreateMessageIds(true);
+    return jackson2JsonMessageConverter;
+}
+```
+
+消息转换器中添加的messageId可以便于我们将来做幂等性判断。
+
+此时，我们到MQ控制台**删除**`object.queue`中的旧的消息。然后再次执行刚才的消息发送的代码，到MQ的控制台查看消息结构
+
+### 消费者接收object
+
+我们在consumer服务中定义一个新的消费者，publisher是用Map发送，那么消费者也一定要用Map接收，格式如下：
+
+```Java
+@RabbitListener(queues = "object.queue")
+public void listenSimpleQueueMessage(Map<String, Object> msg) throws InterruptedException {
+    System.out.println("消费者接收到object.queue消息：【" + msg + "】");
+}
+```
+
+# 4业务改造
+
+案例需求：改造余额支付功能，将支付成功后基于OpenFeign的交易服务的更新订单状态接口的同步调用，改为基于RabbitMQ的异步通知。
+
+如图：
+
+![img](img\用MQ改造原来的业务.png)
+
+说明：目前没有通知服务和积分服务，因此我们只关注交易服务，步骤如下：
+
+- 定义`direct`类型交换机，命名为`pay.direct`
+- 定义消息队列，命名为`trade.pay.success.queue`
+- 将`trade.pay.success.queue`与`pay.direct`绑定，`BindingKey`为`pay.success`
+- 支付成功时不再调用交易服务更新订单状态的接口，而是发送一条消息到`pay.direct`，发送消息的`RoutingKey`  为`pay.success`，消息内容是订单id
+- 交易服务监听`trade.pay.success.queue`队列，接收到消息后更新订单状态为已支付
+
+## 配置MQ
+
+不管是生产者还是消费者，都需要配置MQ的基本信息。分为两步：
+
+1）添加依赖：
+
+```XML
+  <!--消息发送-->
+  <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-amqp</artifactId>
+  </dependency>
+```
+
+2）配置MQ地址：
+
+```YAML
+spring:
+  rabbitmq:
+    host: 192.168.150.101 # 你的虚拟机IP
+    port: 5672 # 端口
+    virtual-host: /hmall # 虚拟主机
+    username: hmall # 用户名
+    password: 123 # 密码
+```
+
+### 接收消息
+
+在trade-service服务中定义一个消息监听类/listener/PayStatusListener:
+
+```java
+@Component
+@RequiredArgsConstructor
+public class PayStatusListener {
+
+    private final IOrderService orderService;
+
+    @RabbitListener(bindings = @QueueBinding(
+            value = @Queue(name = "trade.pay.success.queue", durable = "true"),
+            exchange = @Exchange(name = "pay.topic"),
+            key = "pay.success"
+    ))
+    public void listenPaySuccess(Long orderId){
+        orderService.markOrderPaySuccess(orderId);
+    }
+}
+```
+
+### 发送消息
 
