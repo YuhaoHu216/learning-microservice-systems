@@ -411,3 +411,100 @@ spring:
 可以发现，由于消费者1处理速度较快，所以处理了更多的消息；消费者2处理速度较慢，只处理了6条消息。而最终总的执行耗时也在1秒左右，大大提升。
 
 正所谓能者多劳，这样充分利用了每一个消费者的处理能力，可以有效避免消息积压问题。
+
+Work模型的使用：
+
+- 多个消费者绑定到一个队列，同一条消息只会被一个消费者处理
+- 通过设置prefetch来控制消费者预取的消息数量
+
+## 交换机类型
+
+在之前的两个测试案例中，都没有交换机，生产者直接发送消息到队列。而一旦引入交换机，消息发送的模式会有很大变化：
+
+![](img\有交换机发布消息的流程.png)
+
+可以看到，在订阅模型中，多了一个exchange角色，而且过程略有变化：
+
+- **Publisher**：生产者，不再发送消息到队列中，而是发给交换机
+- **Exchange**：交换机，一方面，接收生产者发送的消息。另一方面，知道如何处理消息，例如递交给某个特别队列、递交给所有队列、或是将消息丢弃。到底如何操作，取决于Exchange的类型。
+- **Queue**：消息队列也与以前一样，接收消息、缓存消息。不过队列一定要与交换机绑定。
+- **Consumer**：消费者，与以前一样，订阅队列，没有变化
+
+**Exchange（交换机）只负责转发消息，不具备存储消息的能力**，因此如果没有任何队列与Exchange绑定，或者没有符合路由规则的队列，那么消息会丢失！
+
+交换机的类型有四种：
+
+- **Fanout**：广播，将消息交给所有绑定到交换机的队列。我们最早在控制台使用的正是Fanout交换机
+- **Direct**：订阅，基于RoutingKey（路由key）发送给订阅了消息的队列
+- **Topic**：通配符订阅，与Direct类似，只不过RoutingKey可以使用通配符
+- **Headers**：头匹配，基于MQ的消息头匹配，用的较少。
+
+引入交换机的目的是为了让一个消息能够分发给多个队列进行多次消费，比如一个订单需要加经验和积分就可以分为两个队列来实现。
+
+### Fanout交换机
+
+Fanout，英文翻译是扇出，我觉得在MQ中叫广播更合适。
+
+在广播模式下，消息发送流程是这样的：
+
+- 1）  可以有多个队列
+- 2）  每个队列都要绑定到Exchange（交换机）
+- 3）  生产者发送的消息，只能发送到交换机
+- 4）  交换机把消息发送给绑定过的所有队列
+- 5）  订阅队列的消费者都能拿到消息
+
+**入门**：
+
+- 创建一个名为` hmall.fanout`的交换机，类型是`Fanout`
+- 创建两个队列`fanout.queue1`和`fanout.queue2`，绑定到交换机`hmall.fanout`
+
+**消息发送**
+
+在publisher服务的SpringAmqpTest类中添加测试方法：
+
+```Java
+@Test
+public void testFanoutExchange() {
+    // 交换机名称
+    String exchangeName = "hmall.fanout";
+    // 消息
+    String message = "hello, everyone!";
+    rabbitTemplate.convertAndSend(exchangeName, "", message);
+}
+```
+
+**消息接收**
+
+在consumer服务的SpringRabbitListener中添加两个方法，作为消费者：
+
+```Java
+@RabbitListener(queues = "fanout.queue1")
+public void listenFanoutQueue1(String msg) {
+    System.out.println("消费者1接收到Fanout消息：【" + msg + "】");
+}
+
+@RabbitListener(queues = "fanout.queue2")
+public void listenFanoutQueue2(String msg) {
+    System.out.println("消费者2接收到Fanout消息：【" + msg + "】");
+}
+```
+
+交换机作用：
+
+- 接收publisher发送的消息
+- 将消息按照规则路由到与之绑定的队列
+- 不能缓存消息，路由失败，消息丢失
+- FanoutExchange的会将消息路由到每个绑定的队列
+
+### Direct交换机
+
+在Fanout模式中，一条消息，会被所有订阅的队列都消费。但是，在某些场景下，我们希望不同的消息被不同的队列消费。这时就要用到Direct类型的Exchange。
+
+在Direct模型下：
+
+- 队列与交换机的绑定，不能是任意绑定了，而是要指定一个`RoutingKey`（路由key）
+- 消息的发送方在 向 Exchange发送消息时，也必须指定消息的 `RoutingKey`。
+- Exchange不再把消息交给每一个绑定的队列，而是根据消息的`Routing Key`进行判断，只有队列的`Routingkey`与消息的 `Routing key`完全一致，才会接收到消息
+
+**入门：**
+
