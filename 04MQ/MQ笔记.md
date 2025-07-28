@@ -1759,3 +1759,229 @@ void testPublisherDelayMessage() {
 延迟消息插件内部会维护一个本地数据库表，同时使用Elang Timers功能实现计时。如果消息的延迟时间设置较长，可能会导致堆积的延迟消息非常多，会带来较大的CPU开销，同时延迟消息的时间会存在误差。
 
 因此，**不建议设置延迟时间过长的延迟消息**。
+
+## 超时订单的解决方案
+
+**定义常量**
+
+无论是消息发送还是接收都是在交易服务完成，因此我们在`trade-service`中定义一个常量类，用于记录交换机、队列、RoutingKey等常量
+
+constants.MqConstants
+
+```java
+public interface MQConstants {
+    String DELAY_EXCHANGE_NAME = "trade.delay.direct";
+    String DELAY_ORDER_QUEUE_NAME = "trade.delay.order.queue";
+    String DELAY_ORDER_KEY = "delay.order.query";
+}
+```
+
+**配置MQ**在`trade-service`模块的`pom.xml`中引入amqp的依赖：
+
+```XML
+  <!--amqp-->
+  <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-amqp</artifactId>
+  </dependency>
+```
+
+在`trade-service`的`application.yaml`中添加MQ的配置：
+
+```YAML
+spring:
+  rabbitmq:
+    host: 192.168.168.123
+    port: 5672
+    virtual-host: /hmall
+    username: hmall
+    password: 111111
+```
+
+**改造下单业务,发送延迟消息**
+
+接下来，我们改造下单业务，在下单完成后，发送延迟消息，查询支付状态。
+
+修改`trade-service`模块的`com.hmall.trade.service.impl.OrderServiceImpl`类的`createOrder`方法，添加消息发送的代码：
+
+```java
+//5.发送延迟消息,检测订单支付状态
+rabbitTemplate.convertAndSend(
+	MQConstants.DELAY_EXCHANGE_NAME,
+    MQConstants.DELAY_ORDER_KEY,
+    order.getId(),
+    message -> {
+        message.getMessageProperties().setDelay(10000);
+        retrun message;
+    }
+);
+```
+
+这里的延迟消息的单位是ms
+
+**编写查询支付状态接口**
+
+由于MQ消息处理时需要查询支付状态，因此我们要在`pay-service`模块定义一个这样的接口，并提供对应的`FeignClient`.
+
+首先，在`hm-api`模块定义三个类：
+
+client.fallback.PayClientFallback
+
+client.PayClient
+
+dto.PayOrderDTO
+
+说明：
+
+- PayOrderDTO：支付单的数据传输实体
+- PayClient：支付系统的Feign客户端
+- PayClientFallback：支付系统的fallback逻辑
+
+`PayOrderDTO`代码如下：
+
+```Java
+@Data
+@ApiModel(description = "支付单数据传输实体")
+public class PayOrderDTO {
+    @ApiModelProperty("id")
+    private Long id;
+    @ApiModelProperty("业务订单号")
+    private Long bizOrderNo;
+    @ApiModelProperty("支付单号")
+    private Long payOrderNo;
+    @ApiModelProperty("支付用户id")
+    private Long bizUserId;
+    @ApiModelProperty("支付渠道编码")
+    private String payChannelCode;
+    @ApiModelProperty("支付金额，单位分")
+    private Integer amount;
+    @ApiModelProperty("付类型，1：h5,2:小程序，3：公众号，4：扫码，5：余额支付")
+    private Integer payType;
+    @ApiModelProperty("付状态，0：待提交，1:待支付，2：支付超时或取消，3：支付成功")
+    private Integer status;
+    @ApiModelProperty("拓展字段，用于传递不同渠道单独处理的字段")
+    private String expandJson;
+    @ApiModelProperty("第三方返回业务码")
+    private String resultCode;
+    @ApiModelProperty("第三方返回提示信息")
+    private String resultMsg;
+    @ApiModelProperty("支付成功时间")
+    private LocalDateTime paySuccessTime;
+    @ApiModelProperty("支付超时时间")
+    private LocalDateTime payOverTime;
+    @ApiModelProperty("支付二维码链接")
+    private String qrCodeUrl;
+    @ApiModelProperty("创建时间")
+    private LocalDateTime createTime;
+    @ApiModelProperty("更新时间")
+    private LocalDateTime updateTime;
+}
+```
+
+`PayClient`代码如下：
+
+```Java
+import com.hmall.api.client.fallback.PayClientFallback;
+import com.hmall.api.dto.PayOrderDTO;
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+
+@FeignClient(value = "pay-service", fallbackFactory = PayClientFallback.class)
+public interface PayClient {
+    /**
+     * 根据交易订单id查询支付单
+     * @param id 业务订单id
+     * @return 支付单信息
+     */
+    @GetMapping("/pay-orders/biz/{id}")
+    PayOrderDTO queryPayOrderByBizOrderNo(@PathVariable("id") Long id);
+}
+```
+
+`PayClientFallback`代码如下：
+
+```Java
+import com.hmall.api.client.PayClient;
+import com.hmall.api.dto.PayOrderDTO;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.cloud.openfeign.FallbackFactory;
+
+@Slf4j
+public class PayClientFallback implements FallbackFactory<PayClient> {
+    @Override
+    public PayClient create(Throwable cause) {
+        return new PayClient() {
+            @Override
+            public PayOrderDTO queryPayOrderByBizOrderNo(Long id) {
+                return null;
+            }
+        };
+    }
+}
+```
+
+最后，在`pay-service`模块的`PayController`中实现该接口：
+
+```Java
+@ApiOperation("根据id查询支付单")
+@GetMapping("/biz/{id}")
+public PayOrderDTO queryPayOrderByBizOrderNo(@PathVariable("id") Long id){
+    PayOrder payOrder = payOrderService.lambdaQuery().eq(PayOrder::getBizOrderNo, id).one();
+    return BeanUtils.copyBean(payOrder, PayOrderDTO.class);
+}
+```
+
+**监听消息,查询支付状态**
+接下来，我们在`trader-service`编写一个监听器，监听延迟消息，查询订单支付状态
+
+listener.OrderdelayMessageListener
+
+```java
+import com.hmall.api.client.PayClient;
+import com.hmall.api.dto.PayOrderDTO;
+import com.hmall.trade.constants.MQConstants;
+import com.hmall.trade.domain.po.Order;
+import com.hmall.trade.service.IOrderService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.amqp.rabbit.annotation.Exchange;
+import org.springframework.amqp.rabbit.annotation.Queue;
+import org.springframework.amqp.rabbit.annotation.QueueBinding;
+import org.springframework.amqp.rabbit.annotation.RabbitListener;
+import org.springframework.stereotype.Component;
+
+@Component
+@RequiredArgsConstructor
+public class OrderDelayMessageListener {
+
+    private final IOrderService orderService;
+    private final PayClient payClient;
+
+    @RabbitListener(bindings = @QueueBinding(
+            value = @Queue(name = MQConstants.DELAY_ORDER_QUEUE_NAME),
+            exchange = @Exchange(name = MQConstants.DELAY_EXCHANGE_NAME, delayed = "true"),
+            key = MQConstants.DELAY_ORDER_KEY
+    ))
+    public void listenOrderDelayMessage(Long orderId){
+        // 1.查询订单
+        Order order = orderService.getById(orderId);
+        // 2.检测订单状态，判断是否已支付
+        if(order == null || order.getStatus() != 1){
+            // 订单不存在或者已经支付
+            return;
+        }
+        // 3.未支付，需要查询支付流水状态
+        PayOrderDTO payOrder = payClient.queryPayOrderByBizOrderNo(orderId);
+        // 4.判断是否支付
+        if(payOrder != null && payOrder.getStatus() == 3){
+            // 4.1.已支付，标记订单状态为已支付
+            orderService.markOrderPaySuccess(orderId);
+        }else{
+            // TODO 4.2.未支付，取消订单，回复库存
+            orderService.cancelOrder(orderId);
+        }
+    }
+}
+```
+
+这里要在OrderServiceImpl中实现cancelOrder方法
