@@ -1261,3 +1261,152 @@ rabbitmqctl set_policy Lazy "^lazy-queue$" '{"queue-mode":"lazy"}' --apply-to qu
 - `--apply-to queues`：策略的作用对象，是所有的队列
 
 当然，也可以在控制台配置policy，进入在控制台的`Admin`页面，点击`Policies`，即可添加配置
+
+# 7.消费者的可靠性
+
+## 消费者确认机制
+
+为了确认消费者是否成功处理消息，RabbitMQ提供了消费者确认机制（**Consumer Acknowledgement**）。即：当消费者处理消息结束后，应该向RabbitMQ发送一个回执，告知RabbitMQ自己消息处理状态。回执有三种可选值：
+
+- ack：成功处理消息，RabbitMQ从队列中删除该消息
+- nack：消息处理失败，RabbitMQ需要再次投递消息
+- reject：消息处理失败并拒绝该消息，RabbitMQ从队列中删除该消息
+
+一般reject方式用的较少，除非是消息格式有问题，那就是开发问题了。因此大多数情况下我们需要将消息处理的代码通过`try catch`机制捕获，消息处理成功时返回ack，处理失败时返回nack.
+
+由于消息回执的处理代码比较统一，因此SpringAMQP帮我们实现了消息确认。并允许我们通过配置文件设置ACK处理方式，有三种模式： 
+
+- **`none`**：不处理。即消息投递给消费者后立刻ack，消息会立刻从MQ删除。非常不安全，不建议使用
+- **`manual`**：手动模式。需要自己在业务代码中调用api，发送`ack`或`reject`，存在业务入侵，但更灵活
+- **`auto`**：自动模式。SpringAMQP利用AOP对我们的消息处理逻辑做了环绕增强，当业务正常执行时则自动返回`ack`.  当业务出现异常时，根据异常判断返回不同结果：
+  - 如果是**业务异常**，会自动返回`nack`；
+  - 如果是**消息处理或校验异常**，自动返回`reject`;
+
+通过下面的配置可以修改SpringAMQP的ACK处理方式：
+
+```YAML
+spring:
+  rabbitmq:
+    listener:
+      simple:
+        acknowledge-mode: none # 不做处理
+```
+
+修改consumer服务的SpringRabbitListener类中的方法，模拟一个消息处理的异常：
+
+```Java
+@RabbitListener(queues = "simple.queue")
+public void listenSimpleQueueMessage(String msg) throws InterruptedException {
+    log.info("spring 消费者接收到消息：【" + msg + "】");
+    if (true) {
+        throw new MessageConversionException("故意的");
+    }
+    log.info("消息处理完成");
+}
+```
+
+测试可以发现：当消息处理发生异常时，消息依然被RabbitMQ删除了。
+
+我们再次把确认机制修改为auto：
+
+```YAML
+spring:
+  rabbitmq:
+    listener:
+      simple:
+        acknowledge-mode: auto # 自动ack
+```
+
+在异常位置打断点，再次发送消息，程序卡在断点时，可以发现此时消息状态为`unacked`
+
+放行以后，由于抛出的是**消息转换异常**，因此Spring会自动返回`reject`，所以消息依然会被删除
+
+我们将异常改为RuntimeException类型：
+
+```Java
+@RabbitListener(queues = "simple.queue")
+public void listenSimpleQueueMessage(String msg) throws InterruptedException {
+    log.info("spring 消费者接收到消息：【" + msg + "】");
+    if (true) {
+        throw new RuntimeException("故意的");
+    }
+    log.info("消息处理完成");
+}
+```
+
+在异常位置打断点，然后再次发送消息测试，程序卡在断点时，可以发现此时消息状态为`unacked`
+
+放行以后，由于抛出的是业务异常，所以Spring返回`ack`，最终消息恢复至`Ready`状态，并且没有被RabbitMQ删除
+
+当我们把配置改为`auto`时，消息处理失败后，会回到RabbitMQ，并重新投递到消费者。
+
+## 失败重试机制
+
+当消费者出现异常后，消息会不断requeue（重入队）到队列，再重新发送给消费者。如果消费者再次执行依然出错，消息会再次requeue到队列，再次投递，直到消息处理成功为止。
+
+极端情况就是消费者一直无法执行成功，那么消息requeue就会无限循环，导致mq的消息处理飙升，带来不必要的压力
+
+当然，上述极端情况发生的概率还是非常低的，不过不怕一万就怕万一。为了应对上述情况Spring又提供了消费者失败重试机制：在消费者出现异常时利用本地重试，而不是无限制的requeue到mq队列。
+
+修改consumer服务的application.yml文件，添加内容：
+
+```YAML
+spring:
+  rabbitmq:
+    listener:
+      simple:
+        retry:
+          enabled: true # 开启消费者失败重试
+          initial-interval: 1000ms # 初识的失败等待时长为1秒
+          multiplier: 1 # 失败的等待时长倍数，下次等待时长 = multiplier * last-interval
+          max-attempts: 3 # 最大重试次数
+          stateless: true # true无状态；false有状态。如果业务中包含事务，这里改为false
+```
+
+重启consumer服务，重复之前的测试。可以发现：
+
+- 消费者在失败后消息没有重新回到MQ无限重新投递，而是在本地重试了3次
+- 本地重试3次以后，抛出了`AmqpRejectAndDontRequeueException`异常。查看RabbitMQ控制台，发现消息被删除了，说明最后SpringAMQP返回的是`reject`
+
+结论：
+
+- 开启本地重试时，消息处理过程中抛出异常，不会requeue到队列，而是在消费者本地重试
+- 重试达到最大次数后，Spring会返回reject，消息会被丢弃
+
+## 失败处理策略
+
+在之前的测试中，本地测试达到最大重试次数后，消息会被丢弃。这在某些对于消息可靠性要求较高的业务场景下，显然不太合适了。
+
+因此Spring允许我们自定义重试次数耗尽后的消息处理策略，这个策略是由`MessageRecovery`接口来定义的，它有3个不同实现：
+
+-  `RejectAndDontRequeueRecoverer`：重试耗尽后，直接`reject`，丢弃消息。默认就是这种方式 
+-  `ImmediateRequeueMessageRecoverer`：重试耗尽后，返回`nack`，消息重新入队 
+-  `RepublishMessageRecoverer`：重试耗尽后，将失败消息投递到指定的交换机 
+
+比较优雅的一种处理方案是`RepublishMessageRecoverer`，失败后将消息投递到一个指定的，专门存放异常消息的队列，后续由人工集中处理。
+
+1）在consumer服务中定义处理失败消息的交换机和队列
+
+```Java
+@Bean
+public DirectExchange errorMessageExchange(){
+    return new DirectExchange("error.direct");
+}
+@Bean
+public Queue errorQueue(){
+    return new Queue("error.queue", true);
+}
+@Bean
+public Binding errorBinding(Queue errorQueue, DirectExchange errorMessageExchange){
+    return BindingBuilder.bind(errorQueue).to(errorMessageExchange).with("error");
+}
+```
+
+2）定义一个RepublishMessageRecoverer，关联队列和交换机
+
+```Java
+@Bean
+public MessageRecoverer republishMessageRecoverer(RabbitTemplate rabbitTemplate){
+    return new RepublishMessageRecoverer(rabbitTemplate, "error.direct", "error");
+}
+```
