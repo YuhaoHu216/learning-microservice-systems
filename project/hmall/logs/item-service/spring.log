@@ -365,3 +365,40 @@
 20:29:11:433 DEBUG 3708 --- [http-nio-8081-exec-10] c.h.i.mapper.ItemMapper.selectBatchIds   : ==>  Preparing: SELECT id,name,price,stock,image,category,brand,spec,sold,comment_count,isAD,status,create_time,update_time,creater,updater FROM item WHERE id IN ( ? )
 20:29:11:433 DEBUG 3708 --- [http-nio-8081-exec-10] c.h.i.mapper.ItemMapper.selectBatchIds   : ==> Parameters: 100000006163(Long)
 20:29:11:435 DEBUG 3708 --- [http-nio-8081-exec-10] c.h.i.mapper.ItemMapper.selectBatchIds   : <==      Total: 1
+20:33:07:510 DEBUG 3708 --- [http-nio-8081-exec-4] c.h.i.m.ItemMapper.selectPage_mpCount    : ==>  Preparing: SELECT COUNT(*) FROM item WHERE (status = ?)
+20:33:07:510 DEBUG 3708 --- [http-nio-8081-exec-4] c.h.i.m.ItemMapper.selectPage_mpCount    : ==> Parameters: 1(Integer)
+20:33:07:522 DEBUG 3708 --- [http-nio-8081-exec-4] c.h.i.m.ItemMapper.selectPage_mpCount    : <==      Total: 1
+20:33:07:523 DEBUG 3708 --- [http-nio-8081-exec-4] c.h.item.mapper.ItemMapper.selectPage    : ==>  Preparing: SELECT id, name, price, stock, image, category, brand, spec, sold, comment_count, isAD, status, create_time, update_time, creater, updater FROM item WHERE (status = ?) ORDER BY update_time DESC LIMIT ?
+20:33:07:523 DEBUG 3708 --- [http-nio-8081-exec-4] c.h.item.mapper.ItemMapper.selectPage    : ==> Parameters: 1(Integer), 20(Long)
+20:33:07:526 DEBUG 3708 --- [http-nio-8081-exec-4] c.h.item.mapper.ItemMapper.selectPage    : <==      Total: 20
+20:33:20:315 DEBUG 3708 --- [http-nio-8081-exec-5] c.h.i.mapper.ItemMapper.selectBatchIds   : ==>  Preparing: SELECT id,name,price,stock,image,category,brand,spec,sold,comment_count,isAD,status,create_time,update_time,creater,updater FROM item WHERE id IN ( ? , ? )
+20:33:20:315 DEBUG 3708 --- [http-nio-8081-exec-5] c.h.i.mapper.ItemMapper.selectBatchIds   : ==> Parameters: 100000006163(Long), 100001511821(Long)
+20:33:20:318 DEBUG 3708 --- [http-nio-8081-exec-5] c.h.i.mapper.ItemMapper.selectBatchIds   : <==      Total: 2
+20:33:24:063 DEBUG 3708 --- [http-nio-8081-exec-6] c.h.i.mapper.ItemMapper.selectBatchIds   : ==>  Preparing: SELECT id,name,price,stock,image,category,brand,spec,sold,comment_count,isAD,status,create_time,update_time,creater,updater FROM item WHERE id IN ( ? )
+20:33:24:063 DEBUG 3708 --- [http-nio-8081-exec-6] c.h.i.mapper.ItemMapper.selectBatchIds   : ==> Parameters: 100001511821(Long)
+20:33:24:064 DEBUG 3708 --- [http-nio-8081-exec-6] c.h.i.mapper.ItemMapper.selectBatchIds   : <==      Total: 1
+20:33:24:101  WARN 3708 --- [http-nio-8081-exec-7] c.h.item.service.impl.ItemServiceImpl    : SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1f5f2928] Transaction not enabled
+20:33:24:102 DEBUG 3708 --- [http-nio-8081-exec-7] c.h.item.mapper.ItemMapper.updateStock   : ==>  Preparing: UPDATE item SET stock = stock - ? WHERE id = ?
+20:33:24:102 DEBUG 3708 --- [http-nio-8081-exec-7] c.h.item.mapper.ItemMapper.updateStock   : ==> Parameters: 1(Integer), 100001511821(Long)
+20:33:24:980  INFO 3708 --- [rpcDispatch_RMROLE_1_13_32] i.s.c.r.p.c.RmBranchCommitProcessor      : rm client handle branch commit process:xid=192.168.163.128:8099:45712446110253191,branchId=45712446110253197,branchType=AT,resourceId=jdbc:mysql://192.168.163.128:3306/hm-item,applicationData=null
+20:33:24:980  INFO 3708 --- [rpcDispatch_RMROLE_1_13_32] io.seata.rm.AbstractRMHandler            : Branch committing: 192.168.163.128:8099:45712446110253191 45712446110253197 jdbc:mysql://192.168.163.128:3306/hm-item null
+20:33:24:980  INFO 3708 --- [rpcDispatch_RMROLE_1_13_32] io.seata.rm.AbstractRMHandler            : Branch commit result: PhaseTwo_Committed
+20:33:51:406  WARN 3708 --- [Thread-5] c.a.nacos.common.notify.NotifyCenter     : [NotifyCenter] Start destroying Publisher
+20:33:51:407  WARN 3708 --- [Thread-1] c.a.n.common.http.HttpClientBeanHolder   : [HttpClientBeanHolder] Start destroying common HttpClient
+20:33:51:407  WARN 3708 --- [Thread-5] c.a.nacos.common.notify.NotifyCenter     : [NotifyCenter] Destruction of the end
+20:33:51:407  WARN 3708 --- [Thread-1] c.a.n.common.http.HttpClientBeanHolder   : [HttpClientBeanHolder] Destruction of the end
+20:33:51:742  INFO 3708 --- [SpringContextShutdownHook] c.a.c.n.registry.NacosServiceRegistry    : De-registering from Nacos Server now...
+20:33:51:744  INFO 3708 --- [SpringContextShutdownHook] c.a.c.n.registry.NacosServiceRegistry    : De-registration finished.
+20:33:52:075  INFO 3708 --- [SpringContextShutdownHook] com.alibaba.nacos.common.remote.client   : Shutdown rpc client, set status to shutdown
+20:33:52:075  INFO 3708 --- [SpringContextShutdownHook] com.alibaba.nacos.common.remote.client   : Shutdown client event executor java.util.concurrent.ScheduledThreadPoolExecutor@117480c1[Running, pool size = 2, active threads = 2, queued tasks = 0, completed tasks = 0]
+20:33:52:076  INFO 3708 --- [SpringContextShutdownHook] com.alibaba.nacos.common.remote.client   : Close current connection 1753612040447_192.168.163.1_64431
+20:33:52:077  INFO 3708 --- [nacos-grpc-client-executor-1529] c.a.n.c.remote.client.grpc.GrpcClient    : [1753612040447_192.168.163.1_64431]Ignore complete event,isRunning:false,isAbandon=false
+20:33:52:078  INFO 3708 --- [SpringContextShutdownHook] c.a.n.c.remote.client.grpc.GrpcClient    : Shutdown grpc executor java.util.concurrent.ThreadPoolExecutor@d97541e[Running, pool size = 5, active threads = 0, queued tasks = 0, completed tasks = 1530]
+20:33:52:082  INFO 3708 --- [SpringContextShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+20:33:52:094  INFO 3708 --- [SpringContextShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+20:33:52:097  INFO 3708 --- [NettyClientSelector_RMROLE_1_1] i.s.c.r.n.AbstractNettyRemotingClient    : channel inactive: [id: 0xf2b93537, L:/192.168.163.1:64391 ! R:/192.168.163.128:8099]
+20:33:52:097  INFO 3708 --- [NettyClientSelector_RMROLE_1_1] i.s.c.r.netty.NettyClientChannelManager  : return to pool, rm channel:[id: 0xf2b93537, L:/192.168.163.1:64391 ! R:/192.168.163.128:8099]
+20:33:52:097  INFO 3708 --- [NettyClientSelector_RMROLE_1_1] i.s.core.rpc.netty.NettyPoolableFactory  : channel valid false,channel:[id: 0xf2b93537, L:/192.168.163.1:64391 ! R:/192.168.163.128:8099]
+20:33:52:098  INFO 3708 --- [NettyClientSelector_RMROLE_1_1] i.s.core.rpc.netty.NettyPoolableFactory  : will destroy channel:[id: 0xf2b93537, L:/192.168.163.1:64391 ! R:/192.168.163.128:8099]
+20:33:52:098  INFO 3708 --- [NettyClientSelector_RMROLE_1_1] i.s.c.r.n.AbstractNettyRemotingClient    : ChannelHandlerContext(AbstractNettyRemotingClient$ClientHandler#0, [id: 0xf2b93537, L:/192.168.163.1:64391 ! R:/192.168.163.128:8099]) will closed
+20:33:52:098  INFO 3708 --- [NettyClientSelector_RMROLE_1_1] i.s.c.r.n.AbstractNettyRemotingClient    : ChannelHandlerContext(AbstractNettyRemotingClient$ClientHandler#0, [id: 0xf2b93537, L:/192.168.163.1:64391 ! R:/192.168.163.128:8099]) will closed

@@ -34089,3 +34089,90 @@ Caused by: java.sql.SQLSyntaxErrorException: You have an error in your SQL synta
 20:28:57:537 DEBUG 19076 --- [http-nio-8085-exec-3] c.h.trade.mapper.OrderMapper.selectById  : ==>  Preparing: SELECT id,total_fee,payment_type,user_id,status,create_time,pay_time,consign_time,end_time,close_time,comment_time,update_time FROM `order` WHERE id=?
 20:28:57:537 DEBUG 19076 --- [http-nio-8085-exec-3] c.h.trade.mapper.OrderMapper.selectById  : ==> Parameters: 1949446890663800834(Long)
 20:28:57:538 DEBUG 19076 --- [http-nio-8085-exec-3] c.h.trade.mapper.OrderMapper.selectById  : <==      Total: 1
+20:33:24:059  INFO 19076 --- [http-nio-8085-exec-5] i.seata.tm.api.DefaultGlobalTransaction  : Begin new global transaction [192.168.163.128:8099:45712446110253191]
+20:33:24:059 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.ItemClient          : [ItemClient#queryItemByIds] ---> GET http://item-service/items?ids=100001511821 HTTP/1.1
+20:33:24:059 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.ItemClient          : [ItemClient#queryItemByIds] user-info: 1
+20:33:24:059 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.ItemClient          : [ItemClient#queryItemByIds] ---> END HTTP (0-byte body)
+20:33:24:065 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.ItemClient          : [ItemClient#queryItemByIds] <--- HTTP/1.1 200 (6ms)
+20:33:24:065 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.ItemClient          : [ItemClient#queryItemByIds] connection: keep-alive
+20:33:24:065 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.ItemClient          : [ItemClient#queryItemByIds] content-type: application/json
+20:33:24:065 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.ItemClient          : [ItemClient#queryItemByIds] date: Sun, 27 Jul 2025 12:33:24 GMT
+20:33:24:065 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.ItemClient          : [ItemClient#queryItemByIds] keep-alive: timeout=60
+20:33:24:065 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.ItemClient          : [ItemClient#queryItemByIds] transfer-encoding: chunked
+20:33:24:065 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.ItemClient          : [ItemClient#queryItemByIds] 
+20:33:24:066 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.ItemClient          : [ItemClient#queryItemByIds] [{"id":"100001511821","name":"HMDIME 牛仔背带裤女2018秋冬新品 韩版学院风潮流百搭弹力修身补丁学生吊带长裤女 AXNZ369 深蓝 30","price":13700,"stock":9996,"image":"https://m.360buyimg.com/mobilecms/s720x720_jfs/t30892/263/313055374/557791/c98e9abc/5bef811aN036f7c3b.jpg!q70.jpg.webp","category":"牛仔裤","brand":"HMDIME","spec":"{\"颜色\": \"蓝色\", \"尺码\": \"30\"}","sold":0,"commentCount":0,"isAD":false,"status":1}]
+20:33:24:066 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.ItemClient          : [ItemClient#queryItemByIds] <--- END HTTP (459-byte body)
+20:33:24:068 DEBUG 19076 --- [http-nio-8085-exec-5] c.hmall.trade.mapper.OrderMapper.insert  : ==>  Preparing: INSERT INTO `order` ( id, total_fee, payment_type, user_id, status ) VALUES ( ?, ?, ?, ?, ? )
+20:33:24:069 DEBUG 19076 --- [http-nio-8085-exec-5] c.hmall.trade.mapper.OrderMapper.insert  : ==> Parameters: 1949448030214254594(Long), 13700(Integer), 3(Integer), 1(Long), 1(Integer)
+20:33:24:082 DEBUG 19076 --- [http-nio-8085-exec-5] c.hmall.trade.mapper.OrderMapper.insert  : <==    Updates: 1
+20:33:24:082 DEBUG 19076 --- [http-nio-8085-exec-5] c.h.t.mapper.OrderDetailMapper.insert    : ==>  Preparing: INSERT INTO order_detail ( order_id, item_id, num, name, spec, price, image ) VALUES ( ?, ?, ?, ?, ?, ?, ? )
+20:33:24:083 DEBUG 19076 --- [http-nio-8085-exec-5] c.h.t.mapper.OrderDetailMapper.insert    : ==> Parameters: 1949448030214254594(Long), 100001511821(Long), 1(Integer), HMDIME 牛仔背带裤女2018秋冬新品 韩版学院风潮流百搭弹力修身补丁学生吊带长裤女 AXNZ369 深蓝 30(String), {"颜色": "蓝色", "尺码": "30"}(String), 13700(Integer), https://m.360buyimg.com/mobilecms/s720x720_jfs/t30892/263/313055374/557791/c98e9abc/5bef811aN036f7c3b.jpg!q70.jpg.webp(String)
+20:33:24:099 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.ItemClient          : [ItemClient#deductStock] ---> PUT http://item-service/items/stock/deduct HTTP/1.1
+20:33:24:099 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.ItemClient          : [ItemClient#deductStock] Content-Length: 35
+20:33:24:099 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.ItemClient          : [ItemClient#deductStock] Content-Type: application/json
+20:33:24:099 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.ItemClient          : [ItemClient#deductStock] user-info: 1
+20:33:24:099 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.ItemClient          : [ItemClient#deductStock] 
+20:33:24:099 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.ItemClient          : [ItemClient#deductStock] [{"itemId":"100001511821","num":1}]
+20:33:24:099 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.ItemClient          : [ItemClient#deductStock] ---> END HTTP (35-byte body)
+20:33:24:116 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.ItemClient          : [ItemClient#deductStock] <--- HTTP/1.1 200 (16ms)
+20:33:24:116 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.ItemClient          : [ItemClient#deductStock] connection: keep-alive
+20:33:24:116 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.ItemClient          : [ItemClient#deductStock] content-length: 0
+20:33:24:116 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.ItemClient          : [ItemClient#deductStock] date: Sun, 27 Jul 2025 12:33:24 GMT
+20:33:24:116 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.ItemClient          : [ItemClient#deductStock] keep-alive: timeout=60
+20:33:24:116 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.ItemClient          : [ItemClient#deductStock] 
+20:33:24:116 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.ItemClient          : [ItemClient#deductStock] <--- END HTTP (0-byte body)
+20:33:24:117 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.CartClient          : [CartClient#deleteCartItemByIds] ---> DELETE http://cart-service/carts?ids=100001511821 HTTP/1.1
+20:33:24:117 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.CartClient          : [CartClient#deleteCartItemByIds] user-info: 1
+20:33:24:117 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.CartClient          : [CartClient#deleteCartItemByIds] ---> END HTTP (0-byte body)
+20:33:24:131 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.CartClient          : [CartClient#deleteCartItemByIds] <--- HTTP/1.1 200 (14ms)
+20:33:24:131 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.CartClient          : [CartClient#deleteCartItemByIds] connection: keep-alive
+20:33:24:132 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.CartClient          : [CartClient#deleteCartItemByIds] content-length: 0
+20:33:24:132 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.CartClient          : [CartClient#deleteCartItemByIds] date: Sun, 27 Jul 2025 12:33:24 GMT
+20:33:24:132 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.CartClient          : [CartClient#deleteCartItemByIds] keep-alive: timeout=60
+20:33:24:132 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.CartClient          : [CartClient#deleteCartItemByIds] 
+20:33:24:132 DEBUG 19076 --- [http-nio-8085-exec-5] com.hmall.api.client.CartClient          : [CartClient#deleteCartItemByIds] <--- END HTTP (0-byte body)
+20:33:24:137  INFO 19076 --- [http-nio-8085-exec-5] i.seata.tm.api.DefaultGlobalTransaction  : Suspending current transaction, xid = 192.168.163.128:8099:45712446110253191
+20:33:24:137  INFO 19076 --- [http-nio-8085-exec-5] i.seata.tm.api.DefaultGlobalTransaction  : [192.168.163.128:8099:45712446110253191] commit status: Committed
+20:33:24:178 DEBUG 19076 --- [http-nio-8085-exec-6] c.h.trade.mapper.OrderMapper.selectById  : ==>  Preparing: SELECT id,total_fee,payment_type,user_id,status,create_time,pay_time,consign_time,end_time,close_time,comment_time,update_time FROM `order` WHERE id=?
+20:33:24:178 DEBUG 19076 --- [http-nio-8085-exec-6] c.h.trade.mapper.OrderMapper.selectById  : ==> Parameters: 1949448030214254594(Long)
+20:33:24:181 DEBUG 19076 --- [http-nio-8085-exec-6] c.h.trade.mapper.OrderMapper.selectById  : <==      Total: 1
+20:33:24:973  INFO 19076 --- [rpcDispatch_RMROLE_1_3_32] i.s.c.r.p.c.RmBranchCommitProcessor      : rm client handle branch commit process:xid=192.168.163.128:8099:45712446110253191,branchId=45712446110253193,branchType=AT,resourceId=jdbc:mysql://192.168.163.128:3306/hm-trade,applicationData={"skipCheckLock":true}
+20:33:24:973  INFO 19076 --- [rpcDispatch_RMROLE_1_3_32] io.seata.rm.AbstractRMHandler            : Branch committing: 192.168.163.128:8099:45712446110253191 45712446110253193 jdbc:mysql://192.168.163.128:3306/hm-trade {"skipCheckLock":true}
+20:33:24:973  INFO 19076 --- [rpcDispatch_RMROLE_1_3_32] io.seata.rm.AbstractRMHandler            : Branch commit result: PhaseTwo_Committed
+20:33:24:977  INFO 19076 --- [rpcDispatch_RMROLE_1_4_32] i.s.c.r.p.c.RmBranchCommitProcessor      : rm client handle branch commit process:xid=192.168.163.128:8099:45712446110253191,branchId=45712446110253195,branchType=AT,resourceId=jdbc:mysql://192.168.163.128:3306/hm-trade,applicationData={"autoCommit":false,"skipCheckLock":true}
+20:33:24:978  INFO 19076 --- [rpcDispatch_RMROLE_1_4_32] io.seata.rm.AbstractRMHandler            : Branch committing: 192.168.163.128:8099:45712446110253191 45712446110253195 jdbc:mysql://192.168.163.128:3306/hm-trade {"autoCommit":false,"skipCheckLock":true}
+20:33:24:978  INFO 19076 --- [rpcDispatch_RMROLE_1_4_32] io.seata.rm.AbstractRMHandler            : Branch commit result: PhaseTwo_Committed
+20:33:28:151  INFO 19076 --- [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-1] c.h.trade.listener.PayStatusListener     : 消息打过来了,1949448030214254594
+20:33:28:151  INFO 19076 --- [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-1] c.h.trade.service.impl.OrderServiceImpl  : 调用了markOrderPaySuccess方法
+20:33:28:152 DEBUG 19076 --- [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-1] c.hmall.trade.mapper.OrderMapper.update  : ==>  Preparing: UPDATE `order` SET status=? WHERE (id = ?)
+20:33:28:153 DEBUG 19076 --- [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-1] c.hmall.trade.mapper.OrderMapper.update  : ==> Parameters: 2(Integer), 1949448030214254594(Long)
+20:33:28:155 DEBUG 19076 --- [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-1] c.hmall.trade.mapper.OrderMapper.update  : <==    Updates: 1
+20:33:28:183 DEBUG 19076 --- [http-nio-8085-exec-7] c.h.trade.mapper.OrderMapper.selectById  : ==>  Preparing: SELECT id,total_fee,payment_type,user_id,status,create_time,pay_time,consign_time,end_time,close_time,comment_time,update_time FROM `order` WHERE id=?
+20:33:28:183 DEBUG 19076 --- [http-nio-8085-exec-7] c.h.trade.mapper.OrderMapper.selectById  : ==> Parameters: 1949448030214254594(Long)
+20:33:28:185 DEBUG 19076 --- [http-nio-8085-exec-7] c.h.trade.mapper.OrderMapper.selectById  : <==      Total: 1
+20:33:51:401  WARN 19076 --- [Thread-5] c.a.nacos.common.notify.NotifyCenter     : [NotifyCenter] Start destroying Publisher
+20:33:51:401  WARN 19076 --- [Thread-5] c.a.nacos.common.notify.NotifyCenter     : [NotifyCenter] Destruction of the end
+20:33:51:401  WARN 19076 --- [Thread-1] c.a.n.common.http.HttpClientBeanHolder   : [HttpClientBeanHolder] Start destroying common HttpClient
+20:33:51:402  WARN 19076 --- [Thread-1] c.a.n.common.http.HttpClientBeanHolder   : [HttpClientBeanHolder] Destruction of the end
+20:33:51:409  INFO 19076 --- [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-2] o.s.a.r.l.SimpleMessageListenerContainer : Waiting for workers to finish.
+20:33:52:321  INFO 19076 --- [nacos-grpc-client-executor-79] com.alibaba.nacos.common.remote.client   : [0772b562-eb10-4ca4-9f4f-5da8e27268ec] Receive server push request, request = NotifySubscriberRequest, requestId = 62
+20:33:52:330  INFO 19076 --- [nacos-grpc-client-executor-79] com.alibaba.nacos.common.remote.client   : [0772b562-eb10-4ca4-9f4f-5da8e27268ec] Ack server push request, request = NotifySubscriberRequest, requestId = 62
+20:33:52:333  INFO 19076 --- [nacos-grpc-client-executor-80] com.alibaba.nacos.common.remote.client   : [0772b562-eb10-4ca4-9f4f-5da8e27268ec] Receive server push request, request = NotifySubscriberRequest, requestId = 63
+20:33:52:340  INFO 19076 --- [nacos-grpc-client-executor-80] com.alibaba.nacos.common.remote.client   : [0772b562-eb10-4ca4-9f4f-5da8e27268ec] Ack server push request, request = NotifySubscriberRequest, requestId = 63
+20:33:52:359  INFO 19076 --- [org.springframework.amqp.rabbit.RabbitListenerEndpointContainer#0-2] o.s.a.r.l.SimpleMessageListenerContainer : Successfully waited for workers to finish.
+20:33:52:552  INFO 19076 --- [SpringContextShutdownHook] c.a.c.n.registry.NacosServiceRegistry    : De-registering from Nacos Server now...
+20:33:52:553  INFO 19076 --- [SpringContextShutdownHook] c.a.c.n.registry.NacosServiceRegistry    : De-registration finished.
+20:33:52:877  INFO 19076 --- [SpringContextShutdownHook] com.alibaba.nacos.common.remote.client   : Shutdown rpc client, set status to shutdown
+20:33:52:877  INFO 19076 --- [SpringContextShutdownHook] com.alibaba.nacos.common.remote.client   : Shutdown client event executor java.util.concurrent.ScheduledThreadPoolExecutor@6a0f4cd0[Running, pool size = 2, active threads = 2, queued tasks = 0, completed tasks = 0]
+20:33:52:877  INFO 19076 --- [SpringContextShutdownHook] com.alibaba.nacos.common.remote.client   : Close current connection 1753619315900_192.168.163.1_52061
+20:33:52:879  INFO 19076 --- [nacos-grpc-client-executor-83] c.a.n.c.remote.client.grpc.GrpcClient    : [1753619315900_192.168.163.1_52061]Ignore complete event,isRunning:false,isAbandon=false
+20:33:52:881  INFO 19076 --- [SpringContextShutdownHook] c.a.n.c.remote.client.grpc.GrpcClient    : Shutdown grpc executor java.util.concurrent.ThreadPoolExecutor@4123b7cc[Running, pool size = 6, active threads = 0, queued tasks = 0, completed tasks = 84]
+20:33:52:884  INFO 19076 --- [SpringContextShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+20:33:52:893  INFO 19076 --- [SpringContextShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+20:33:52:897  INFO 19076 --- [SpringContextShutdownHook] o.s.a.r.l.SimpleMessageListenerContainer : Shutdown ignored - container is already stopped
+20:33:52:901  INFO 19076 --- [NettyClientSelector_RMROLE_1_1] i.s.c.r.n.AbstractNettyRemotingClient    : channel inactive: [id: 0xfe9866ec, L:/192.168.163.1:52040 ! R:/192.168.163.128:8099]
+20:33:52:901  INFO 19076 --- [NettyClientSelector_RMROLE_1_1] i.s.c.r.netty.NettyClientChannelManager  : return to pool, rm channel:[id: 0xfe9866ec, L:/192.168.163.1:52040 ! R:/192.168.163.128:8099]
+20:33:52:901  INFO 19076 --- [NettyClientSelector_RMROLE_1_1] i.s.core.rpc.netty.NettyPoolableFactory  : channel valid false,channel:[id: 0xfe9866ec, L:/192.168.163.1:52040 ! R:/192.168.163.128:8099]
+20:33:52:902  INFO 19076 --- [NettyClientSelector_RMROLE_1_1] i.s.core.rpc.netty.NettyPoolableFactory  : will destroy channel:[id: 0xfe9866ec, L:/192.168.163.1:52040 ! R:/192.168.163.128:8099]
+20:33:52:902  INFO 19076 --- [NettyClientSelector_RMROLE_1_1] i.s.c.r.n.AbstractNettyRemotingClient    : ChannelHandlerContext(AbstractNettyRemotingClient$ClientHandler#0, [id: 0xfe9866ec, L:/192.168.163.1:52040 ! R:/192.168.163.128:8099]) will closed
+20:33:52:902  INFO 19076 --- [NettyClientSelector_RMROLE_1_1] i.s.c.r.n.AbstractNettyRemotingClient    : ChannelHandlerContext(AbstractNettyRemotingClient$ClientHandler#0, [id: 0xfe9866ec, L:/192.168.163.1:52040 ! R:/192.168.163.128:8099]) will closed
