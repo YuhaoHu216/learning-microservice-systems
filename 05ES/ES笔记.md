@@ -1,3 +1,5 @@
+
+
 # 1.认识elasticsearch
 
 黑马商城作为一个电商项目，商品的搜索肯定是访问频率最高的页面之一。目前搜索功能是基于数据库的模糊搜索来实现的，存在很多问题。
@@ -324,3 +326,277 @@ elasticsearch是面向**文档（Document）**存储的，可以是数据库中�
 - 对安全性要求较高的写操作，使用mysql实现
 - 对查询性能要求较高的搜索需求，使用elasticsearch实现
 - 两者再基于某种方式，实现数据的同步，保证一致性
+
+## IK分词器
+
+Elasticsearch的关键就是倒排索引，而倒排索引依赖于对文档内容的分词，而分词则需要高效、精准的分词算法，IK分词器就是这样一个中文分词算法。
+
+### 安装IK分词器
+
+**方案一**：在线安装
+
+运行一个命令即可：
+
+这里是下载其他人做的IK分词器的插件,github仓库可能会有改动所以要去github上找最新的地址
+
+```Shell
+docker exec -it es ./bin/elasticsearch-plugin  install https://release.infinilabs.com/analysis-ik/stable/elasticsearch-analysis-ik-7.12.1.zip 
+```
+
+然后重启es容器：
+
+```Shell
+docker restart es
+```
+
+**方案二**：离线安装
+
+如果网速较差，也可以选择离线安装。
+
+首先，查看之前安装的Elasticsearch容器的plugins数据卷目录：
+
+查看所有数据卷的挂载
+
+```
+docker volume ls
+```
+
+结果如下
+
+```
+DRIVER    VOLUME NAME
+local     84df4c2e4f08662aa151f655d880fa9e89929239fbc017b011101d08aa1b103d
+local     elasticsearch_es-data
+local     elasticsearch_es-plugins
+local     mq-plugins
+
+```
+
+然后根据NAME查询
+
+```Shell
+docker volume inspect elasticsearch_es-plugins
+```
+
+结果如下：
+
+```JSON
+[
+    {
+        "CreatedAt": "2025-08-20T20:52:20+08:00",
+        "Driver": "local",
+        "Labels": {
+            "com.docker.compose.project": "elasticsearch",
+            "com.docker.compose.version": "2.27.1",
+            "com.docker.compose.volume": "es-plugins"
+        },
+        "Mountpoint": "/var/lib/docker/volumes/elasticsearch_es-plugins/_data",
+        "Name": "elasticsearch_es-plugins",
+        "Options": null,
+        "Scope": "local"
+    }
+]
+
+```
+
+可以看到elasticsearch的插件挂载到了`/var/lib/docker/volumes/es-plugins/_data`这个目录。我们需要把IK分词器上传至这个目录。
+
+直接去官网找`7.12.1`版本的ik分词器压缩文件，你需要对其解压
+
+然后上传文件夹至虚拟机的`/var/lib/docker/volumes/es-plugins/_data`这个目录
+
+最后，重启es容器：
+
+```Shell
+docker restart es
+```
+
+ ### 使用IK分词器
+
+IK分词器包含两种模式：
+
+-  `ik_smart`：智能语义切分 
+-  `ik_max_word`：最细粒度切分 
+
+我们在Kibana的DevTools上来测试分词器，首先测试Elasticsearch官方提供的标准分词器：
+
+```JSON
+POST /_analyze
+{
+  "analyzer": "standard",
+  "text": "学习java太棒了"
+}
+```
+
+结果:
+
+```json
+{
+  "tokens" : [
+    {
+      "token" : "学",
+      "start_offset" : 0,
+      "end_offset" : 1,
+      "type" : "<IDEOGRAPHIC>",
+      "position" : 0
+    },
+    {
+      "token" : "习",
+      "start_offset" : 1,
+      "end_offset" : 2,
+      "type" : "<IDEOGRAPHIC>",
+      "position" : 1
+    },
+    {
+      "token" : "java",
+      "start_offset" : 2,
+      "end_offset" : 6,
+      "type" : "<ALPHANUM>",
+      "position" : 2
+    },
+    {
+      "token" : "太",
+      "start_offset" : 6,
+      "end_offset" : 7,
+      "type" : "<IDEOGRAPHIC>",
+      "position" : 3
+    },
+    {
+      "token" : "棒",
+      "start_offset" : 7,
+      "end_offset" : 8,
+      "type" : "<IDEOGRAPHIC>",
+      "position" : 4
+    },
+    {
+      "token" : "了",
+      "start_offset" : 8,
+      "end_offset" : 9,
+      "type" : "<IDEOGRAPHIC>",
+      "position" : 5
+    }
+  ]
+}
+
+```
+
+可以看到，标准分词器只能1字1词条，无法正确对中文做分词。
+
+我们再测试IK分词器：
+
+```
+POST /_analyze
+{
+  "analyzer": "ik_smart",
+  "text": "黑马程序员学习java太棒了"
+}
+```
+
+结果:
+
+```json
+{
+  "tokens" : [
+    {
+      "token" : "黑马",
+      "start_offset" : 0,
+      "end_offset" : 2,
+      "type" : "CN_WORD",
+      "position" : 0
+    },
+    {
+      "token" : "程序员",
+      "start_offset" : 2,
+      "end_offset" : 5,
+      "type" : "CN_WORD",
+      "position" : 1
+    },
+    {
+      "token" : "学习",
+      "start_offset" : 5,
+      "end_offset" : 7,
+      "type" : "CN_WORD",
+      "position" : 2
+    },
+    {
+      "token" : "java",
+      "start_offset" : 7,
+      "end_offset" : 11,
+      "type" : "ENGLISH",
+      "position" : 3
+    },
+    {
+      "token" : "太棒了",
+      "start_offset" : 11,
+      "end_offset" : 14,
+      "type" : "CN_WORD",
+      "position" : 4
+    }
+  ]
+}
+
+```
+
+### 拓展词典
+
+随着互联网的发展，“造词运动”也越发的频繁。出现了很多新的词语，在原有的词汇列表中并不存在。比如：“阿蜥嘎啊西”，“南北绿豆” ,"曼波欧码集米""等。就无法对这些词进行分词
+
+所以要想正确分词，IK分词器的词库也需要不断的更新，IK分词器提供了扩展词汇的功能。
+
+1）打开IK分词器config目录：
+
+注意，如果采用在线安装的通过，默认是没有config目录的，需要把课前资料提供的ik下的config上传至对应目录。
+
+2）在IKAnalyzer.cfg.xml配置文件内容添加：
+
+```XML
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+	<comment>IK Analyzer 扩展配置</comment>
+	<!--用户可以在这里配置自己的扩展字典 -->
+	<entry key="ext_dict">ext.dic</entry>
+	 <!--用户可以在这里配置自己的扩展停止词字典-->
+	<entry key="ext_stopwords"></entry>
+	<!--用户可以在这里配置远程扩展字典 -->
+	<!-- <entry key="remote_ext_dict">words_location</entry> -->
+	<!--用户可以在这里配置远程扩展停止词字典-->
+	<!-- <entry key="remote_ext_stopwords">words_location</entry> -->
+</properties>
+
+```
+
+3）在IK分词器的config目录新建一个 `ext.dic`，可以参考config目录下复制一个配置文件进行修改
+
+```Plain
+阿蜥嘎啊西
+南北绿豆
+曼波欧码集米
+鸡哥
+```
+
+4）重启elasticsearch
+
+```Shell
+docker restart es
+
+# 查看 日志
+docker logs -f elasticsearch
+```
+
+### 总结
+
+分词器的作用是什么？
+
+- 创建倒排索引时，对文档分词
+- 用户搜索时，对输入的内容分词
+
+IK分词器有几种模式？
+
+- `ik_smart`：智能切分，粗粒度
+- `ik_max_word`：最细切分，细粒度
+
+IK分词器如何拓展词条？如何停用词条？
+
+- 利用config目录的`IkAnalyzer.cfg.xml`文件添加拓展词典和停用词典
+- 在词典中添加拓展词条或者停用词条
