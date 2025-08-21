@@ -1314,7 +1314,7 @@ import java.io.IOException;
 @SpringBootTest(properties = "spring.profiles.active=local")
 public class DocumentTest {
 
-    private RestHighLevelClient client;
+    private RestHighLevelClient clie nt;
     @Autowired
     private IItemService itemService;
 
@@ -1329,5 +1329,116 @@ public class DocumentTest {
     void tearDown() throws IOException {
         this.client.close();
     }
+}
+```
+
+## 新增文档
+
+我们需要将数据库中的商品信息导入elasticsearch中，而不是造假数据了。
+
+### 实体类
+
+索引库结构与数据库结构还存在一些差异，因此我们要定义一个索引库结构对应的实体。
+
+在`hm-service`模块的`com.hmall.item.domain.dto`包中定义一个新的DTO：
+
+```Java
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+import lombok.Data;
+
+import java.time.LocalDateTime;
+
+@Data
+@ApiModel(description = "索引库实体")
+public class ItemDoc{
+
+    @ApiModelProperty("商品id")
+    private String id;
+
+    @ApiModelProperty("商品名称")
+    private String name;
+
+    @ApiModelProperty("价格（分）")
+    private Integer price;
+
+    @ApiModelProperty("商品图片")
+    private String image;
+
+    @ApiModelProperty("类目名称")
+    private String category;
+
+    @ApiModelProperty("品牌名称")
+    private String brand;
+
+    @ApiModelProperty("销量")
+    private Integer sold;
+
+    @ApiModelProperty("评论数")
+    private Integer commentCount;
+
+    @ApiModelProperty("是否是推广广告，true/false")
+    private Boolean isAD;
+
+    @ApiModelProperty("更新时间")
+    private LocalDateTime updateTime;
+}
+```
+
+### API语法
+
+新增文档的请求语法如下：
+
+```JSON
+POST /{索引库名}/_doc/1
+{
+    "name": "Jack",
+    "age": 21
+}
+```
+
+与索引库操作的API非常类似，同样是三步走：
+
+- 1）创建Request对象，这里是`IndexRequest`，因为添加文档就是创建倒排索引的过程
+- 2）准备请求参数，本例中就是Json文档
+- 3）发送请求
+
+变化的地方在于，这里直接使用`client.xxx()`的API，不再需要`client.indices()`了。
+
+### 完整代码
+
+我们导入商品数据，除了参考API模板“三步走”以外，还需要做几点准备工作：
+
+- 商品数据来自于数据库，我们需要先查询出来，得到`Item`对象
+- `Item`对象需要转为`ItemDoc`对象
+- `ItemDTO`需要序列化为`json`格式
+
+因此，代码整体步骤如下：
+
+- 1）根据id查询商品数据`Item`
+- 2）将`Item`封装为`ItemDoc`
+- 3）将`ItemDoc`序列化为JSON
+- 4）创建IndexRequest，指定索引库名和id
+- 5）准备请求参数，也就是JSON文档
+- 6）发送请求
+
+在`item-service`的`DocumentTest`测试类中，编写单元测试(运行时切换成Java11)：
+
+```Java
+@Test
+void testAddDocument() throws IOException {
+    // 1.根据id查询商品数据
+    Item item = itemService.getById(317578L);
+    // 2.转换为文档类型
+    ItemDoc itemDoc = BeanUtil.copyProperties(item, ItemDoc.class);
+    // 3.将ItemDTO转json
+    String doc = JSONUtil.toJsonStr(itemDoc);
+
+    // 1.准备Request对象
+    IndexRequest request = new IndexRequest("items").id(itemDoc.getId());
+    // 2.准备Json文档
+    request.source(doc, XContentType.JSON);
+    // 3.发送请求
+    client.index(request, RequestOptions.DEFAULT);
 }
 ```
