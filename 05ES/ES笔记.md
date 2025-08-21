@@ -600,3 +600,51 @@ IK分词器如何拓展词条？如何停用词条？
 
 - 利用config目录的`IkAnalyzer.cfg.xml`文件添加拓展词典和停用词典
 - 在词典中添加拓展词条或者停用词条
+
+# 2.索引库操作
+
+Index就类似数据库表，Mapping映射就类似表的结构。我们要向es中存储数据，必须先创建Index和Mapping
+
+## Mapping的映射属性
+
+Mapping是对索引库中文档的约束，常见的Mapping属性包括：
+
+- `type`：字段数据类型，常见的简单类型有： 
+  - 字符串：`text`（可分词的文本）、`keyword`（精确值，例如：品牌、国家、ip地址）
+  - 数值：`long`、`integer`、`short`、`byte`、`double`、`float`、
+  - 布尔：`boolean`
+  - 日期：`date`
+  - 对象：`object`
+- `index`：是否创建索引，默认为`true`
+- `analyzer`：使用哪种分词器
+- `properties`：该字段的子字段
+
+例如下面的json文档：
+
+```JSON
+{
+    "age": 21,
+    "weight": 52.1,
+    "isMarried": false,
+    "info": "黑马程序员Java讲师",
+    "email": "zy@itcast.cn",
+    "score": [99.1, 99.5, 98.9],
+    "name": {
+        "firstName": "云",
+        "lastName": "赵"
+    }
+}
+```
+
+对应的每个字段映射（Mapping）：
+
+| **字段名** | **字段类型** | **类型说明**       | **是否****参与搜索** | **是否****参与分词** | **分词器** |      |
+| :--------- | :----------- | :----------------- | :------------------- | :------------------- | :--------- | ---- |
+| age        | `integer`    | 整数               |                      |                      | ——         |      |
+| weight     | `float`      | 浮点数             |                      |                      | ——         |      |
+| isMarried  | `boolean`    | 布尔               |                      |                      | ——         |      |
+| info       | `text`       | 字符串，但需要分词 |                      |                      | IK         |      |
+| email      | `keyword`    | 字符串，但是不分词 |                      |                      | ——         |      |
+| score      | `float`      | 只看数组中元素类型 |                      |                      | ——         |      |
+| name       | firstName    | `keyword`          | 字符串，但是不分词   |                      |            | ——   |
+| lastName   | `keyword`    | 字符串，但是不分词 |                      |                      | ——         |      |
