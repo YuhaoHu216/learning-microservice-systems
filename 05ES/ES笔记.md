@@ -1443,6 +1443,55 @@ void testAddDocument() throws IOException {
 }
 ```
 
+## 查询文档
+
+我们以根据id查询文档为例
+
+### 语法说明
+
+查询的请求语句如下：
+
+```JSON
+GET /{索引库名}/_doc/{id}
+```
+
+与之前的流程类似，代码大概分2步：
+
+- 创建Request对象
+- 准备请求参数，这里是无参，直接省略
+- 发送请求
+
+不过查询的目的是得到结果，解析为ItemDTO，还要再加一步对结果的解析。
+
+可以看到，响应结果是一个JSON，其中文档放在一个`_source`属性中，因此解析就是拿到`_source`，反序列化为Java对象即可。
+
+其它代码与之前类似，流程如下：
+
+- 1）准备Request对象。这次是查询，所以是`GetRequest`
+- 2）发送请求，得到结果。因为是查询，这里调用`client.get()`方法
+- 3）解析结果，就是对JSON做反序列化
+
+### 完整代码
+
+在`item-service`的`DocumentTest`测试类中，编写单元测试：
+
+```Java
+@Test
+void testGetDocumentById() throws IOException {
+    // 1.准备Request对象
+    GetRequest request = new GetRequest("item").id("317578");
+    // 2.发送请求
+    GetResponse response = client.get(request, RequestOptions.DEFAULT);
+    // 3.获取响应结果中的source
+    String json = response.getSourceAsString();
+    
+    ItemDoc itemDoc = JSONUtil.toBean(json, ItemDoc.class);
+    System.out.println("itemDoc= " + itemDoc);
+}
+```
+
+
+
 ## 删除文档
 
 删除的请求语句如下：
@@ -1463,7 +1512,7 @@ DELETE /hotel/_doc/{id}
 @Test
 void testDeleteDocument() throws IOException {
     // 1.准备Request，两个参数，第一个是索引库名，第二个是文档id
-    DeleteRequest request = new DeleteRequest("item", "100002644680");
+    DeleteRequest request = new DeleteRequest("item", "317578");
     // 2.发送请求
     client.delete(request, RequestOptions.DEFAULT);
 }
@@ -1511,7 +1560,7 @@ POST /{索引库名}/_update/{id}
 @Test
 void testUpdateDocument() throws IOException {
     // 1.准备Request
-    UpdateRequest request = new UpdateRequest("items", "100002644680");
+    UpdateRequest request = new UpdateRequest("item", "317578");
     // 2.准备请求参数
     request.doc(
             "price", 58800,
@@ -1595,7 +1644,7 @@ void testLoadItemDocs() throws IOException {
         }
         log.info("加载第{}页数据，共{}条", pageNo, items.size());
         // 1.创建Request
-        BulkRequest request = new BulkRequest("items");
+        BulkRequest request = new BulkRequest("item");
         // 2.准备参数，添加多个新增的Request
         for (Item item : items) {
             // 2.1.转换为文档类型ItemDTO
