@@ -1442,3 +1442,186 @@ void testAddDocument() throws IOException {
     client.index(request, RequestOptions.DEFAULT);
 }
 ```
+
+## 删除文档
+
+删除的请求语句如下：
+
+```JSON
+DELETE /hotel/_doc/{id}
+```
+
+与查询相比，仅仅是请求方式从`DELETE`变成`GET`，可以想象Java代码应该依然是2步走：
+
+- 1）准备Request对象，因为是删除，这次是`DeleteRequest`对象。要指定索引库名和id
+- 2）准备参数，无参，直接省略
+- 3）发送请求。因为是删除，所以是`client.delete()`方法
+
+在`item-service`的`DocumentTest`测试类中，编写单元测试：
+
+```Java
+@Test
+void testDeleteDocument() throws IOException {
+    // 1.准备Request，两个参数，第一个是索引库名，第二个是文档id
+    DeleteRequest request = new DeleteRequest("item", "100002644680");
+    // 2.发送请求
+    client.delete(request, RequestOptions.DEFAULT);
+}
+```
+
+## 修改文档
+
+修改我们讲过两种方式：
+
+- 全量修改：本质是先根据id删除，再新增
+- 局部修改：修改文档中的指定字段值
+
+在RestClient的API中，全量修改与新增的API完全一致，判断依据是ID：
+
+- 如果新增时，ID已经存在，则修改
+- 如果新增时，ID不存在，则新增
+
+这里不再赘述，我们主要关注局部修改的API即可。
+
+### 语法说明
+
+局部修改的请求语法如下：
+
+```JSON
+POST /{索引库名}/_update/{id}
+{
+  "doc": {
+    "字段名": "字段值",
+    "字段名": "字段值"
+  }
+}
+```
+
+与之前类似，也是三步走：
+
+- 1）准备`Request`对象。这次是修改，所以是`UpdateRequest`
+- 2）准备参数。也就是JSON文档，里面包含要修改的字段
+- 3）更新文档。这里调用`client.update()`方法
+
+### 完整代码
+
+在`item-service`的`DocumentTest`测试类中，编写单元测试：
+
+```Java
+@Test
+void testUpdateDocument() throws IOException {
+    // 1.准备Request
+    UpdateRequest request = new UpdateRequest("items", "100002644680");
+    // 2.准备请求参数
+    request.doc(
+            "price", 58800,
+            "commentCount", 1
+    );
+    // 3.发送请求
+    client.update(request, RequestOptions.DEFAULT);
+}
+```
+
+## 批量导入文档
+
+在之前的案例中，我们都是操作单个文档。而数据库中的商品数据实际会达到数十万条，某些项目中可能达到数百万条。
+
+我们如果要将这些数据导入索引库，肯定不能逐条导入，而是采用批处理方案。常见的方案有：
+
+- 利用Logstash批量导入
+  - 需要安装Logstash
+  - 对数据的再加工能力较弱
+  - 无需编码，但要学习编写Logstash导入配置
+- 利用JavaAPI批量导入
+  - 需要编码，但基于JavaAPI，学习成本低
+  - 更加灵活，可以任意对数据做再加工处理后写入索引库
+
+接下来，我们就学习下如何利用JavaAPI实现批量文档导入。
+
+### 语法说明
+
+批处理与前面讲的文档的CRUD步骤基本一致：
+
+- 创建Request，但这次用的是`BulkRequest`
+- 准备请求参数
+- 发送请求，这次要用到`client.bulk()`方法
+
+`BulkRequest`本身其实并没有请求参数，其本质就是将多个普通的CRUD请求组合在一起发送。例如：
+
+- 批量新增文档，就是给每个文档创建一个`IndexRequest`请求，然后封装到`BulkRequest`中，一起发出。
+- 批量删除，就是创建N个`DeleteRequest`请求，然后封装到`BulkRequest`，一起发出
+
+因此`BulkRequest`中提供了`add`方法，用以添加其它CRUD的请求：
+
+可以看到，能添加的请求有：
+
+- `IndexRequest`，也就是新增
+- `UpdateRequest`，也就是修改
+- `DeleteRequest`，也就是删除
+
+因此Bulk中添加了多个`IndexRequest`，就是批量新增功能了。示例：
+
+```Java
+@Test
+void testBulk() throws IOException {
+    // 1.创建Request
+    BulkRequest request = new BulkRequest();
+    // 2.准备请求参数
+    request.add(new IndexRequest("items").id("1").source("json doc1", XContentType.JSON));
+    request.add(new IndexRequest("items").id("2").source("json doc2", XContentType.JSON));
+    // 3.发送请求
+    client.bulk(request, RequestOptions.DEFAULT);
+}
+```
+
+### 完整代码
+
+当我们要导入商品数据时，由于商品数量达到数十万，因此不可能一次性全部导入。建议采用循环遍历方式，每次导入1000条左右的数据。
+
+`item-service`的`DocumentTest`测试类中，编写单元测试：
+
+```Java
+@Test
+void testLoadItemDocs() throws IOException {
+    // 分页查询商品数据
+    int pageNo = 1;
+    int size = 1000;
+    while (true) {
+        Page<Item> page = itemService.lambdaQuery().eq(Item::getStatus, 1).page(new Page<Item>(pageNo, size));
+        // 非空校验
+        List<Item> items = page.getRecords();
+        if (CollUtils.isEmpty(items)) {
+            return;
+        }
+        log.info("加载第{}页数据，共{}条", pageNo, items.size());
+        // 1.创建Request
+        BulkRequest request = new BulkRequest("items");
+        // 2.准备参数，添加多个新增的Request
+        for (Item item : items) {
+            // 2.1.转换为文档类型ItemDTO
+            ItemDoc itemDoc = BeanUtil.copyProperties(item, ItemDoc.class);
+            // 2.2.创建新增文档的Request对象
+            request.add(new IndexRequest()
+                            .id(itemDoc.getId())
+                            .source(JSONUtil.toJsonStr(itemDoc), XContentType.JSON));
+        }
+        // 3.发送请求
+        client.bulk(request, RequestOptions.DEFAULT);
+
+        // 翻页
+        pageNo++;
+    }
+}
+```
+
+## 小结
+
+文档操作的基本步骤：
+
+- 初始化`RestHighLevelClient`
+- 创建XxxRequest。
+  - XXX是`Index`、`Get`、`Update`、`Delete`、`Bulk`
+- 准备参数（`Index`、`Update`、`Bulk`时需要）
+- 发送请求。
+  - 调用`RestHighLevelClient#.xxx()`方法，xxx是`index`、`get`、`update`、`delete`、`bulk`
+- 解析结果（`Get`时需要）
