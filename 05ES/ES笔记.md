@@ -2019,3 +2019,56 @@ GET /indexName/_search
   ]
 }
 ```
+
+示例，我们按照商品价格排序：
+
+```JSON
+GET /items/_search
+{
+  "query": {
+    "match_all": {}
+  },
+  "sort": [
+    {
+      "price": {
+        "order": "desc"
+      }
+    }
+  ]
+}
+```
+
+## 分页
+
+elasticsearch 默认情况下只返回top10的数据。而如果要查询更多数据就需要修改分页参数了。
+
+### 1.5.1.基础分页
+
+elasticsearch中通过修改`from`、`size`参数来控制要返回的分页结果：
+
+- `from`：从第几个文档开始
+- `size`：总共查询几个文档
+
+类似于mysql中的`limit ?, ?`
+
+[官方文档](https://www.elastic.co/guide/en/elasticsearch/reference/7.12/paginate-search-results.html)
+
+语法如下：
+
+```JSON
+GET /items/_search
+{
+  "query": {
+    "match_all": {}
+  },
+  "from": 0, // 分页开始的位置，默认为0
+  "size": 10,  // 每页文档数量，默认10
+  "sort": [
+    {
+      "price": {
+        "order": "desc"
+      }
+    }
+  ]
+}
+```
