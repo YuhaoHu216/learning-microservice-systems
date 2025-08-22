@@ -1801,9 +1801,7 @@ GET /{索引库名}/_search
 
 等等，作为一个整体才有含义的字段。
 
-详情可以查看官方文档：
-
-https://www.elastic.co/guide/en/elasticsearch/reference/7.12/term-level-queries.html
+详情可以查看[官方文档](https://www.elastic.co/guide/en/elasticsearch/reference/7.12/term-level-queries.html)
 
 以`term`查询为例，其语法如下：
 
@@ -1821,3 +1819,40 @@ GET /{索引库名}/_search
 ```
 
 当你输入的搜索条件不是词条，而是短语时，由于不做分词，你反而搜索不到：如value值是"华为 小米"
+
+再来看下`range`查询，语法如下：
+
+```JSON
+GET /{索引库名}/_search
+{
+  "query": {
+    "range": {
+      "字段名": {
+        "gte": {最小值},
+        "lte": {最大值}
+      }
+    }
+  }
+}
+```
+
+`range`是范围查询，对于范围筛选的关键字有：
+
+- `gte`：大于等于
+- `gt`：大于
+- `lte`：小于等于
+- `lt`：小于
+
+关于批量查询
+
+```json
+GET /item/_search
+{
+    "query":{
+        "ids":{
+            "values":["613360","613359"]
+        }
+    }
+}
+```
+
