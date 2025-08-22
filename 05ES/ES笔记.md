@@ -1856,3 +1856,85 @@ GET /item/_search
 }
 ```
 
+## 复合查询
+
+复合查询大致可以分为两类：
+
+- 第一类：基于逻辑运算组合叶子查询，实现组合条件，例如
+  - bool
+- 第二类：基于某种算法修改查询时的文档相关性算分，从而改变文档排名。例如：
+  - function_score
+  - dis_max
+
+其它复合查询及相关语法可以参考[官方文档](https://www.elastic.co/guide/en/elasticsearch/reference/7.12/compound-queries.html)
+
+### 算分函数查询
+
+当我们利用match查询时，文档结果会根据与搜索词条的**关联度打分**（**_score**），返回结果时按照分值降序排列。
+
+从elasticsearch5.1开始，采用的相关性打分算法是BM25算法，公式如下：
+
+![img](img\BM25算法.png)
+
+基于这套公式，就可以判断出某个文档与用户搜索的关键字之间的关联度，还是比较准确的。但是，在实际业务需求中，常常会有竞价排名的功能。不是相关度越高排名越靠前，而是掏的钱多的排名靠前。
+
+要想认为控制相关性算分，就需要利用elasticsearch中的function score 查询了。
+
+**基本语法**：
+
+function score 查询中包含四部分内容：
+
+- **原始查询**条件：query部分，基于这个条件搜索文档，并且基于BM25算法给文档打分，**原始算分**（query score)
+- **过滤条件**：filter部分，符合该条件的文档才会重新算分
+- **算分函数**：符合filter条件的文档要根据这个函数做运算，得到的**函数算分**（function score），有四种函数 
+  - weight：函数结果是常量
+  - field_value_factor：以文档中的某个字段值作为函数结果
+  - random_score：以随机数作为函数结果
+  - script_score：自定义算分函数算法
+- **运算模式**：算分函数的结果、原始查询的相关性算分，两者之间的运算方式，包括： 
+  - multiply：相乘
+  - replace：用function score替换query score
+  - 其它，例如：sum、avg、max、min
+
+function score的运行流程如下：
+
+- 1）根据**原始条件**查询搜索文档，并且计算相关性算分，称为**原始算分**（query score）
+- 2）根据**过滤条件**，过滤文档
+- 3）符合**过滤条件**的文档，基于**算分函数**运算，得到**函数算分**（function score）
+- 4）将**原始算分**（query score）和**函数算分**（function score）基于**运算模式**做运算，得到最终结果，作为相关性算分。
+
+因此，其中的关键点是：
+
+- 过滤条件：决定哪些文档的算分被修改
+- 算分函数：决定函数算分的算法
+- 运算模式：决定最终算分结果
+
+示例：给IPhone这个品牌的手机算分提高十倍，分析如下：
+
+- 过滤条件：品牌必须为IPhone
+- 算分函数：常量weight，值为10
+- 算分模式：相乘multiply
+
+对应代码如下：
+
+```JSON
+GET /hotel/_search
+{
+  "query": {
+    "function_score": {
+      "query": {  .... }, // 原始查询，可以是任意条件
+      "functions": [ // 算分函数
+        {
+          "filter": { // 满足的条件，品牌必须是Iphone
+            "term": {
+              "brand": "Iphone"
+            }
+          },
+          "weight": 10 // 算分权重为10
+        }
+      ],
+      "boost_mode": "multiply" // 加权模式，求乘积
+    }
+  }
+}
+```
