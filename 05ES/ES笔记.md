@@ -1878,7 +1878,7 @@ GET /item/_search
 
 基于这套公式，就可以判断出某个文档与用户搜索的关键字之间的关联度，还是比较准确的。但是，在实际业务需求中，常常会有竞价排名的功能。不是相关度越高排名越靠前，而是掏的钱多的排名靠前。
 
-要想认为控制相关性算分，就需要利用elasticsearch中的function score 查询了。
+要想人为控制相关性算分，就需要利用elasticsearch中的function score 查询了。
 
 **基本语法**：
 
@@ -1936,5 +1936,86 @@ GET /hotel/_search
       "boost_mode": "multiply" // 加权模式，求乘积
     }
   }
+}
+```
+
+###  bool查询
+
+bool查询，即布尔查询。就是利用逻辑运算来组合一个或多个查询子句的组合。bool查询支持的逻辑运算有：
+
+- must：必须匹配每个子查询，类似“与”
+- should：选择性匹配子查询，类似“或”
+- must_not：必须不匹配，**不参与算分**，类似“非”
+- filter：必须匹配，**不参与算分**
+
+bool查询的语法如下：
+
+```JSON
+GET /items/_search
+{
+  "query": {
+    "bool": {
+      "must": [
+        {"match": {"name": "手机"}}
+      ],
+      "should": [
+        {"term": {"brand": { "value": "vivo" }}},
+        {"term": {"brand": { "value": "小米" }}}
+      ],
+      "must_not": [
+        {"range": {"price": {"gte": 2500}}}
+      ],
+      "filter": [
+        {"range": {"price": {"lte": 1000}}}
+      ]
+    }
+  }
+}
+```
+
+出于性能考虑，与搜索关键字无关的查询尽量采用must_not或filter逻辑运算，避免参与相关性算分。
+
+其中输入框的搜索条件肯定要参与相关性算分，可以采用must。但是价格范围过滤、品牌过滤、分类过滤等尽量采用filter，不要参与相关性算分。
+
+比如，我们要搜索`手机`，但品牌必须是`华为`，价格必须是`900~1599`，那么可以这样写：
+
+```JSON
+GET /items/_search
+{
+  "query": {
+    "bool": {
+      "must": [
+        {"match": {"name": "手机"}}
+      ],
+      "filter": [
+        {"term": {"brand": { "value": "华为" }}},
+        {"range": {"price": {"gte": 90000, "lt": 159900}}}
+      ]
+    }
+  }
+}
+```
+
+## 排序
+
+elasticsearch默认是根据相关度算分（`_score`）来排序，但是也支持自定义方式对搜索结果排序。不过分词字段无法排序，能参与排序字段类型有：`keyword`类型、数值类型、地理坐标类型、日期类型等。
+
+详细说明可以参考[官方文档](https://www.elastic.co/guide/en/elasticsearch/reference/7.12/sort-search-results.html)：
+
+语法说明：
+
+```JSON
+GET /indexName/_search
+{
+  "query": {
+    "match_all": {}
+  },
+  "sort": [
+    {
+      "排序字段": {
+        "order": "排序方式asc和desc"
+      }
+    }
+  ]
 }
 ```
