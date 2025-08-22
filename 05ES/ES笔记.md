@@ -1728,3 +1728,96 @@ GET /item/_search
 ![img](img\无条件查询结果.png)
 
 最后发现虽然是match_all，但是响应结果中并不会包含索引库中的所有文档，而是仅有10条。这是因为处于安全考虑，elasticsearch设置了默认的查询页数。
+
+## 叶子查询
+
+叶子查询的类型也可以做进一步细分，详情大家可以查看[官方文档](https://www.elastic.co/guide/en/elasticsearch/reference/7.12/query-dsl.html)
+
+如:
+
+- Full text queries
+- Geo queries
+- Shape queries
+- Joining queries
+- Match all
+- Span queries
+- Specialized queries
+- Term-level queries
+
+这里列举一些常见的，例如：
+
+- **全文检索查询（Full Text Queries）**：利用分词器对用户输入搜索条件先分词，得到词条，然后再利用倒排索引搜索词条。例如：
+  - `match`：
+  - `multi_match`
+- **精确查询（Term-level queries）**：不对用户输入搜索条件分词，根据字段内容精确值匹配。但只能查找keyword、数值、日期、boolean类型的字段。例如：
+  - `ids`
+  - `term`(词条)
+  - `range`
+- **地理坐标查询**：用于搜索地理位置，搜索方式很多，例如：
+  - `geo_bounding_box`：按矩形搜索
+  - `geo_distance`：按点和半径搜索
+- ...略
+
+### 全文检索查询
+
+全文检索的种类也很多，详情可以参考[官方文档](https://www.elastic.co/guide/en/elasticsearch/reference/7.12/full-text-queries.html)
+
+以全文检索中的`match`为例，语法如下：
+
+```JSON
+GET /{索引库名}/_search
+{
+  "query": {
+    "match": {
+      "字段名": "搜索条件"
+    }
+  }
+}
+```
+
+与`match`类似的还有`multi_match`，区别在于可以同时对多个字段搜索，而且多个字段都要满足，语法示例：
+
+```JSON
+GET /{索引库名}/_search
+{
+  "query": {
+    "multi_match": {
+      "query": "搜索条件",
+      "fields": ["字段1", "字段2"]
+    }
+  }
+}
+```
+
+### 精确查询
+
+精确查询，英文是`Term-level query`，顾名思义，词条级别的查询。也就是说不会对用户输入的搜索条件再分词，而是作为一个词条，与搜索的字段内容精确值匹配。因此推荐查找`keyword`、数值、日期、`boolean`类型的字段。例如：
+
+- id
+- price
+- 城市
+- 地名
+- 人名
+
+等等，作为一个整体才有含义的字段。
+
+详情可以查看官方文档：
+
+https://www.elastic.co/guide/en/elasticsearch/reference/7.12/term-level-queries.html
+
+以`term`查询为例，其语法如下：
+
+```JSON
+GET /{索引库名}/_search
+{
+  "query": {
+    "term": {
+      "字段名": {
+        "value": "搜索条件"
+      }
+    }
+  }
+}
+```
+
+当你输入的搜索条件不是词条，而是短语时，由于不做分词，你反而搜索不到：如value值是"华为 小米"
