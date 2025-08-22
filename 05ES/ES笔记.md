@@ -1674,3 +1674,57 @@ void testLoadItemDocs() throws IOException {
 - 发送请求。
   - 调用`RestHighLevelClient#.xxx()`方法，xxx是`index`、`get`、`update`、`delete`、`bulk`
 - 解析结果（`Get`时需要）
+
+# 6.DSL查询
+
+我们已经导入了大量数据到elasticsearch中，实现了商品数据的存储。不过查询商品数据时依然采用的是根据id查询，而非模糊搜索。
+
+所以今天，我们来研究下elasticsearch的数据搜索功能。Elasticsearch提供了基于JSON的DSL（[Domain Specific Language](https://www.elastic.co/guide/en/elasticsearch/reference/7.12/query-dsl.html)）语句来定义查询条件，其JavaAPI就是在组织DSL条件。
+
+因此，我们先学习DSL的查询语法，然后再基于DSL来对照学习JavaAPI，就会事半功倍。
+
+Elasticsearch的查询可以分为两大类：
+
+- **叶子查询（Leaf** **query** **clauses）**：一般是在特定的字段里查询特定值，属于简单查询，很少单独使用。
+- **复合查询（Compound** **query** **clauses）**：以逻辑方式组合多个叶子查询或者更改叶子查询的行为方式。
+
+## 快速入门
+
+我们依然在Kibana的DevTools中学习查询的DSL语法。首先来看查询的语法结构：
+
+```JSON
+GET /{索引库名}/_search
+{
+  "query": {
+    "查询类型": {
+      // .. 查询条件
+        "查询条件": "条件值"
+    }
+  }
+}
+```
+
+说明：
+
+- `GET /{索引库名}/_search`：其中的`_search`是固定路径，不能修改
+
+例如，我们以最简单的无条件查询为例，无条件查询的类型是：match_all，因此其查询语句如下：
+
+```JSON
+GET /item/_search
+{
+  "query": {
+    "match_all": {
+      
+    }
+  }
+}
+```
+
+由于match_all无条件，所以条件位置不写即可。
+
+执行结果如下：
+
+![img](img\无条件查询结果.png)
+
+最后发现虽然是match_all，但是响应结果中并不会包含索引库中的所有文档，而是仅有10条。这是因为处于安全考虑，elasticsearch设置了默认的查询页数。
