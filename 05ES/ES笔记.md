@@ -2360,7 +2360,7 @@ private void handleResponse(SearchResponse response) {
 @Test
 void testMatch() throws IOException {
     // 1.创建Request
-    SearchRequest request = new SearchRequest("items");
+    SearchRequest request = new SearchRequest("item");
     // 2.组织请求参数
     request.source().query(QueryBuilders.matchQuery("name", "脱脂牛奶"));
     // 3.发送请求
@@ -2376,7 +2376,7 @@ void testMatch() throws IOException {
 @Test
 void testMultiMatch() throws IOException {
     // 1.创建Request
-    SearchRequest request = new SearchRequest("items");
+    SearchRequest request = new SearchRequest("item");
     // 2.组织请求参数
     request.source().query(QueryBuilders.multiMatchQuery("脱脂牛奶", "name", "category"));
     // 3.发送请求
@@ -2392,7 +2392,7 @@ void testMultiMatch() throws IOException {
 @Test
 void testRange() throws IOException {
     // 1.创建Request
-    SearchRequest request = new SearchRequest("items");
+    SearchRequest request = new SearchRequest("item");
     // 2.组织请求参数
     request.source().query(QueryBuilders.rangeQuery("price").gte(10000).lte(30000));
     // 3.发送请求
@@ -2408,12 +2408,456 @@ void testRange() throws IOException {
 @Test
 void testTerm() throws IOException {
     // 1.创建Request
-    SearchRequest request = new SearchRequest("items");
+    SearchRequest request = new SearchRequest("item");
     // 2.组织请求参数
     request.source().query(QueryBuilders.termQuery("brand", "华为"));
     // 3.发送请求
     SearchResponse response = client.search(request, RequestOptions.DEFAULT);
     // 4.解析响应
     handleResponse(response);
+}
+```
+
+## 复合查询
+
+复合查询也是由`QueryBuilders`来构建，我们以`bool`查询为例，DSL和JavaAPI的对比如图：
+
+![img](img\复合查询Java代码与DSL对比.png)
+
+完整代码如下：
+
+```Java
+@Test
+void testBoolSearch() throws IOException {
+    // 1.创建Request
+    SearchRequest request = new SearchRequest("item");
+    // 2.组织请求参数
+    // 2.1.准备bool查询
+    BoolQueryBuilder bool = QueryBuilders.boolQuery();
+    // 2.2.关键字搜索
+    bool.must(QueryBuilders.matchQuery("name", "脱脂牛奶"));
+    // 2.3.品牌过滤
+    bool.filter(QueryBuilders.termQuery("brand", "德亚"));
+    // 2.4.价格过滤
+    bool.filter(QueryBuilders.rangeQuery("price").lte(30000));
+    request.source().query(bool);
+    // 3.发送请求
+    SearchResponse response = client.search(request, RequestOptions.DEFAULT);
+    // 4.解析响应
+    handleResponse(response);
+}
+// 链式编程
+@Test
+    void testBoolSearch() throws IOException {
+        // 1.创建Request对象
+        SearchRequest request = new SearchRequest("item");
+        // 2.组建DSL参数'
+        request.source().query(
+                QueryBuilders.boolQuery()
+                        .must(QueryBuilders.matchQuery("name", "脱脂牛奶"))
+                        .filter(QueryBuilders.termQuery("brand","德亚"))
+                        .filter(QueryBuilders.rangeQuery("price").lt(10000))
+        );
+        // 3. 发送请求
+        SearchResponse response = client.search(request, RequestOptions.DEFAULT);
+        // 4. 解析结果
+        handleResponse(response);
+    }
+```
+
+## 排序和分页
+
+之前说过，`requeset.source()`就是整个请求JSON参数，所以排序、分页都是基于这个来设置，其DSL和JavaAPI的对比如下：
+
+![img](img\排序和分页Java代码对应DSL.png)
+
+完整示例代码：
+
+```Java
+@Test
+void testPageAndSort() throws IOException {
+    int pageNo = 1, pageSize = 5;
+
+    // 1.创建Request
+    SearchRequest request = new SearchRequest("item");
+    // 2.组织请求参数
+    // 2.1.搜索条件参数
+    request.source().query(QueryBuilders.matchQuery("name", "脱脂牛奶"));
+    // 2.2.排序参数
+    request.source()
+                 .sort("price", SortOrder.ASC)
+                 .sort("sold", SortOrder.DESC);
+    // 2.3.分页参数
+    request.source().from((pageNo - 1) * pageSize).size(pageSize);
+    // 3.发送请求
+    SearchResponse response = client.search(request, RequestOptions.DEFAULT);
+    // 4.解析响应
+    handleResponse(response);
+}
+```
+
+## 高亮
+
+高亮查询与前面的查询有两点不同：
+
+- 条件同样是在`request.source()`中指定，只不过高亮条件要基于`HighlightBuilder`来构造
+- 高亮响应结果与搜索的文档结果不在一起，需要单独解析
+
+首先来看高亮条件构造，其DSL和JavaAPI的对比如图：
+
+![img](img\高亮的DSL和JavaAPI对比.png)
+
+示例代码如下：
+
+```Java
+@Test
+void testHighlight() throws IOException {
+    // 1.创建Request
+    SearchRequest request = new SearchRequest("item");
+    // 2.组织请求参数
+    // 2.1.query条件
+    request.source().query(QueryBuilders.matchQuery("name", "脱脂牛奶"));
+    // 2.2.高亮条件
+    request.source().highlighter(
+            SearchSourceBuilder.highlight()
+                    .field("name")
+                    .preTags("<em>")
+                    .postTags("</em>")
+    );
+    // 3.发送请求
+    SearchResponse response = client.search(request, RequestOptions.DEFAULT);
+    // 4.解析响应
+    handleResponse(response);
+}
+```
+
+再来看结果解析，文档解析的部分不变，主要是高亮内容需要单独解析出来，其DSL和JavaAPI的对比如图：
+
+![img](img\高亮结果解析JavaAPI和DSL对比.png)
+
+代码解读：
+
+- 第`3、4`步：从结果中获取`_source`。`hit.getSourceAsString()`，这部分是非高亮结果，json字符串。还需要反序列为`ItemDoc`对象
+- 第`5`步：获取高亮结果。`hit.getHighlightFields()`，返回值是一个`Map`，key是高亮字段名称，值是`HighlightField`对象，代表高亮值
+- 第`5.1`步：从`Map`中根据高亮字段名称，获取高亮字段值对象`HighlightField`
+- 第`5.2`步：从`HighlightField`中获取`Fragments`，并且转为字符串。这部分就是真正的高亮字符串了
+- 最后：用高亮的结果替换`ItemDoc`中的非高亮结果
+
+完整代码如下：
+
+```Java
+private void handleResponse(SearchResponse response) {
+    SearchHits searchHits = response.getHits();
+    // 1.获取总条数
+    long total = searchHits.getTotalHits().value;
+    System.out.println("共搜索到" + total + "条数据");
+    // 2.遍历结果数组
+    SearchHit[] hits = searchHits.getHits();
+    for (SearchHit hit : hits) {
+        // 3.得到_source，也就是原始json文档
+        String source = hit.getSourceAsString();
+        // 4.反序列化
+        ItemDoc item = JSONUtil.toBean(source, ItemDoc.class);
+        // 5.获取高亮结果
+        Map<String, HighlightField> hfs = hit.getHighlightFields();
+        if (CollUtils.isNotEmpty(hfs)) {
+            // 5.1.有高亮结果，获取name的高亮结果
+            HighlightField hf = hfs.get("name");
+            if (hf != null) {
+                // 5.2.获取第一个高亮结果片段，就是商品名称的高亮值
+                String hfName = hf.getFragments()[0].string();
+                item.setName(hfName);
+            }
+        }
+        System.out.println(item);
+    }
+}
+```
+
+# 8.数据聚合
+
+聚合（`aggregations`）可以让我们极其方便的实现对数据的统计、分析、运算。例如：
+
+- 什么品牌的手机最受欢迎？
+- 这些手机的平均价格、最高价格、最低价格？
+- 这些手机每月的销售情况如何？
+
+实现这些统计功能的比数据库的sql要方便的多，而且查询速度非常快，可以实现近实时搜索效果。
+
+[官方文档](https://www.elastic.co/guide/en/elasticsearch/reference/7.12/search-aggregations.html)
+
+聚合常见的有三类：
+
+-  **桶（`Bucke`）**聚合：用来对文档做分组 
+  - `TermAggregation`：按照文档字段值分组，例如按照品牌值分组、按照国家分组
+  - `Date Histogram`：按照日期阶梯分组，例如一周为一组，或者一月为一组
+-  **度量（`Metric`）**聚合：用以计算一些值，比如：最大值、最小值、平均值等 
+  - `Avg`：求平均值
+  - `Max`：求最大值
+  - `Min`：求最小值
+  - `Stats`：同时求`max`、`min`、`avg`、`sum`等
+-  **管道（****`pipeline`****）**聚合：其它聚合的结果为基础做进一步运算 
+
+**注意：**参加聚合的字段必须是keyword、日期、数值、布尔类型
+
+## DSL实现聚合
+
+与之前的搜索功能类似，我们依然先学习DSL的语法，再学习JavaAPI.
+
+### Bucket聚合
+
+例如我们要统计所有商品中共有哪些商品分类，其实就是以分类（category）字段对数据分组。category值一样的放在同一组，属于`Bucket`聚合中的`Term`聚合。
+
+基本语法如下：
+
+```JSON
+GET /items/_search
+{
+  "size": 0, 
+  "aggs": {
+    "category_agg": {
+      "terms": {
+        "field": "category",
+        "size": 20
+      }
+    }
+  }
+}
+```
+
+语法说明：
+
+- `size`：设置`size`为0，就是每页查0条，则结果中就不包含文档，只包含聚合
+- `aggs`：定义聚合
+  - `category_agg`：聚合名称，自定义，但不能重复
+    - `terms`：聚合的类型，按分类聚合，所以用`term`
+      - `field`：参与聚合的字段名称
+      - `size`：希望返回的聚合结果的最大数量
+
+来看下查询的结果：
+
+![img](https://b11et3un53m.feishu.cn/space/api/box/stream/download/asynccode/?code=ZTY4ZGFlMGMxOWQwNWI2YWUxYjBkZjIzOGVjYzY3ZmFfeWhaelRLV0VpdmtuaVZmRTQzQjZZZXNVbTZ3TXVFRHlfVG9rZW46UWxVU2J6QmRFb2dLYXJ4RnVZU2MxdXF2bmhiXzE3NTU5MzEzNTU6MTc1NTkzNDk1NV9WNA)
+
+### 带条件聚合
+
+默认情况下，Bucket聚合是对索引库的所有文档做聚合，例如我们统计商品中所有的品牌，结果如下：
+
+![img](https://b11et3un53m.feishu.cn/space/api/box/stream/download/asynccode/?code=MmY2Y2M4YTExYzVhZDhmYTI2NmU1ZTcwMGY2NjE2ODNfSGRTTGpnVVpmOFkxcmJNWnJqdnkybHFYcGZXREtDNU5fVG9rZW46QXNGdGJZekhQb3pCQW54MVVqTGNtQ0F1bjFmXzE3NTU5MzEzNTU6MTc1NTkzNDk1NV9WNA)
+
+可以看到统计出的品牌非常多。
+
+但真实场景下，用户会输入搜索条件，因此聚合必须是对搜索结果聚合。那么聚合必须添加限定条件。
+
+例如，我想知道价格高于3000元的手机品牌有哪些，该怎么统计呢？
+
+我们需要从需求中分析出搜索查询的条件和聚合的目标：
+
+- 搜索查询条件：
+  - 价格高于3000
+  - 必须是手机
+- 聚合目标：统计的是品牌，肯定是对brand字段做term聚合
+
+语法如下：
+
+```JSON
+GET /items/_search
+{
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "category": "手机"
+          }
+        },
+        {
+          "range": {
+            "price": {
+              "gte": 300000
+            }
+          }
+        }
+      ]
+    }
+  }, 
+  "size": 0, 
+  "aggs": {
+    "brand_agg": {
+      "terms": {
+        "field": "brand",
+        "size": 20
+      }
+    }
+  }
+}
+```
+
+聚合结果如下：
+
+```JSON
+{
+  "took" : 2,
+  "timed_out" : false,
+  "hits" : {
+    "total" : {
+      "value" : 13,
+      "relation" : "eq"
+    },
+    "max_score" : null,
+    "hits" : [ ]
+  },
+  "aggregations" : {
+    "brand_agg" : {
+      "doc_count_error_upper_bound" : 0,
+      "sum_other_doc_count" : 0,
+      "buckets" : [
+        {
+          "key" : "华为",
+          "doc_count" : 7
+        },
+        {
+          "key" : "Apple",
+          "doc_count" : 5
+        },
+        {
+          "key" : "小米",
+          "doc_count" : 1
+        }
+      ]
+    }
+  }
+}
+```
+
+可以看到，结果中只剩下3个品牌了。
+
+### Metric聚合
+
+上节课，我们统计了价格高于3000的手机品牌，形成了一个个桶。现在我们需要对桶内的商品做运算，获取每个品牌价格的最小值、最大值、平均值。
+
+这就要用到`Metric`聚合了，例如`stat`聚合，就可以同时获取`min`、`max`、`avg`等结果。
+
+语法如下：
+
+```JSON
+GET /items/_search
+{
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "category": "手机"
+          }
+        },
+        {
+          "range": {
+            "price": {
+              "gte": 300000
+            }
+          }
+        }
+      ]
+    }
+  }, 
+  "size": 0, 
+  "aggs": {
+    "brand_agg": {
+      "terms": {
+        "field": "brand",
+        "size": 20
+      },
+      "aggs": {
+        "stats_meric": {
+          "stats": {
+            "field": "price"
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+`query`部分就不说了，我们重点解读聚合部分语法。
+
+可以看到我们在`brand_agg`聚合的内部，我们新加了一个`aggs`参数。这个聚合就是`brand_agg`的子聚合，会对`brand_agg`形成的每个桶中的文档分别统计。
+
+- `stats_meric`：聚合名称
+  - `stats`：聚合类型，stats是`metric`聚合的一种
+    - `field`：聚合字段，这里选择`price`，统计价格
+
+由于stats是对brand_agg形成的每个品牌桶内文档分别做统计，因此每个品牌都会统计出自己的价格最小、最大、平均值。
+
+结果如下：
+
+![img](https://b11et3un53m.feishu.cn/space/api/box/stream/download/asynccode/?code=MTFlNmIxYTk1NmEwYzZjYzhjYTM4MDlkZTI5MTE4NTBfV0xUaFh4bDQwUGtRQlhQZ0U4RDBBcjlNSXN6eHFzMDhfVG9rZW46Q20wcWIxWWlzb004Y014bFBBS2NVS2lZbmplXzE3NTU5MzEzNTU6MTc1NTkzNDk1NV9WNA)
+
+另外，我们还可以让聚合按照每个品牌的价格平均值排序：
+
+![img](https://b11et3un53m.feishu.cn/space/api/box/stream/download/asynccode/?code=OGYwZDk4MWM5ZDgzODRiMGJlYTQzOGMwNWZjZWYwMzVfYnhhUHU5dEE5aVFMRkc3ektFUzJmUzAydFk2aDdZdFFfVG9rZW46UEw5Z2JFclExbzRuYWF4TDAyS2M0Z0Q2bnZoXzE3NTU5MzEzNTU6MTc1NTkzNDk1NV9WNA)
+
+### 总结
+
+aggs代表聚合，与query同级，此时query的作用是？
+
+- 限定聚合的的文档范围
+
+聚合必须的三要素：
+
+- 聚合名称
+- 聚合类型
+- 聚合字段
+
+聚合可配置属性有：
+
+- size：指定聚合结果数量
+- order：指定聚合结果排序方式
+- field：指定聚合字段
+
+## RestClient实现聚合
+
+可以看到在DSL中，`aggs`聚合条件与`query`条件是同一级别，都属于查询JSON参数。因此依然是利用`request.source()`方法来设置。
+
+不过聚合条件的要利用`AggregationBuilders`这个工具类来构造。DSL与JavaAPI的语法对比如下：
+
+![img](https://b11et3un53m.feishu.cn/space/api/box/stream/download/asynccode/?code=N2FmZTI3MTk4MGYwMjFiZWZhNzc3ZWUzNDVkYzEyMGNfSmt0a0tBakd1eHJWN3Nqb1Rtc3lLbk5pYVpDV2RhSzRfVG9rZW46WndzWWJjb0xNbzlLRjB4RThQMGNBR0JEbkpiXzE3NTU5MzEzNTU6MTc1NTkzNDk1NV9WNA)
+
+聚合结果与搜索文档同一级别，因此需要单独获取和解析。具体解析语法如下：
+
+![img](https://b11et3un53m.feishu.cn/space/api/box/stream/download/asynccode/?code=MDFhOWU3NmI1MjBiNGE4NTRlYmM1ZTg3MDhiODUwYzlfNllOV2hZeVpxR3hjSWZzbWpGR3B1dEtyR1lRNEJaNmNfVG9rZW46UU5aMWJod3dObzByRzl4WXpxUWNmODZWbkNnXzE3NTU5MzEzNTU6MTc1NTkzNDk1NV9WNA)
+
+完整代码如下：
+
+```Java
+@Test
+void testAgg() throws IOException {
+    // 1.创建Request
+    SearchRequest request = new SearchRequest("items");
+    // 2.准备请求参数
+    BoolQueryBuilder bool = QueryBuilders.boolQuery()
+            .filter(QueryBuilders.termQuery("category", "手机"))
+            .filter(QueryBuilders.rangeQuery("price").gte(300000));
+    request.source().query(bool).size(0);
+    // 3.聚合参数
+    request.source().aggregation(
+            AggregationBuilders.terms("brand_agg").field("brand").size(5)
+    );
+    // 4.发送请求
+    SearchResponse response = client.search(request, RequestOptions.DEFAULT);
+    // 5.解析聚合结果
+    Aggregations aggregations = response.getAggregations();
+    // 5.1.获取品牌聚合
+    Terms brandTerms = aggregations.get("brand_agg");
+    // 5.2.获取聚合中的桶
+    List<? extends Terms.Bucket> buckets = brandTerms.getBuckets();
+    // 5.3.遍历桶内数据
+    for (Terms.Bucket bucket : buckets) {
+        // 5.4.获取桶内key
+        String brand = bucket.getKeyAsString();
+        System.out.print("brand = " + brand);
+        long count = bucket.getDocCount();
+        System.out.println("; count = " + count);
+    }
 }
 ```
