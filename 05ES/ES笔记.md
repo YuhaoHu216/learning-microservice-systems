@@ -2224,3 +2224,128 @@ GET /item/_search
 }
 ```
 
+# 7.RestClient查询
+
+文档的查询依然使用之前学习的 `RestHighLevelClient`对象，查询的基本步骤如下：
+
+- 1）创建`request`对象，这次是搜索，所以是`SearchRequest`
+- 2）准备请求参数，也就是查询DSL对应的JSON参数
+- 3）发起请求
+- 4）解析响应，响应结果相对复杂，需要逐层解析
+
+## 快速入门
+
+之前说过，由于Elasticsearch对外暴露的接口都是Restful风格的接口，因此JavaAPI调用就是在发送Http请求。而我们核心要做的就是利用**利用Java代码组织请求参数**，**解析响应结果**。
+
+这个参数的格式完全参考DSL查询语句的JSON结构，因此我们在学习的过程中，会不断的把JavaAPI与DSL语句对比。大家在学习记忆的过程中，也应该这样对比学习。
+
+### 发送请求
+
+首先以`match_all`查询为例，其DSL和JavaAPI的对比如图：
+
+![img](img\DSL和JavaAPI对比.png)
+
+代码解读：
+
+-  第一步，创建`SearchRequest`对象，指定索引库名 
+-  第二步，利用`request.source()`构建DSL，DSL中可以包含查询、分页、排序、高亮等 
+  - `query()`：代表查询条件，利用`QueryBuilders.matchAllQuery()`构建一个`match_all`查询的DSL
+-  第三步，利用`client.search()`发送请求，得到响应 
+
+这里关键的API有两个，一个是`request.source()`，它构建的就是DSL中的完整JSON参数。其中包含了`query`、`sort`、`from`、`size`、`highlight`等所有功能
+
+另一个是`QueryBuilders`，其中包含了我们学习过的各种**叶子查询**、**复合查询**等
+
+### 解析响应结果
+
+在发送请求以后，得到了响应结果`SearchResponse`，这个类的结构与我们在kibana中看到的响应结果JSON结构完全一致：
+
+```JSON
+{
+    "took" : 0,
+    "timed_out" : false,
+    "hits" : {
+        "total" : {
+            "value" : 2,
+            "relation" : "eq"
+        },
+        "max_score" : 1.0,
+        "hits" : [
+            {
+                "_index" : "heima",
+                "_type" : "_doc",
+                "_id" : "1",
+                "_score" : 1.0,
+                "_source" : {
+                "info" : "Java讲师",
+                "name" : "赵云"
+                }
+            }
+        ]
+    }
+}
+```
+
+因此，我们解析`SearchResponse`的代码就是在解析这个JSON结果，对比如下：
+
+![img](img\解析JSON对应代码部分.png)
+
+**代码解读**：
+
+elasticsearch返回的结果是一个JSON字符串，结构包含：
+
+- `hits`：命中的结果 
+  - `total`：总条数，其中的value是具体的总条数值
+  - `max_score`：所有结果中得分最高的文档的相关性算分
+  - `hits`：搜索结果的文档数组，其中的每个文档都是一个json对象 
+    - `_source`：文档中的原始数据，也是json对象
+
+因此，我们解析响应结果，就是逐层解析JSON字符串，流程如下：
+
+- `SearchHits`：通过`response.getHits()`获取，就是JSON中的最外层的`hits`，代表命中的结果 
+  - `SearchHits.getTotalHits().value`：获取总条数信息
+  - `SearchHits#getHits()`：获取`SearchHit`数组，也就是文档数组 
+    - `SearchHit#getSourceAsString()`：获取文档结果中的`_source`，也就是原始的`json`文档数据
+
+### 总结
+
+文档搜索的基本步骤是：
+
+1. 创建`SearchRequest`对象
+2. 准备`request.source()`，也就是DSL。
+   1. `QueryBuilders`来构建查询条件
+   2. 传入`request.source()` 的` query() `方法
+3. 发送请求，得到结果
+4. 解析结果（参考JSON结果，从外到内，逐层解析）
+
+完整代码如下：
+
+```Java
+@Test
+void testMatchAll() throws IOException {
+    // 1.创建Request
+    SearchRequest request = new SearchRequest("item");
+    // 2.组织请求参数
+    request.source().query(QueryBuilders.matchAllQuery());
+    // 3.发送请求
+    SearchResponse response = client.search(request, RequestOptions.DEFAULT);
+    // 4.解析响应
+    handleResponse(response);
+}
+
+private void handleResponse(SearchResponse response) {
+    SearchHits searchHits = response.getHits();
+    // 1.获取总条数
+    long total = searchHits.getTotalHits().value;
+    System.out.println("共搜索到" + total + "条数据");
+    // 2.遍历结果数组
+    SearchHit[] hits = searchHits.getHits();
+    for (SearchHit hit : hits) {
+        // 3.得到_source，也就是原始json文档
+        String source = hit.getSourceAsString();
+        // 4.反序列化并打印
+        ItemDoc item = JSONUtil.toBean(source, ItemDoc.class);
+        System.out.println(item);
+    }
+}
+```
