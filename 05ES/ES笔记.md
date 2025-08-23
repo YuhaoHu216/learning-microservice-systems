@@ -2540,7 +2540,7 @@ void testHighlight() throws IOException {
 - 第`3、4`步：从结果中获取`_source`。`hit.getSourceAsString()`，这部分是非高亮结果，json字符串。还需要反序列为`ItemDoc`对象
 - 第`5`步：获取高亮结果。`hit.getHighlightFields()`，返回值是一个`Map`，key是高亮字段名称，值是`HighlightField`对象，代表高亮值
 - 第`5.1`步：从`Map`中根据高亮字段名称，获取高亮字段值对象`HighlightField`
-- 第`5.2`步：从`HighlightField`中获取`Fragments`，并且转为字符串。这部分就是真正的高亮字符串了
+- 第`5.2`步：从`HighlightField`中获取`Fragments`，并且转为字符串。这部分就是真正的高亮字符串了.由于被转化成String数组,所以可能要拼接字符串返回
 - 最后：用高亮的结果替换`ItemDoc`中的非高亮结果
 
 完整代码如下：
@@ -2588,7 +2588,7 @@ private void handleResponse(SearchResponse response) {
 
 聚合常见的有三类：
 
--  **桶（`Bucke`）**聚合：用来对文档做分组 
+-  **桶（`Bucket`）**聚合：用来对文档做分组 
   - `TermAggregation`：按照文档字段值分组，例如按照品牌值分组、按照国家分组
   - `Date Histogram`：按照日期阶梯分组，例如一周为一组，或者一月为一组
 -  **度量（`Metric`）**聚合：用以计算一些值，比如：最大值、最小值、平均值等 
@@ -2596,7 +2596,7 @@ private void handleResponse(SearchResponse response) {
   - `Max`：求最大值
   - `Min`：求最小值
   - `Stats`：同时求`max`、`min`、`avg`、`sum`等
--  **管道（****`pipeline`****）**聚合：其它聚合的结果为基础做进一步运算 
+-  **管道（`pipeline`）**聚合：其它聚合的结果为基础做进一步运算 
 
 **注意：**参加聚合的字段必须是keyword、日期、数值、布尔类型
 
@@ -2611,8 +2611,9 @@ private void handleResponse(SearchResponse response) {
 基本语法如下：
 
 ```JSON
-GET /items/_search
+GET /item/_search
 {
+  "query":{"match_all":{}}, // 可以省略
   "size": 0, 
   "aggs": {
     "category_agg": {
@@ -2660,7 +2661,7 @@ GET /items/_search
 语法如下：
 
 ```JSON
-GET /items/_search
+GET /item/_search
 {
   "query": {
     "bool": {
@@ -2740,7 +2741,7 @@ GET /items/_search
 语法如下：
 
 ```JSON
-GET /items/_search
+GET /item/_search
 {
   "query": {
     "bool": {
@@ -2833,7 +2834,7 @@ aggs代表聚合，与query同级，此时query的作用是？
 @Test
 void testAgg() throws IOException {
     // 1.创建Request
-    SearchRequest request = new SearchRequest("items");
+    SearchRequest request = new SearchRequest("item");
     // 2.准备请求参数
     BoolQueryBuilder bool = QueryBuilders.boolQuery()
             .filter(QueryBuilders.termQuery("category", "手机"))
