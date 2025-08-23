@@ -2349,3 +2349,71 @@ private void handleResponse(SearchResponse response) {
     }
 }
 ```
+
+## 叶子查询
+
+所有的查询条件都是由QueryBuilders来构建的，叶子查询也不例外。因此整套代码中变化的部分仅仅是query条件构造的方式，其它不动。
+
+例如`match`查询：
+
+```Java
+@Test
+void testMatch() throws IOException {
+    // 1.创建Request
+    SearchRequest request = new SearchRequest("items");
+    // 2.组织请求参数
+    request.source().query(QueryBuilders.matchQuery("name", "脱脂牛奶"));
+    // 3.发送请求
+    SearchResponse response = client.search(request, RequestOptions.DEFAULT);
+    // 4.解析响应
+    handleResponse(response);
+}
+```
+
+再比如`multi_match`查询：
+
+```Java
+@Test
+void testMultiMatch() throws IOException {
+    // 1.创建Request
+    SearchRequest request = new SearchRequest("items");
+    // 2.组织请求参数
+    request.source().query(QueryBuilders.multiMatchQuery("脱脂牛奶", "name", "category"));
+    // 3.发送请求
+    SearchResponse response = client.search(request, RequestOptions.DEFAULT);
+    // 4.解析响应
+    handleResponse(response);
+}
+```
+
+还有`range`查询：
+
+```Java
+@Test
+void testRange() throws IOException {
+    // 1.创建Request
+    SearchRequest request = new SearchRequest("items");
+    // 2.组织请求参数
+    request.source().query(QueryBuilders.rangeQuery("price").gte(10000).lte(30000));
+    // 3.发送请求
+    SearchResponse response = client.search(request, RequestOptions.DEFAULT);
+    // 4.解析响应
+    handleResponse(response);
+}
+```
+
+还有`term`查询：
+
+```Java
+@Test
+void testTerm() throws IOException {
+    // 1.创建Request
+    SearchRequest request = new SearchRequest("items");
+    // 2.组织请求参数
+    request.source().query(QueryBuilders.termQuery("brand", "华为"));
+    // 3.发送请求
+    SearchResponse response = client.search(request, RequestOptions.DEFAULT);
+    // 4.解析响应
+    handleResponse(response);
+}
+```
